@@ -56,12 +56,8 @@ keytool -list -keystore "$KEYSTORE" -storepass "$STORE_PASSWORD" -alias "$KEY_AL
 
 KEYSTORE_B64="$(base64 < "$KEYSTORE" | tr -d '\r\n')"
 
-echo "Cadastrando os quatro GitHub Actions Secrets..."
-printf '%s' "$KEYSTORE_B64" | gh secret set ZYN_KEYSTORE_BASE64 --repo "$REPO"
-printf '%s' "$STORE_PASSWORD" | gh secret set ZYN_KEYSTORE_PASSWORD --repo "$REPO"
-printf '%s' "$KEY_ALIAS" | gh secret set ZYN_KEY_ALIAS --repo "$REPO"
-printf '%s' "$KEY_PASSWORD" | gh secret set ZYN_KEY_PASSWORD --repo "$REPO"
-
+# Save the only copy of the generated passwords before contacting GitHub. If
+# any secret upload fails halfway through, the key can still be recovered.
 cat > "$CREDENTIALS" <<EOF
 ZYN LAUNCHER — ANDROID RELEASE SIGNING BACKUP
 Repository: $REPO
@@ -78,6 +74,12 @@ IMPORTANT:
 - Losing this key prevents in-place updates for apps signed with it.
 EOF
 chmod 600 "$CREDENTIALS"
+
+echo "Cadastrando os quatro GitHub Actions Secrets..."
+printf '%s' "$KEYSTORE_B64" | gh secret set ZYN_KEYSTORE_BASE64 --repo "$REPO"
+printf '%s' "$STORE_PASSWORD" | gh secret set ZYN_KEYSTORE_PASSWORD --repo "$REPO"
+printf '%s' "$KEY_ALIAS" | gh secret set ZYN_KEY_ALIAS --repo "$REPO"
+printf '%s' "$KEY_PASSWORD" | gh secret set ZYN_KEY_PASSWORD --repo "$REPO"
 
 echo
 echo "Concluído: os quatro secrets foram cadastrados em $REPO."
