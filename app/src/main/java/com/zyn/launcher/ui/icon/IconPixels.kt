@@ -232,7 +232,13 @@ private fun percentile(histogram: IntArray, count: Int, fraction: Float): Float 
  * - without a plate, everything is multiplied by [unplatedDim];
  * - content that is mostly near-black is lifted toward white so it doesn't vanish.
  */
-internal fun darkenLayer(pixels: IntArray, plate: Plate?, plateDim: Float = 1f, unplatedDim: Float = 1f) {
+internal fun darkenLayer(
+    pixels: IntArray,
+    plate: Plate?,
+    plateDim: Float = 1f,
+    unplatedDim: Float = 1f,
+    liftDarkContent: Boolean = true,
+) {
     val plateWeight = FloatArray(pixels.size)
     var weightSum = 0f
     var lumaSum = 0f
@@ -253,7 +259,7 @@ internal fun darkenLayer(pixels: IntArray, plate: Plate?, plateDim: Float = 1f, 
         weightSum += symbol
         lumaSum += symbol * luma(out)
     }
-    if (weightSum == 0f || lumaSum / weightSum >= DARK_CONTENT_LUMA) return
+    if (!liftDarkContent || weightSum == 0f || lumaSum / weightSum >= DARK_CONTENT_LUMA) return
     for (i in pixels.indices) {
         val c = pixels[i]
         if (alpha(c) == 0) continue

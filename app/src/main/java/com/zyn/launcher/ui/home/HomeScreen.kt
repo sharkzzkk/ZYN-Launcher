@@ -33,6 +33,8 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import com.zyn.launcher.ui.theme.Tokens
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -238,6 +240,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     Box(
         Modifier
             .fillMaxSize()
+            .onGloballyPositioned { drag.rootWindowOrigin = it.positionInWindow() }
             // Follow the finger at the root, so a drag survives its page scrolling away.
             .pointerInput(drag) {
                 awaitPointerEventScope {

@@ -1,9 +1,16 @@
 package com.zyn.launcher.ui.home
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputChange
+import com.zyn.launcher.data.WidgetEntry
+import com.zyn.launcher.data.WidgetKind
+import com.zyn.launcher.data.WidgetSize
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -92,5 +99,33 @@ class DragPointersTest {
         assertTrue(third.isConsumed)
         event(finger(1, 200f), finger(7, 100f), finger(2, 430f))
         assertEquals(1, pointers.swipe(true))
+    }
+
+    @Test
+    fun bindUsesWindowOriginToPickTheFingerThatStartedTheDrag() {
+        event(finger(1, 20f, 30f), finger(2, 210f, 110f))
+        pointers.bind(Offset(1_010f, 510f), windowOrigin = Offset(800f, 400f))
+        event(finger(1, 25f, 35f), finger(2, 215f, 115f))
+        assertEquals(PointerId(2), pointers.primary()?.id)
+    }
+
+    @Test
+    fun dragControllerKeepsWidgetPointerInWindowCoordinates() {
+        val callbacks = object : DragController.Callbacks {
+            override fun onDragActivated() = Unit
+            override fun onDrop(id: String, position: com.zyn.launcher.data.DropPosition) = Unit
+            override fun onFlipPage(page: Int) = Unit
+            override fun onLeaveFolder() = Unit
+        }
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val drag = DragController(scope, slopPx = 10f, edgePx = 28f, callbacks = callbacks)
+        drag.rootWindowOrigin = Offset(800f, 400f)
+        val entry = WidgetEntry("widget", WidgetKind.Clock, WidgetSize.Small, photo = null)
+        drag.onPointerEvent(PointerEvent(listOf(finger(7, 210f, 110f, wasPressed = false))))
+        drag.start(entry, DragSource.Page, Rect(990f, 490f, 1050f, 550f), Offset(1_010f, 510f))
+
+        drag.onPointerEvent(PointerEvent(listOf(finger(7, 215f, 115f))))
+
+        assertEquals(Offset(1_015f, 515f), drag.session?.pointer)
     }
 }

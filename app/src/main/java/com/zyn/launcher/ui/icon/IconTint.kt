@@ -83,7 +83,7 @@ internal fun drawAdaptive(icon: AdaptiveIconDrawable, canvas: Canvas, s: Int, st
     if (foreground == null || coverage(foreground.pixels) < MIN_FOREGROUND) {
         foreground?.recycle()
         val all = Layer.of(s) { canvas -> listOfNotNull(icon.background, icon.foreground).forEach { it.setLayerBounds(s); it.draw(canvas) } }
-        if (styleTile(all.pixels, s, style)) all.drawTo(canvas) else all.recycle()
+        if (styleTile(all.pixels, s, style, adaptiveFallback = true)) all.drawTo(canvas) else all.recycle()
         return
     }
     // The background is replaced by the backdrop, unless it carries a symbol of its own on a
@@ -101,7 +101,14 @@ internal fun drawAdaptive(icon: AdaptiveIconDrawable, canvas: Canvas, s: Int, st
     when (style) {
         is IconStyle.Tinted -> if (!tintGlyph(foreground.pixels, plate, style.color)) return foreground.recycle()
         // A plate baked into the foreground (Shizuku's blue tile): a light one goes, a colored one is dimmed.
-        else -> darkenLayer(foreground.pixels, plate, PLATE_DIM)
+        // Full-bleed multicolor art also needs toning; sparse near-black glyphs still get lifted.
+        else -> darkenLayer(
+            foreground.pixels,
+            plate,
+            PLATE_DIM,
+            ADAPTIVE_UNPLATED_DIM,
+            liftDarkContent = plate != null || coverage(foreground.pixels) < MIN_ADAPTIVE_ART_COVERAGE,
+        )
     }
     foreground.drawTo(canvas)
 }
@@ -175,10 +182,16 @@ internal fun drawCustom(image: Bitmap, canvas: Canvas, s: Int, style: IconStyle)
 }
 
 /** Dark or Tinted for a filled tile: its plate is dimmed (or removed if light) or dropped from the glyph. */
-private fun styleTile(pixels: IntArray, s: Int, style: IconStyle): Boolean {
+private fun styleTile(pixels: IntArray, s: Int, style: IconStyle, adaptiveFallback: Boolean = false): Boolean {
     val plate = findPlate(pixels, s)
     if (style is IconStyle.Tinted) return tintGlyph(pixels, plate, style.color)
-    darkenLayer(pixels, plate, PLATE_DIM, UNPLATED_DIM)
+    darkenLayer(
+        pixels,
+        plate,
+        PLATE_DIM,
+        if (adaptiveFallback) ADAPTIVE_UNPLATED_DIM else UNPLATED_DIM,
+        liftDarkContent = !adaptiveFallback || plate != null || coverage(pixels) < MIN_ADAPTIVE_ART_COVERAGE,
+    )
     return true
 }
 
@@ -200,10 +213,14 @@ private const val FULL_BLEED_SCALE = 1.06f
 private const val LEGACY_PADDING = 0.12f
 /** A foreground layer covering less of the icon than this carries no art. */
 private const val MIN_FOREGROUND = 0.02f
+/** Dense foreground artwork is treated as full-bleed art, not as a near-black glyph to lift. */
+private const val MIN_ADAPTIVE_ART_COVERAGE = 0.7f
 /** Brightness kept by a colored OEM tile in Dark. */
 private const val PLATE_DIM = 0.45f
 /** Brightness kept by a tile without a recognizable plate (photos, multicolor art) in Dark. */
 private const val UNPLATED_DIM = 0.8f
+/** Adaptive art merged from a nearly-empty foreground has no reliable backdrop/glyph boundary. */
+private const val ADAPTIVE_UNPLATED_DIM = 0.45f
 /** How much the tint colors the backdrop of Tinted icons, top and bottom. */
 private const val TINTED_BACKDROP_TOP = 0.16f
 private const val TINTED_BACKDROP_BOTTOM = 0.07f

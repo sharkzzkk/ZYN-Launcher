@@ -19,9 +19,10 @@ internal class DragPointers(private val slop: Float, private val swipeThreshold:
 
     fun observe(event: PointerEvent) { latest = event.changes }
 
-    fun bind(position: Offset) {
+    fun bind(position: Offset, windowOrigin: Offset = Offset.Zero) {
         reset()
-        primaryId = latest.filter { it.pressed }.minByOrNull { (it.position - position).getDistance() }?.id
+        primaryId = latest.filter { it.pressed }
+            .minByOrNull { (it.position + windowOrigin - position).getDistance() }?.id
     }
 
     fun primary(): PointerInputChange? = latest.firstOrNull { it.id == primaryId }

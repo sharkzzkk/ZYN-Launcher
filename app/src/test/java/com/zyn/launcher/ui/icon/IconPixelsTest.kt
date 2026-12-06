@@ -158,6 +158,23 @@ class IconPixelsTest {
     }
 
     @Test
+    fun darkDimsUnplatedAdaptiveArtWithoutLiftingItsDarkBackground() {
+        val pixels = IntArray(s * s) { i ->
+            val x = i % s
+            val y = i / s
+            when {
+                x in s / 3 until 2 * s / 3 && y in s / 3 until 2 * s / 3 -> blue
+                x % 8 < 2 || y % 8 < 2 -> 0xFF36C9E7.toInt()
+                else -> black
+            }
+        }
+        darkenLayer(pixels, plate = null, unplatedDim = 0.45f, liftDarkContent = false)
+        assertEquals(black, pixels[5 * s + 5])
+        assertEquals(argb(255, 12, 52, 104), pixels[(s / 2) * s + s / 2])
+        assertEquals(argb(255, 24, 90, 104), pixels[4 * s])
+    }
+
+    @Test
     fun darkLiftsANearBlackGlyph() {
         val pixels = disk { _, _ -> black }
         darkenLayer(pixels, findPlate(pixels, s))

@@ -96,6 +96,8 @@ class DragController(
     /** Home page under the finger; -1 for the Today page. */
     var currentPage: Int = 0
     var screenWidth: Float = 0f
+    /** Window position of the root pointer-input node; hit targets and item bounds use window space. */
+    var rootWindowOrigin: Offset = Offset.Zero
     /** Right-to-left layout: columns, dock slots and page flips are mirrored on screen. */
     var rtl: Boolean = false
     var openFolder: FolderEntry? = null
@@ -126,13 +128,13 @@ class DragController(
 
     /** Long-press in normal mode: remember the item; dragging begins only if the finger moves. */
     fun prepare(entry: HomeEntry, source: DragSource, iconBounds: Rect, pointer: Offset) {
-        pointers.bind(pointer)
+        pointers.bind(pointer, rootWindowOrigin)
         session = DragSession(entry, source, pointer - iconBounds.topLeft, pointer, iconBounds.size)
     }
 
     /** Edit mode: the finger already moved past the touch slop, so drag right away. */
     fun start(entry: HomeEntry, source: DragSource, iconBounds: Rect, pointer: Offset) {
-        pointers.bind(pointer)
+        pointers.bind(pointer, rootWindowOrigin)
         session = DragSession(entry, source, pointer - iconBounds.topLeft, pointer, iconBounds.size).also { it.active = true }
         target = initialTarget(entry, source)
     }
@@ -160,8 +162,8 @@ class DragController(
                 callbacks.onFlipPage(next)
             }
         }
-        s.pointer = change.position
-        if (!s.active && (change.position - s.start).getDistance() > slopPx) {
+        s.pointer = change.position + rootWindowOrigin
+        if (!s.active && (s.pointer - s.start).getDistance() > slopPx) {
             s.active = true
             target = initialTarget(s.entry, s.source)
             if (s.source == DragSource.Library) {

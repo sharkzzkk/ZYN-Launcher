@@ -232,7 +232,7 @@ internal fun DraggedIcon(drag: DragController) {
     Box(
         Modifier
             .offset {
-                val topLeft = session.pointer - session.touchOffset
+                val topLeft = session.pointer - session.touchOffset - drag.rootWindowOrigin
                 IntOffset(topLeft.x.roundToInt(), topLeft.y.roundToInt())
             }
             .graphicsLayer {
