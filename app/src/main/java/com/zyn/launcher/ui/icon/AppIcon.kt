@@ -60,7 +60,7 @@ fun AppIconImage(
 ) {
     val loader = LocalIconLoader.current
     val sizePx = with(LocalDensity.current) { renderSize.roundToPx() }.coerceAtLeast(1)
-    // Changes with a custom icon, an app update, the size, shape or appearance, which
+    // Changes with a custom icon, an app update, the size, shape or edge, which
     // triggers a reload. Reading it subscribes this scope only, not its parents.
     val cacheKey = loader.cacheKey(app, sizePx)
     val slot = remember(app.key) {
@@ -68,7 +68,7 @@ fun AppIconImage(
         IconSlot(if (cached != null) cacheKey else null, cached)
     }
     // An icon already in the cache starts no effect: rows scrolling in stay cheap to compose.
-    if (cacheKey != null && cacheKey != slot.key) {
+    if (cacheKey != slot.key) {
         LaunchedEffect(cacheKey) {
             // The previous bitmap stays visible until the new one is ready: no blink on a restyle.
             slot.bitmap = loader.cached(app, sizePx) ?: loader.load(app, sizePx) ?: return@LaunchedEffect

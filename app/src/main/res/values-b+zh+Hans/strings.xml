@@ -113,15 +113,6 @@
     <string name="icons_labels">应用名称</string>
     <string name="icons_edge">边缘高光</string>
     <string name="icons_footer" formatted="false">0% 为正方形，100% 为圆形。标签大小可在“通用”中设置。</string>
-    <string name="icons_section_appearance">外观</string>
-    <string name="icons_appearance_default">默认</string>
-    <string name="icons_appearance_dark">深色</string>
-    <string name="icons_appearance_tinted">着色</string>
-    <string name="icons_appearance_auto">自动</string>
-    <string name="icons_tint_custom">调整自定义图标样式</string>
-    <string name="icons_section_tint">色调</string>
-    <string name="icons_tint_wallpaper">取自壁纸</string>
-    <string name="icons_tint_saturation">饱和度</string>
     <string name="home_section_dock">程序坞</string>
     <string name="home_show_dock">显示程序坞</string>
     <string name="home_dock_background">程序坞背景</string>
@@ -215,9 +206,6 @@
     <string name="onboarding_wallpaper_action">允许访问</string>
     <string name="onboarding_import_title">导入主屏幕</string>
     <string name="onboarding_import_body">从之前的启动器导入页面、文件夹和程序坞。</string>
-    <string name="onboarding_appearance_title">选择图标外观</string>
-    <string name="onboarding_appearance_body">这会更改主屏幕上所有图标的外观。</string>
-    <string name="onboarding_get_started">开始使用</string>
     <string name="finish_setup_title">完成设置</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

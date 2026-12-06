@@ -56,6 +56,9 @@ fun WidgetStackBody(
     interactive: Boolean = true,
     onTap: (PageWidgetEntry, Offset) -> Unit = { _, _ -> },
     onLongPress: (Offset) -> Unit = {},
+    onDragMove: (Offset) -> Unit = {},
+    onDragEnd: () -> Unit = {},
+    onDragCancel: () -> Unit = {},
     onSettled: (Int) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
@@ -103,7 +106,10 @@ fun WidgetStackBody(
                     item is AppWidgetEntry -> HostedWidget(
                         item,
                         slide,
-                        onLongPress = { pointer -> if (interactive) currentOnLongPress(pointer) },
+                        onLongPress = currentOnLongPress,
+                        onDragMove = onDragMove,
+                        onDragEnd = onDragEnd,
+                        onDragCancel = onDragCancel,
                         cache = hostViews,
                         onView = { state.liveView = it },
                     )

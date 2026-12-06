@@ -116,15 +116,6 @@
     <string name="icons_labels">Nomi delle app</string>
     <string name="icons_edge">Riflesso sui bordi</string>
     <string name="icons_footer" formatted="false">0% è un quadrato, 100% un cerchio. La dimensione del testo si trova in Generali.</string>
-    <string name="icons_section_appearance">Aspetto</string>
-    <string name="icons_appearance_default">Predefinito</string>
-    <string name="icons_appearance_dark">Scuro</string>
-    <string name="icons_appearance_tinted">Colorato</string>
-    <string name="icons_appearance_auto">Automatico</string>
-    <string name="icons_tint_custom">Applica stile alle icone personalizzate</string>
-    <string name="icons_section_tint">Colore della tinta</string>
-    <string name="icons_tint_wallpaper">Dallo sfondo</string>
-    <string name="icons_tint_saturation">Saturazione</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Mostra dock</string>
     <string name="home_dock_background">Sfondo del dock</string>
@@ -218,9 +209,6 @@
     <string name="onboarding_wallpaper_action">Consenti accesso</string>
     <string name="onboarding_import_title">Importa la schermata Home</string>
     <string name="onboarding_import_body">Trasferisci pagine, cartelle e dock dal launcher precedente.</string>
-    <string name="onboarding_appearance_title">Scegli l’aspetto delle icone</string>
-    <string name="onboarding_appearance_body">Cambia tutte le icone della schermata Home.</string>
-    <string name="onboarding_get_started">Inizia</string>
     <string name="finish_setup_title">Completa configurazione</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

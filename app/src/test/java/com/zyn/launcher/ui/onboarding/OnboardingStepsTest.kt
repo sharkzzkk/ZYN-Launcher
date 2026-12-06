@@ -19,8 +19,9 @@ class OnboardingStepsTest {
     private val fresh = SetupSystemState(isDefaultHome = false, homeRoleAvailable = true, hasWallpaperAccess = false, hasImportSources = true)
 
     @Test
-    fun freshInstallShowsEveryStep() {
-        assertEquals(OnboardingStep.entries, onboardingSteps(fresh, Full))
+    fun freshInstallShowsEveryCurrentStepButNotLegacyAppearance() {
+        assertEquals(OnboardingStep.entries.filterNot { it == Appearance }, onboardingSteps(fresh, Full))
+        assertFalse(Appearance in onboardingSteps(fresh, Full))
     }
 
     @Test
@@ -33,14 +34,16 @@ class OnboardingStepsTest {
     }
 
     @Test
-    fun forwardAndBackSkipMissingSteps() {
+    fun forwardAndBackSkipMissingStepsAndLegacyAppearanceDoesNotSkipPendingImport() {
         val steps = onboardingSteps(fresh.copy(isDefaultHome = true, hasImportSources = false), Full)
         assertEquals(WallpaperAccess, nextStep(Language, steps))
-        assertEquals(Appearance, nextStep(WallpaperAccess, steps))
+        assertNull(nextStep(WallpaperAccess, steps))
         assertEquals(WallpaperAccess, previousStep(Appearance, steps))
         assertEquals(Language, previousStep(WallpaperAccess, steps))
         assertEquals(Welcome, previousStep(Language, steps))
         assertNull(nextStep(Appearance, steps))
+        assertNull(resolveStep(Appearance, steps))
+        assertEquals(Import, resolveStep(Appearance, onboardingSteps(fresh, Full)))
     }
 
     @Test
@@ -80,7 +83,7 @@ class OnboardingStepsTest {
     fun importLookupBlocksOnlyStepsBeforeImport() {
         assertTrue(needsImportLookup(Language, Full, null))
         assertFalse(needsImportLookup(Language, Full, false))
-        assertFalse(needsImportLookup(Appearance, Full, null))
+        assertTrue(needsImportLookup(Appearance, Full, null))
         assertFalse(needsImportLookup(DefaultHome, FinishSetup, null))
     }
 
@@ -88,11 +91,11 @@ class OnboardingStepsTest {
     fun progressCountsShownStepsAndStaysStable() {
         val all = onboardingSteps(fresh, Full)
         assertNull(stepProgress(Welcome, all, emptySet()))
-        assertEquals(StepProgress(1, 5), stepProgress(Language, all, setOf(Language)))
+        assertEquals(StepProgress(1, 4), stepProgress(Language, all, setOf(Language)))
         // Home role granted: the step left the list but was shown, so the total stays.
         val after = onboardingSteps(fresh.copy(isDefaultHome = true), Full)
-        assertEquals(StepProgress(3, 5), stepProgress(WallpaperAccess, after, setOf(Language, DefaultHome, WallpaperAccess)))
+        assertEquals(StepProgress(3, 4), stepProgress(WallpaperAccess, after, setOf(Language, DefaultHome, WallpaperAccess)))
         // Never shown (already default home): not counted.
-        assertEquals(StepProgress(2, 4), stepProgress(WallpaperAccess, after, setOf(Language, WallpaperAccess)))
+        assertEquals(StepProgress(2, 3), stepProgress(WallpaperAccess, after, setOf(Language, WallpaperAccess)))
     }
 }

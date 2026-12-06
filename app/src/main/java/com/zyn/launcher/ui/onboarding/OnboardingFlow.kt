@@ -43,7 +43,7 @@ fun SettingsActions.setupState(hasImportSources: Boolean?): SetupSystemState = S
  * outside (home role granted, access given) disappears and the flow moves on. The current step
  * and the steps seen so far are saved, so recreation (language change) and process death return
  * to the same step without replaying Hello. Each step applies its action immediately; [onFinish]
- * runs after the last one (Get Started on Appearance in the full setup).
+ * runs after the last one. A saved legacy Appearance step resolves to Import if still available.
  */
 @Composable
 fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: OnboardingMode, onFinish: () -> Unit) {
@@ -83,7 +83,12 @@ fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: Onboar
 
     // Back from a system screen: a step whose job is now done moves on by itself.
     LaunchedEffect(steps) {
-        if (current !in steps) go(resolveStep(current, steps))
+        if (current !in steps) {
+            if (needsImportLookup(current, mode, sources?.isNotEmpty())) {
+                snapshotFlow { sources }.first { it != null }
+            }
+            if (current !in steps()) go(resolveStep(current, steps()))
+        }
     }
 
     val previous = previousStep(current, steps)
@@ -104,7 +109,8 @@ fun OnboardingFlow(vm: SettingsViewModel, actions: SettingsActions, mode: Onboar
             OnboardingStep.WallpaperAccess ->
                 WallpaperAccessStep(progress, onRequest = actions::requestWallpaperAccess, onSkip = { next(step) })
             OnboardingStep.Import -> ImportStep(vm, sources.orEmpty(), progress, onNext = { next(step) })
-            OnboardingStep.Appearance -> AppearanceStep(vm, progress, onNext = { next(step) })
+            // The effect above resolves this legacy state after checking whether Import is pending.
+            OnboardingStep.Appearance -> Unit
         }
     }
 }

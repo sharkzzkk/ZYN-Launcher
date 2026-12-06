@@ -1,6 +1,6 @@
 package com.zyn.launcher.ui.onboarding
 
-/** Screens of the first-run setup, in the order they are shown. */
+/** Screens of the first-run setup; [Appearance] is retained only to restore old saved state. */
 enum class OnboardingStep { Hello, Welcome, Language, DefaultHome, WallpaperAccess, Import, Appearance }
 
 /**
@@ -40,6 +40,7 @@ fun onboardingSteps(state: SetupSystemState, mode: OnboardingMode): List<Onboard
             OnboardingStep.DefaultHome -> state.needsDefaultHome
             OnboardingStep.WallpaperAccess -> !state.hasWallpaperAccess
             OnboardingStep.Import -> state.hasImportSources == true
+            OnboardingStep.Appearance -> false
             else -> true
         }
     }
@@ -59,15 +60,20 @@ fun previousStep(current: OnboardingStep, steps: List<OnboardingStep>): Onboardi
  * Where to be after the steps were recomputed, e.g. back from the system dialog: the same step
  * if it is still needed, otherwise the next one (`null` = the flow is over).
  */
-fun resolveStep(current: OnboardingStep, steps: List<OnboardingStep>): OnboardingStep? =
-    if (current in steps) current else nextStep(current, steps)
+fun resolveStep(current: OnboardingStep, steps: List<OnboardingStep>): OnboardingStep? = when {
+    current in steps -> current
+    // Appearance followed Import in older saved flows, but no longer exists in the active steps.
+    current == OnboardingStep.Appearance -> steps.firstOrNull { it == OnboardingStep.Import }
+    else -> nextStep(current, steps)
+}
 
 /**
- * Leaving [current] has to wait for the import lookup: until it is known whether the Import step
- * exists, moving on could skip it or make it pop up behind the user.
+ * Leaving a step before Import or restoring legacy Appearance must wait for import lookup: until
+ * it is known whether Import exists, moving on could skip it or make it pop up behind the user.
  */
 fun needsImportLookup(current: OnboardingStep, mode: OnboardingMode, hasImportSources: Boolean?): Boolean =
-    mode == OnboardingMode.Full && hasImportSources == null && current < OnboardingStep.Import
+    mode == OnboardingMode.Full && hasImportSources == null &&
+        (current < OnboardingStep.Import || current == OnboardingStep.Appearance)
 
 /**
  * Progress of [current] over the steps that are or were shown ([shown]), so finishing a step

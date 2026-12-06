@@ -115,15 +115,6 @@
     <string name="icons_labels">Uygulama adları</string>
     <string name="icons_edge">Kenar vurgusu</string>
     <string name="icons_footer">%0 kare, %100 dairedir. Etiket boyutu Genel bölümündedir.</string>
-    <string name="icons_section_appearance">Görünüm</string>
-    <string name="icons_appearance_default">Varsayılan</string>
-    <string name="icons_appearance_dark">Koyu</string>
-    <string name="icons_appearance_tinted">Renkli</string>
-    <string name="icons_appearance_auto">Otomatik</string>
-    <string name="icons_tint_custom">Özel simgeleri de biçimlendir</string>
-    <string name="icons_section_tint">Simge rengi</string>
-    <string name="icons_tint_wallpaper">Duvar kâğıdından</string>
-    <string name="icons_tint_saturation">Doygunluk</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Dock’u göster</string>
     <string name="home_dock_background">Dock arka planı</string>
@@ -217,9 +208,6 @@
     <string name="onboarding_wallpaper_action">Erişime izin ver</string>
     <string name="onboarding_import_title">Ana ekranınızı içe aktarın</string>
     <string name="onboarding_import_body">Önceki başlatıcınızdan sayfalarınızı, klasörlerinizi ve dock’unuzu aktarın.</string>
-    <string name="onboarding_appearance_title">Simge görünümünü seçin</string>
-    <string name="onboarding_appearance_body">Ana ekranınızdaki tüm simgeler değişir.</string>
-    <string name="onboarding_get_started">Başla</string>
     <string name="finish_setup_title">Kurulumu tamamla</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

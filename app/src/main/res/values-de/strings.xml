@@ -114,15 +114,6 @@
     <string name="icons_labels">App-Namen</string>
     <string name="icons_edge">Kantenlicht</string>
     <string name="icons_footer" formatted="false">0% ist ein Quadrat, 100% ein Kreis. Die Textgröße findest du unter Allgemein.</string>
-    <string name="icons_section_appearance">Darstellung</string>
-    <string name="icons_appearance_default">Standard</string>
-    <string name="icons_appearance_dark">Dunkel</string>
-    <string name="icons_appearance_tinted">Eingefärbt</string>
-    <string name="icons_appearance_auto">Automatisch</string>
-    <string name="icons_tint_custom">Eigene Symbole umgestalten</string>
-    <string name="icons_section_tint">Farbton</string>
-    <string name="icons_tint_wallpaper">Aus Hintergrundbild</string>
-    <string name="icons_tint_saturation">Sättigung</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Dock anzeigen</string>
     <string name="home_dock_background">Dock-Hintergrund</string>
@@ -216,9 +207,6 @@
     <string name="onboarding_wallpaper_action">Zugriff erlauben</string>
     <string name="onboarding_import_title">Startbildschirm importieren</string>
     <string name="onboarding_import_body">Übernimm Seiten, Ordner und Dock aus deinem bisherigen Launcher.</string>
-    <string name="onboarding_appearance_title">Symboldarstellung auswählen</string>
-    <string name="onboarding_appearance_body">Ändert alle Symbole auf deinem Startbildschirm.</string>
-    <string name="onboarding_get_started">Loslegen</string>
     <string name="finish_setup_title">Einrichtung abschließen</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

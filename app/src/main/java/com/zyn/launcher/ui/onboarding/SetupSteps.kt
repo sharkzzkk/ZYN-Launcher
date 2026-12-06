@@ -8,26 +8,17 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zyn.launcher.R
 import com.zyn.launcher.data.ImportSource
-import com.zyn.launcher.ui.settings.IconAppearanceRows
-import com.zyn.launcher.ui.settings.IconPreviewRow
 import com.zyn.launcher.ui.settings.ImportConfirmation
 import com.zyn.launcher.ui.settings.ImportSourceList
 import com.zyn.launcher.ui.settings.ImportSummary
 import com.zyn.launcher.ui.settings.SectionFooter
-import com.zyn.launcher.ui.settings.SettingsCard
 import com.zyn.launcher.ui.settings.SettingsViewModel
 import com.zyn.launcher.ui.settings.rememberImportState
-import com.zyn.launcher.ui.settings.sampleApps
-
-/** Apps in the live icon preview of the Appearance step. */
-private const val PREVIEW_APPS = 4
 
 /**
  * Asks for the home role. The flow moves on by itself once ZYN is the home app (checked when
@@ -89,28 +80,4 @@ internal fun ImportStep(vm: SettingsViewModel, sources: List<ImportSource>, prog
         }
     }
     ImportConfirmation(state, onApplied = onNext)
-}
-
-/**
- * Last step: icon look with a live row of the user's own icons. The choice is saved on tap (the
- * same setting as Settings › Icons), so Get Started is the only button.
- */
-@Composable
-internal fun AppearanceStep(vm: SettingsViewModel, progress: StepProgress?, onNext: () -> Unit) {
-    val settings by vm.settings.state.collectAsStateWithLifecycle()
-    val apps = sampleApps(vm, PREVIEW_APPS)
-    StepScaffold(
-        progress = progress,
-        title = stringResource(R.string.onboarding_appearance_title),
-        subtitle = stringResource(R.string.onboarding_appearance_body),
-        primaryText = stringResource(R.string.onboarding_get_started),
-        onPrimary = onNext,
-        header = { SettingsCard { IconPreviewRow(apps, settings) } },
-    ) {
-        SettingsCard {
-            IconAppearanceRows(settings.iconAppearance) { appearance ->
-                vm.settings.update { it.copy(iconAppearance = appearance) }
-            }
-        }
-    }
 }

@@ -136,6 +136,9 @@ private class ZynWidgetHost(context: Context, hostId: Int) : AppWidgetHost(conte
 class ZynWidgetHostView(context: Context) : AppWidgetHostView(context) {
     /** Called on a long press with the finger position in window coordinates. */
     var onLongPress: ((Offset) -> Unit)? = null
+    var onDragMove: ((Offset) -> Unit)? = null
+    var onDragEnd: (() -> Unit)? = null
+    var onDragCancel: (() -> Unit)? = null
 
     /** Corner radius of the clip, in px. */
     var cornerRadius: Float = 0f
@@ -147,6 +150,7 @@ class ZynWidgetHostView(context: Context) : AppWidgetHostView(context) {
     private var longPressed = false
     private var downX = 0f
     private var downY = 0f
+    private val windowLocation = IntArray(2)
     private val slop = ViewConfiguration.get(context).scaledTouchSlop
     private val longPress = Runnable {
         longPressed = true
@@ -154,8 +158,7 @@ class ZynWidgetHostView(context: Context) : AppWidgetHostView(context) {
             performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         }
         AppWidgetSnapshots.capture(appWidgetId, this)
-        val location = IntArray(2).also(::getLocationInWindow)
-        onLongPress?.invoke(Offset(location[0] + downX, location[1] + downY))
+        onLongPress?.invoke(pointerInWindow(downX, downY))
     }
 
     init {
@@ -182,11 +185,33 @@ class ZynWidgetHostView(context: Context) : AppWidgetHostView(context) {
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
-            removeCallbacks(longPress)
-            longPressed = false
+        if (longPressed) {
+            when (event.actionMasked) {
+                MotionEvent.ACTION_MOVE -> {
+                    onDragMove?.invoke(pointerInWindow(event.x, event.y))
+                }
+                MotionEvent.ACTION_UP -> {
+                    removeCallbacks(longPress)
+                    onDragMove?.invoke(pointerInWindow(event.x, event.y))
+                    onDragEnd?.invoke()
+                    longPressed = false
+                    return true
+                }
+                MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_POINTER_DOWN -> {
+                    removeCallbacks(longPress)
+                    onDragCancel?.invoke()
+                    longPressed = false
+                    return true
+                }
+            }
         }
+        if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) removeCallbacks(longPress)
         return longPressed || super.onTouchEvent(event)
+    }
+
+    private fun pointerInWindow(x: Float, y: Float): Offset {
+        getLocationInWindow(windowLocation)
+        return Offset(windowLocation[0] + x, windowLocation[1] + y)
     }
 
     /**

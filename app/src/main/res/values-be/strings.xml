@@ -117,15 +117,6 @@
     <string name="icons_labels">Назвы праграм</string>
     <string name="icons_edge">Падсвятленне краёў</string>
     <string name="icons_footer" formatted="false">0% — квадрат, 100% — круг. Памер подпісаў — у раздзеле «Агульныя».</string>
-    <string name="icons_section_appearance">Выгляд</string>
-    <string name="icons_appearance_default">Стандартны</string>
-    <string name="icons_appearance_dark">Цёмны</string>
-    <string name="icons_appearance_tinted">Таніраваны</string>
-    <string name="icons_appearance_auto">Аўтаматычны</string>
-    <string name="icons_tint_custom">Змяняць стыль уласных значкоў</string>
-    <string name="icons_section_tint">Колер таніравання</string>
-    <string name="icons_tint_wallpaper">Са шпалер</string>
-    <string name="icons_tint_saturation">Насычанасць</string>
     <string name="home_section_dock">Док</string>
     <string name="home_show_dock">Паказваць док</string>
     <string name="home_dock_background">Фон дока</string>
@@ -219,9 +210,6 @@
     <string name="onboarding_wallpaper_action">Дазволіць доступ</string>
     <string name="onboarding_import_title">Імпартуйце галоўны экран</string>
     <string name="onboarding_import_body">Перанясіце старонкі, папкі і док з папярэдняга лаўнчара.</string>
-    <string name="onboarding_appearance_title">Выберыце выгляд значкоў</string>
-    <string name="onboarding_appearance_body">Гэта зменіць кожны значок на галоўным экране.</string>
-    <string name="onboarding_get_started">Пачаць</string>
     <string name="finish_setup_title">Завяршыць наладжванне</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

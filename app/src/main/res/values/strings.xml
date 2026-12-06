@@ -135,15 +135,6 @@
     <string name="icons_labels">App names</string>
     <string name="icons_edge">Edge highlight</string>
     <string name="icons_footer">0% is a square, 100% a circle. Label size is in General.</string>
-    <string name="icons_section_appearance">Appearance</string>
-    <string name="icons_appearance_default">Default</string>
-    <string name="icons_appearance_dark">Dark</string>
-    <string name="icons_appearance_tinted">Tinted</string>
-    <string name="icons_appearance_auto">Automatic</string>
-    <string name="icons_tint_custom">Restyle custom icons</string>
-    <string name="icons_section_tint">Tint color</string>
-    <string name="icons_tint_wallpaper">From wallpaper</string>
-    <string name="icons_tint_saturation">Saturation</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Show dock</string>
     <string name="home_dock_background">Dock background</string>
@@ -239,9 +230,6 @@
     <string name="onboarding_wallpaper_action">Allow Access</string>
     <string name="onboarding_import_title">Import Your Home Screen</string>
     <string name="onboarding_import_body">Bring your pages, folders and dock from your previous launcher.</string>
-    <string name="onboarding_appearance_title">Choose Icon Look</string>
-    <string name="onboarding_appearance_body">It changes every icon on your Home Screen.</string>
-    <string name="onboarding_get_started">Get Started</string>
     <string name="finish_setup_title">Finish Setting Up</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

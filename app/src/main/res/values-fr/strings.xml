@@ -116,15 +116,6 @@
     <string name="icons_labels">Noms des applications</string>
     <string name="icons_edge">Reflet des bords</string>
     <string name="icons_footer" formatted="false">0% donne un carré, 100% un cercle. La taille du texte se règle dans Général.</string>
-    <string name="icons_section_appearance">Apparence</string>
-    <string name="icons_appearance_default">Par défaut</string>
-    <string name="icons_appearance_dark">Sombre</string>
-    <string name="icons_appearance_tinted">Teinté</string>
-    <string name="icons_appearance_auto">Automatique</string>
-    <string name="icons_tint_custom">Styliser les icônes personnalisées</string>
-    <string name="icons_section_tint">Couleur de teinte</string>
-    <string name="icons_tint_wallpaper">Du fond d’écran</string>
-    <string name="icons_tint_saturation">Saturation</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Afficher le dock</string>
     <string name="home_dock_background">Fond du dock</string>
@@ -218,9 +209,6 @@
     <string name="onboarding_wallpaper_action">Autoriser l’accès</string>
     <string name="onboarding_import_title">Importez votre écran d’accueil</string>
     <string name="onboarding_import_body">Transférez vos pages, dossiers et dock depuis votre ancien lanceur.</string>
-    <string name="onboarding_appearance_title">Choisissez le style des icônes</string>
-    <string name="onboarding_appearance_body">Cela modifie toutes les icônes de votre écran d’accueil.</string>
-    <string name="onboarding_get_started">Commencer</string>
     <string name="finish_setup_title">Terminer la configuration</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

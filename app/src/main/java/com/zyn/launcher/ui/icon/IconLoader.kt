@@ -2,7 +2,6 @@ package com.zyn.launcher.ui.icon
 
 import android.app.WallpaperColors
 import android.app.WallpaperManager
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -27,7 +26,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
-import androidx.core.util.Consumer
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -43,11 +41,10 @@ import kotlinx.coroutines.withContext
 /**
  * Renders app icons into bitmaps of the size they are drawn at, already cut to the user's
  * icon shape (a squircle by default), with the glass edge highlight if enabled, and drawn in
- * the user's [IconAppearance], so every icon looks consistent and the UI draws them as plain
+ * Default with its original colors, so every icon looks consistent and the UI draws them as plain
  * images, with no per-frame clipping or filters. One bounded cache serves every size.
  *
- * The current [IconSpec] (size, shape, resolved style) follows the settings, the system night
- * mode (for Auto) and the wallpaper colors (for Tinted "from wallpaper"). It is snapshot state:
+ * The current [IconSpec] (size, shape and edge) follows the settings. It is snapshot state:
  * [AppIconImage] reads [cacheKey] and reloads only when its own key changes. Rendering happens
  * off the main thread ([drawAdaptive], [drawLegacy], [drawCustom]).
  *
@@ -67,33 +64,20 @@ class IconLoader(
 
     // Inputs of the spec; written on the main thread only.
     @Volatile private var prefs: SettingsState = settings.state.value
-    private var nightMode: Boolean = activity.resources.configuration.isNightMode()
-    private var wallpaper: WallpaperTint? by mutableStateOf(null)
+    private var wallpaperPrimaryColor: Int? by mutableStateOf(null)
 
-    /** `null` while it waits for the wallpaper colors. Snapshot state, see the class docs. */
-    private var spec: IconSpec? by mutableStateOf(prefs.iconSpec(baseSizePx, nightMode, wallpaper))
+    private var spec: IconSpec by mutableStateOf(prefs.iconSpec(baseSizePx))
     private var customIcons: Map<String, Long> by mutableStateOf(prefs.customIcons)
 
-    /** Key suffixes of the current spec; renders of an older spec are not cached. */
-    @Volatile private var liveSuffixes: Set<String> = spec?.keySuffixes().orEmpty()
-
-    /** Tint the "from wallpaper" option gives at [saturation]; `null` while the wallpaper colors are loading. */
-    fun wallpaperTint(saturation: Float): Int? = wallpaper?.let { tintColor(it.color ?: DEFAULT_ICON_TINT, saturation) }
+    /** Cache suffix of the current spec; renders of an older spec are not cached. */
+    @Volatile private var liveSuffix: String = spec.cacheSuffix
 
     /** Main color of the wallpaper (ARGB); `null` while loading or when it has none. Snapshot state. */
-    val wallpaperColor: Int? get() = wallpaper?.color
-
-    /** Style of the icons drawn now; `null` while it waits for the wallpaper colors. Snapshot state. */
-    val iconStyle: IconStyle? get() = spec?.style
+    val wallpaperColor: Int? get() = wallpaperPrimaryColor
 
     private val colorsListener = WallpaperManager.OnColorsChangedListener { colors: WallpaperColors?, which: Int ->
         if (which and WallpaperManager.FLAG_SYSTEM != 0) setWallpaper(colors)
     }
-    private val configListener = Consumer<Configuration> { config ->
-        nightMode = config.isNightMode()
-        refresh()
-    }
-
     init {
         val wallpapers = WallpaperManager.getInstance(activity)
         activity.lifecycleScope.launch {
@@ -108,61 +92,53 @@ class IconLoader(
                 runCatching { wallpapers.getWallpaperColors(WallpaperManager.FLAG_SYSTEM) }.getOrNull()
             }
             // A change reported by the listener in the meantime is newer.
-            if (wallpaper == null) setWallpaper(colors)
+            if (wallpaperPrimaryColor == null) setWallpaper(colors)
         }
-        // Only the home activity handles uiMode itself; others are recreated with a new loader.
-        activity.addOnConfigurationChangedListener(configListener)
         wallpapers.addOnColorsChangedListener(colorsListener, Handler(Looper.getMainLooper()))
         activity.lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onDestroy(owner: LifecycleOwner) {
-                activity.removeOnConfigurationChangedListener(configListener)
                 wallpapers.removeOnColorsChangedListener(colorsListener)
             }
         })
     }
 
     private fun setWallpaper(colors: WallpaperColors?) {
-        wallpaper = WallpaperTint(colors?.primaryColor?.toArgb())
-        refresh()
+        wallpaperPrimaryColor = colors?.primaryColor?.toArgb()
     }
 
     /** Recomputes the spec; on a change, drops the bitmaps that no longer match it. */
     private fun refresh() {
-        val next = prefs.iconSpec(baseSizePx, nightMode, wallpaper)
+        val next = prefs.iconSpec(baseSizePx)
         if (next == spec) return
         spec = next
-        // While waiting for the wallpaper, the shown bitmaps stay as they are.
-        val keep = next?.keySuffixes() ?: return
-        liveSuffixes = keep
-        cache.snapshot().keys.forEach { key -> if (keep.none(key::endsWith)) cache.remove(key) }
+        liveSuffix = next.cacheSuffix
+        cache.snapshot().keys.forEach { key -> if (!key.endsWith(liveSuffix)) cache.remove(key) }
     }
 
     /**
-     * Cache key of the icon currently shown for [app], or `null` while the spec is not known yet.
+     * Cache key of the icon currently shown for [app].
      * It changes with a custom icon, an app update or any setting baked into the bitmap, so
      * callers can use it as an effect key to reload.
      */
-    fun cacheKey(app: AppInfo, sizePx: Int): String? {
-        val spec = spec ?: return null
-        return iconCacheKey(app.key, app.iconVersion, customIcons[app.key], sizePx, spec)
-    }
+    fun cacheKey(app: AppInfo, sizePx: Int): String =
+        iconCacheKey(app.key, app.iconVersion, customIcons[app.key], sizePx, spec)
 
     /** Returns the icon of [sizePx] if it is already rendered, without blocking. */
-    fun cached(app: AppInfo, sizePx: Int): ImageBitmap? = cacheKey(app, sizePx)?.let(cache::get)
+    fun cached(app: AppInfo, sizePx: Int): ImageBitmap? = cache.get(cacheKey(app, sizePx))
 
     /**
      * Returns the cached icon or renders it (custom image first, then the app's own icon) off
-     * the main thread. `null` while the spec is not known yet.
+     * the main thread.
      */
     suspend fun load(app: AppInfo, sizePx: Int): ImageBitmap? {
-        val spec = spec ?: return null
+        val spec = spec
         val stamp = customIcons[app.key]
         val key = iconCacheKey(app.key, app.iconVersion, stamp, sizePx, spec)
         cache.get(key)?.let { return it }
         return withContext(Dispatchers.IO) {
             val density = resources.displayMetrics.densityDpi
             val icon = stamp?.let { loadCustom(app, spec, sizePx) } ?: render(app.info.getIcon(density), spec, sizePx)
-            if (liveSuffixes.any(key::endsWith)) cache.put(key, icon)
+            if (key.endsWith(liveSuffix)) cache.put(key, icon)
             icon
         }
     }
@@ -172,21 +148,18 @@ class IconLoader(
         val scaled = bitmap.scale(s, s)
         // The decoded file may be immutable (and scaling to its own size returns it as is).
         var icon = if (scaled.isMutable) scaled else scaled.copy(Bitmap.Config.ARGB_8888, true)
-        val style = spec.styleFor(custom = true)
-        if (style != IconStyle.Plain) {
-            val styled = createBitmap(s, s)
-            drawCustom(icon, Canvas(styled), s, style)
-            if (style == IconStyle.Dark) darkenBitmap(styled)
-            icon = styled
-        }
+        val styled = createBitmap(s, s)
+        drawCustom(icon, Canvas(styled), s)
+        icon.recycle()
+        icon = styled
         return finish(icon, spec, s)
     }
 
     fun clear(): Unit = cache.evictAll()
 
-    /** Renders any drawable into an icon-sized square bitmap in the current style. Also used for shortcut icons. */
+    /** Renders any drawable into an icon-sized square bitmap in Default. Also used for shortcut icons. */
     fun render(drawable: Drawable): ImageBitmap {
-        val spec = spec ?: prefs.iconSpec(baseSizePx, nightMode, WallpaperTint(null)) ?: error("spec without wallpaper")
+        val spec = spec
         return render(drawable, spec, spec.sizePx)
     }
 
@@ -194,11 +167,10 @@ class IconLoader(
         val bitmap = createBitmap(s, s)
         val canvas = Canvas(bitmap)
         if (drawable is AdaptiveIconDrawable) {
-            drawAdaptive(drawable, canvas, s, spec.style)
+            drawAdaptive(drawable, canvas, s)
         } else {
-            drawLegacy(drawable, canvas, s, spec.style)
+            drawLegacy(drawable, canvas, s)
         }
-        if (spec.style == IconStyle.Dark) darkenBitmap(bitmap)
         return finish(bitmap, spec, s)
     }
 
@@ -249,6 +221,3 @@ class IconLoader(
         const val MAX_CACHE_BYTES = 36 * 1024 * 1024
     }
 }
-
-private fun Configuration.isNightMode(): Boolean =
-    uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES

@@ -115,15 +115,6 @@
     <string name="icons_labels">Қолданба атаулары</string>
     <string name="icons_edge">Жиектің жарқырауы</string>
     <string name="icons_footer">0% — шаршы, 100% — шеңбер. Жазу өлшемі «Жалпы» бөлімінде.</string>
-    <string name="icons_section_appearance">Сыртқы көрініс</string>
-    <string name="icons_appearance_default">Әдепкі</string>
-    <string name="icons_appearance_dark">Қараңғы</string>
-    <string name="icons_appearance_tinted">Түстелген</string>
-    <string name="icons_appearance_auto">Автоматты</string>
-    <string name="icons_tint_custom">Жеке белгішелер стилін де өзгерту</string>
-    <string name="icons_section_tint">Реңк түсі</string>
-    <string name="icons_tint_wallpaper">Тұсқағаздан алу</string>
-    <string name="icons_tint_saturation">Қанықтық</string>
     <string name="home_section_dock">Док</string>
     <string name="home_show_dock">Докты көрсету</string>
     <string name="home_dock_background">Док фоны</string>
@@ -217,9 +208,6 @@
     <string name="onboarding_wallpaper_action">Рұқсат беру</string>
     <string name="onboarding_import_title">Басты экранды импорттаңыз</string>
     <string name="onboarding_import_body">Алдыңғы лаунчерден беттерді, қалталарды және докты көшіріңіз.</string>
-    <string name="onboarding_appearance_title">Белгіше көрінісін таңдаңыз</string>
-    <string name="onboarding_appearance_body">Басты экрандағы барлық белгішелер өзгереді.</string>
-    <string name="onboarding_get_started">Бастау</string>
     <string name="finish_setup_title">Баптауды аяқтау</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

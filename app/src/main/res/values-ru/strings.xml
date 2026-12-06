@@ -125,15 +125,6 @@
     <string name="icons_labels">Названия приложений</string>
     <string name="icons_edge">Обводка</string>
     <string name="icons_footer">0% — квадрат, 100% — круг. Размер подписей — в разделе «Основные».</string>
-    <string name="icons_section_appearance">Вид</string>
-    <string name="icons_appearance_default">Стандартный</string>
-    <string name="icons_appearance_dark">Тёмный</string>
-    <string name="icons_appearance_tinted">Тонированный</string>
-    <string name="icons_appearance_auto">Автоматически</string>
-    <string name="icons_tint_custom">Применять к своим иконкам</string>
-    <string name="icons_section_tint">Цвет тонирования</string>
-    <string name="icons_tint_wallpaper">Из обоев</string>
-    <string name="icons_tint_saturation">Насыщенность</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Показывать Dock</string>
     <string name="home_dock_background">Фон Dock</string>
@@ -229,9 +220,6 @@
     <string name="onboarding_wallpaper_action">Разрешить доступ</string>
     <string name="onboarding_import_title">Перенос рабочего стола</string>
     <string name="onboarding_import_body">Страницы, папки и док из прежнего лаунчера.</string>
-    <string name="onboarding_appearance_title">Вид иконок</string>
-    <string name="onboarding_appearance_body">Меняет все иконки на рабочем столе.</string>
-    <string name="onboarding_get_started">Начать</string>
     <string name="finish_setup_title">Завершите настройку</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

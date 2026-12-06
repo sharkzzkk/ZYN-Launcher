@@ -113,15 +113,6 @@
     <string name="icons_labels">アプリ名</string>
     <string name="icons_edge">エッジのハイライト</string>
     <string name="icons_footer" formatted="false">0% は正方形、100% は円です。ラベルのサイズは「一般」で変更できます。</string>
-    <string name="icons_section_appearance">外観</string>
-    <string name="icons_appearance_default">デフォルト</string>
-    <string name="icons_appearance_dark">ダーク</string>
-    <string name="icons_appearance_tinted">色付き</string>
-    <string name="icons_appearance_auto">自動</string>
-    <string name="icons_tint_custom">カスタムアイコンにも適用</string>
-    <string name="icons_section_tint">色合い</string>
-    <string name="icons_tint_wallpaper">壁紙から選択</string>
-    <string name="icons_tint_saturation">彩度</string>
     <string name="home_section_dock">ドック</string>
     <string name="home_show_dock">ドックを表示</string>
     <string name="home_dock_background">ドックの背景</string>
@@ -215,9 +206,6 @@
     <string name="onboarding_wallpaper_action">アクセスを許可</string>
     <string name="onboarding_import_title">ホーム画面をインポート</string>
     <string name="onboarding_import_body">以前のランチャーからページ、フォルダ、ドックを引き継ぎます。</string>
-    <string name="onboarding_appearance_title">アイコンの外観を選択</string>
-    <string name="onboarding_appearance_body">ホーム画面のすべてのアイコンに適用されます。</string>
-    <string name="onboarding_get_started">始める</string>
     <string name="finish_setup_title">設定を完了する</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

@@ -92,6 +92,13 @@ internal fun widgetCallbacks(
         if (vm.canArrange) drag.start(entry, DragSource.Page, bounds, pointer)
     }
 
+    override fun onDragMove(entry: PageWidgetEntry, pointer: Offset) =
+        drag.moveWidgetFromWindow(entry.id, pointer)
+
+    override fun onDragEnd(entry: PageWidgetEntry) = drag.finishWidgetDrag(entry.id)
+
+    override fun onDragCancel(entry: PageWidgetEntry) = drag.cancelWidgetDrag(entry.id)
+
     override fun onRemove(entry: PageWidgetEntry) = vm.removeWidget(entry.id)
 
     override fun onStackSettled(stackId: String, index: Int) = vm.stacks.show(stackId, index)

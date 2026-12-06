@@ -19,7 +19,6 @@ import com.zyn.launcher.island.IslandGrants
 import com.zyn.launcher.settings.BadgeStyle
 import com.zyn.launcher.settings.SettingsState
 import com.zyn.launcher.ui.icon.AppIconImage
-import com.zyn.launcher.ui.icon.IconAppearance
 import com.zyn.launcher.ui.icon.IconLabel
 import com.zyn.launcher.ui.shape.IconShape
 import com.zyn.launcher.ui.theme.Tokens
@@ -58,14 +57,6 @@ fun IconPreviewRow(
     }
 }
 
-/** Default / Dark / Tinted / Automatic as check rows, for use inside a [SettingsCard]. */
-@Composable
-fun IconAppearanceRows(selected: IconAppearance, onSelect: (IconAppearance) -> Unit) {
-    IconAppearance.entries.forEach { appearance ->
-        CheckRow(stringResource(appearance.labelRes), selected == appearance, onClick = { onSelect(appearance) })
-    }
-}
-
 /**
  * Badge style choices and, while badges are on, the one notification access the Island also
  * uses: allowed or not, and reconnecting a granted listener the system didn't bind.
@@ -88,12 +79,4 @@ private val BadgeStyle.labelRes: Int
         BadgeStyle.Off -> R.string.badges_off
         BadgeStyle.Number -> R.string.badges_number
         BadgeStyle.Dot -> R.string.badges_dot
-    }
-
-private val IconAppearance.labelRes: Int
-    get() = when (this) {
-        IconAppearance.Default -> R.string.icons_appearance_default
-        IconAppearance.Dark -> R.string.icons_appearance_dark
-        IconAppearance.Tinted -> R.string.icons_appearance_tinted
-        IconAppearance.Auto -> R.string.icons_appearance_auto
     }

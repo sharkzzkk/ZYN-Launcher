@@ -11,6 +11,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.center
 import androidx.compose.ui.input.pointer.PointerEvent
 import com.zyn.launcher.data.AppEntry
+import com.zyn.launcher.data.AppWidgetEntry
 import com.zyn.launcher.data.DEFAULT_DOCK_CAPACITY
 import com.zyn.launcher.data.DropPosition
 import com.zyn.launcher.data.FolderEntry
@@ -22,6 +23,7 @@ import com.zyn.launcher.data.boundedCell
 import com.zyn.launcher.data.itemAtCell
 import com.zyn.launcher.data.packCells
 import com.zyn.launcher.data.Span
+import com.zyn.launcher.data.WidgetStackEntry
 import com.zyn.launcher.data.span
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -139,13 +141,35 @@ class DragController(
         target = initialTarget(entry, source)
     }
 
+    /** Hosted widgets relay movement directly because AndroidView may take over the touch stream. */
+    fun moveWidgetFromWindow(id: String, pointer: Offset) {
+        val active = session?.takeIf { it.entry is PageWidgetEntry && it.entry.id == id } ?: return
+        movePointer(active, pointer)
+    }
+
+    /** Ends a widget gesture from its own pointer stream; duplicate root/host callbacks are harmless. */
+    fun finishWidgetDrag(id: String) {
+        val active = session?.takeIf { it.entry is PageWidgetEntry && it.entry.id == id } ?: return
+        finish(active)
+    }
+
+    fun cancelWidgetDrag(id: String) {
+        if (session?.entry?.let { it is PageWidgetEntry && it.id == id } == true) cancel()
+    }
+
     /** Root pointer handler (Initial pass). Consumes events while a drag is in progress. */
     fun onPointerEvent(event: PointerEvent) {
         pointers.observe(event)
         val s = session ?: return
-        val change = pointers.primary() ?: run { cancel(); return }
+        val change = pointers.primary()
+        if (change == null) {
+            if (s.entry !is PageWidgetEntry || !s.entry.usesNativeTouchRelay()) cancel()
+            return
+        }
         if (!change.pressed) {
-            if (s.active) drop(s) else reset()
+            // Host views also report release directly; the session identity makes the fallback safe.
+            movePointer(s, change.position + rootWindowOrigin)
+            finish(s)
             return
         }
         val swipe = pointers.swipe(s.active && openFolder == null)
@@ -162,8 +186,14 @@ class DragController(
                 callbacks.onFlipPage(next)
             }
         }
-        s.pointer = change.position + rootWindowOrigin
-        if (!s.active && (s.pointer - s.start).getDistance() > slopPx) {
+        movePointer(s, change.position + rootWindowOrigin)
+        change.consume()
+    }
+
+    private fun movePointer(s: DragSession, pointer: Offset) {
+        if (session !== s) return
+        s.pointer = pointer
+        if (!s.active && (pointer - s.start).getDistance() > slopPx) {
             s.active = true
             target = initialTarget(s.entry, s.source)
             if (s.source == DragSource.Library) {
@@ -174,7 +204,17 @@ class DragController(
             callbacks.onDragActivated()
         }
         if (s.active) updateTarget(s)
-        change.consume()
+    }
+
+    private fun finish(s: DragSession) {
+        if (session !== s) return
+        if (s.active) drop(s) else reset()
+    }
+
+    private fun PageWidgetEntry.usesNativeTouchRelay(): Boolean = when (this) {
+        is AppWidgetEntry -> true
+        is WidgetStackEntry -> currentItem is AppWidgetEntry
+        else -> false
     }
 
     /** One-shot: where the item was released, so its new slot can animate from there. */

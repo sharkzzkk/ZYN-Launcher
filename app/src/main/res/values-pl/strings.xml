@@ -117,15 +117,6 @@
     <string name="icons_labels">Nazwy aplikacji</string>
     <string name="icons_edge">Podświetlenie krawędzi</string>
     <string name="icons_footer" formatted="false">0% to kwadrat, 100% to koło. Rozmiar podpisów znajdziesz w sekcji Ogólne.</string>
-    <string name="icons_section_appearance">Wygląd</string>
-    <string name="icons_appearance_default">Domyślny</string>
-    <string name="icons_appearance_dark">Ciemny</string>
-    <string name="icons_appearance_tinted">Barwiony</string>
-    <string name="icons_appearance_auto">Automatyczny</string>
-    <string name="icons_tint_custom">Zmieniaj styl własnych ikon</string>
-    <string name="icons_section_tint">Kolor barwienia</string>
-    <string name="icons_tint_wallpaper">Z tapety</string>
-    <string name="icons_tint_saturation">Nasycenie</string>
     <string name="home_section_dock">Dok</string>
     <string name="home_show_dock">Pokaż dok</string>
     <string name="home_dock_background">Tło doku</string>
@@ -219,9 +210,6 @@
     <string name="onboarding_wallpaper_action">Zezwól na dostęp</string>
     <string name="onboarding_import_title">Importuj ekran główny</string>
     <string name="onboarding_import_body">Przenieś strony, foldery i dok z poprzedniego launchera.</string>
-    <string name="onboarding_appearance_title">Wybierz wygląd ikon</string>
-    <string name="onboarding_appearance_body">Zmienia każdą ikonę na ekranie głównym.</string>
-    <string name="onboarding_get_started">Rozpocznij</string>
     <string name="finish_setup_title">Dokończ konfigurację</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

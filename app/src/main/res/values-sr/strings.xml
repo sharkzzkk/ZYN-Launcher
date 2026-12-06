@@ -116,15 +116,6 @@
     <string name="icons_labels">Називи апликација</string>
     <string name="icons_edge">Одсјај ивице</string>
     <string name="icons_footer">0% је квадрат, 100% је круг. Величина натписа је у одељку Опште.</string>
-    <string name="icons_section_appearance">Изглед</string>
-    <string name="icons_appearance_default">Подразумевано</string>
-    <string name="icons_appearance_dark">Тамно</string>
-    <string name="icons_appearance_tinted">Обојено</string>
-    <string name="icons_appearance_auto">Аутоматски</string>
-    <string name="icons_tint_custom">Промени стил прилагођених икона</string>
-    <string name="icons_section_tint">Нијанса</string>
-    <string name="icons_tint_wallpaper">Из позадине</string>
-    <string name="icons_tint_saturation">Засићеност</string>
     <string name="home_section_dock">Док</string>
     <string name="home_show_dock">Прикажи док</string>
     <string name="home_dock_background">Позадина дока</string>
@@ -218,9 +209,6 @@
     <string name="onboarding_wallpaper_action">Дозволи приступ</string>
     <string name="onboarding_import_title">Увезите почетни екран</string>
     <string name="onboarding_import_body">Пренесите странице, фасцикле и док из претходног покретача.</string>
-    <string name="onboarding_appearance_title">Изаберите изглед икона</string>
-    <string name="onboarding_appearance_body">Мења сваку икону на почетном екрану.</string>
-    <string name="onboarding_get_started">Почни</string>
     <string name="finish_setup_title">Доврши подешавање</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

@@ -115,15 +115,6 @@
     <string name="icons_labels">Nomes das aplicações</string>
     <string name="icons_edge">Brilho das bordas</string>
     <string name="icons_footer" formatted="false">0% é um quadrado, 100% um círculo. O tamanho do texto está em Geral.</string>
-    <string name="icons_section_appearance">Aspeto</string>
-    <string name="icons_appearance_default">Predefinido</string>
-    <string name="icons_appearance_dark">Escuro</string>
-    <string name="icons_appearance_tinted">Colorido</string>
-    <string name="icons_appearance_auto">Automático</string>
-    <string name="icons_tint_custom">Aplicar estilo aos ícones personalizados</string>
-    <string name="icons_section_tint">Cor</string>
-    <string name="icons_tint_wallpaper">Do fundo</string>
-    <string name="icons_tint_saturation">Saturação</string>
     <string name="home_section_dock">Dock</string>
     <string name="home_show_dock">Mostrar dock</string>
     <string name="home_dock_background">Fundo da dock</string>
@@ -217,9 +208,6 @@
     <string name="onboarding_wallpaper_action">Permitir acesso</string>
     <string name="onboarding_import_title">Importe o seu ecrã inicial</string>
     <string name="onboarding_import_body">Transfira as páginas, pastas e dock do iniciador anterior.</string>
-    <string name="onboarding_appearance_title">Escolha o aspeto dos ícones</string>
-    <string name="onboarding_appearance_body">Altera todos os ícones do ecrã inicial.</string>
-    <string name="onboarding_get_started">Começar</string>
     <string name="finish_setup_title">Concluir configuração</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

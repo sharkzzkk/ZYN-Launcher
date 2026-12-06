@@ -10,7 +10,6 @@ import com.zyn.launcher.data.libraryConfigFromJson
 import com.zyn.launcher.data.toJson
 import com.zyn.launcher.data.withOrphansCapped
 import com.zyn.launcher.ui.glass.GlassMode
-import com.zyn.launcher.ui.icon.IconAppearance
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONObject
@@ -32,6 +31,7 @@ class LauncherSettings private constructor(context: Context) {
     init {
         migrateOnboarding()
         prefs.migrateHomeBehavior()
+        migrateLegacyIconStyles()
     }
 
     private val _state = MutableStateFlow(read())
@@ -77,11 +77,6 @@ class LauncherSettings private constructor(context: Context) {
             putBoolean(KEY_SHOW_LABELS, next.showLabels)
             IconArea.entries.forEach { putAreaStyle(it, next.style(it)) }
             putFolders(next.folders)
-            putString(KEY_ICON_APPEARANCE, next.iconAppearance.name)
-            putBoolean(KEY_ICON_TINT_WALLPAPER, next.iconTintFromWallpaper)
-            putInt(KEY_ICON_TINT_COLOR, next.iconTintColor)
-            putFloat(KEY_ICON_TINT_SATURATION, next.iconTintSaturation)
-            putBoolean(KEY_TINT_CUSTOM_ICONS, next.tintCustomIcons)
             putBoolean(KEY_ICON_EDGE, next.iconEdge)
             putString(KEY_BADGES, next.badges.name)
             putBoolean(KEY_SHOW_DOCK, next.showDock)
@@ -98,7 +93,7 @@ class LauncherSettings private constructor(context: Context) {
         }
     }
 
-    /** "Get Started" on the last onboarding step: the setup is never shown again. */
+    /** The setup was completed; it is never shown again. */
     fun completeOnboarding(): Unit = update { it.copy(onboardingDone = true) }
 
     /**
@@ -113,6 +108,12 @@ class LauncherSettings private constructor(context: Context) {
             hasSavedLayout = LayoutStore.hasSavedLayout(appContext),
         )
         prefs.edit { putBoolean(KEY_ONBOARDING_DONE, !needed) }
+    }
+
+    /** Remove only obsolete icon-style preference keys; all other settings stay untouched. */
+    private fun migrateLegacyIconStyles() {
+        if (LEGACY_ICON_STYLE_KEYS.none(prefs::contains)) return
+        prefs.edit { LEGACY_ICON_STYLE_KEYS.forEach { remove(it) } }
     }
 
     fun setHideNavigation(value: Boolean): Unit = update { it.copy(hideNavigation = value) }
@@ -204,11 +205,6 @@ class LauncherSettings private constructor(context: Context) {
         dockStyle = readAreaStyle(IconArea.Dock),
         folderStyle = readAreaStyle(IconArea.Folder),
         folders = FolderPreferences.fromStored(prefs.all),
-        iconAppearance = IconAppearance.fromStored(prefs.getString(KEY_ICON_APPEARANCE, null)),
-        iconTintFromWallpaper = prefs.getBoolean(KEY_ICON_TINT_WALLPAPER, Defaults.iconTintFromWallpaper),
-        iconTintColor = prefs.getInt(KEY_ICON_TINT_COLOR, Defaults.iconTintColor),
-        iconTintSaturation = prefs.getFloat(KEY_ICON_TINT_SATURATION, Defaults.iconTintSaturation),
-        tintCustomIcons = prefs.getBoolean(KEY_TINT_CUSTOM_ICONS, Defaults.tintCustomIcons),
         iconEdge = prefs.getBoolean(KEY_ICON_EDGE, Defaults.iconEdge),
         badges = BadgeStyle.fromStored(prefs.getString(KEY_BADGES, null)),
         showDock = prefs.getBoolean(KEY_SHOW_DOCK, Defaults.showDock),
@@ -284,11 +280,13 @@ class LauncherSettings private constructor(context: Context) {
         private const val KEY_ICON_SCALE = "icon_scale"
         private const val KEY_ICON_CORNER = "icon_corner"
         private const val KEY_SHOW_LABELS = "show_labels"
-        private const val KEY_ICON_APPEARANCE = "icon_appearance"
-        private const val KEY_ICON_TINT_WALLPAPER = "icon_tint_wallpaper"
-        private const val KEY_ICON_TINT_COLOR = "icon_tint_color"
-        private const val KEY_ICON_TINT_SATURATION = "icon_tint_saturation"
-        private const val KEY_TINT_CUSTOM_ICONS = "tint_custom_icons"
+        private val LEGACY_ICON_STYLE_KEYS = listOf(
+            "icon_appearance",
+            "icon_tint_wallpaper",
+            "icon_tint_color",
+            "icon_tint_saturation",
+            "tint_custom_icons",
+        )
         private const val KEY_ICON_EDGE = "icon_edge"
         private const val KEY_BADGES = "notification_badges"
         private const val KEY_SHOW_DOCK = "show_dock"

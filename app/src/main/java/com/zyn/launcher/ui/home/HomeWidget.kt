@@ -49,8 +49,12 @@ interface WidgetCallbacks {
     /** A tap in normal mode; [position] is relative to the widget card (0..1 on both axes). */
     fun onTap(entry: PageWidgetEntry, position: Offset, bounds: Rect)
     fun onLongPress(entry: PageWidgetEntry, bounds: Rect, pointer: Offset)
-    /** Edit mode: the finger moved past the touch slop on this widget. */
+    /** Edit mode: begin dragging this widget. */
     fun onDragStart(entry: PageWidgetEntry, bounds: Rect, pointer: Offset)
+    /** Relays the widget's pointer in window coordinates to the central drag controller. */
+    fun onDragMove(entry: PageWidgetEntry, pointer: Offset)
+    fun onDragEnd(entry: PageWidgetEntry)
+    fun onDragCancel(entry: PageWidgetEntry)
     fun onRemove(entry: PageWidgetEntry)
     /** The user swiped stack [stackId] to the widget at [index]. */
     fun onStackSettled(stackId: String, index: Int)
@@ -157,18 +161,32 @@ fun HomeWidget(
                         bodyModifier,
                         interactive = !editMode,
                         onTap = { item, position -> currentCallbacks.onTap(item, position, bounds) },
-                        onLongPress = { pointer -> currentCallbacks.onLongPress(currentEntry, bounds, pointer) },
+                        onLongPress = { pointer ->
+                            if (editMode) currentCallbacks.onDragStart(currentEntry, bounds, pointer)
+                            else currentCallbacks.onLongPress(currentEntry, bounds, pointer)
+                        },
+                        onDragMove = { pointer -> currentCallbacks.onDragMove(currentEntry, pointer) },
+                        onDragEnd = { currentCallbacks.onDragEnd(currentEntry) },
+                        onDragCancel = { currentCallbacks.onDragCancel(currentEntry) },
                         onSettled = { index -> currentCallbacks.onStackSettled(currentEntry.id, index) },
                     )
                 } else {
                     PageWidgetBody(
                         entry,
                         bodyModifier,
-                        onLongPress = { pointer -> currentCallbacks.onLongPress(currentEntry, bounds, pointer) },
+                        onLongPress = { pointer ->
+                            if (editMode) currentCallbacks.onDragStart(currentEntry, bounds, pointer)
+                            else currentCallbacks.onLongPress(currentEntry, bounds, pointer)
+                        },
+                        onDragMove = { pointer -> currentCallbacks.onDragMove(currentEntry, pointer) },
+                        onDragEnd = { currentCallbacks.onDragEnd(currentEntry) },
+                        onDragCancel = { currentCallbacks.onDragCancel(currentEntry) },
                     )
                 }
                 // Our own gesture layer; over another app's widget (and a stack, which has its own) only in edit mode.
-                if (entry is WidgetEntry || editMode) Box(Modifier.matchParentSize().then(gestures))
+                if (entry is WidgetEntry || editMode) {
+                    Box(Modifier.matchParentSize().then(gestures))
+                }
                 if (editMode) {
                     RemoveBadge(
                         onClick = { callbacks.onRemove(entry) },

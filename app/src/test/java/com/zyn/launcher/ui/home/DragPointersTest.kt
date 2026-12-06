@@ -8,6 +8,9 @@ import androidx.compose.ui.input.pointer.PointerInputChange
 import com.zyn.launcher.data.WidgetEntry
 import com.zyn.launcher.data.WidgetKind
 import com.zyn.launcher.data.WidgetSize
+import com.zyn.launcher.data.DropPosition
+import com.zyn.launcher.data.GridSpec
+import com.zyn.launcher.data.HomeState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -127,5 +130,56 @@ class DragPointersTest {
         drag.onPointerEvent(PointerEvent(listOf(finger(7, 215f, 115f))))
 
         assertEquals(Offset(1_015f, 515f), drag.session?.pointer)
+    }
+
+    @Test
+    fun widgetRelayMovesAndDropsWithoutARootPointerEvent() {
+        val entry = WidgetEntry("widget", WidgetKind.Clock, WidgetSize.Small, photo = null)
+        var dropped: DropPosition? = null
+        val callbacks = object : DragController.Callbacks {
+            override fun onDragActivated() = Unit
+            override fun onDrop(id: String, position: DropPosition) { dropped = position }
+            override fun onFlipPage(page: Int) = Unit
+            override fun onLeaveFolder() = Unit
+        }
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val drag = DragController(scope, slopPx = 10f, edgePx = 28f, callbacks = callbacks)
+        drag.state = HomeState(pages = listOf(listOf(entry)), grid = GridSpec.Default, cells = mapOf(entry.id to 0))
+        drag.pageMap = HomePages(homes = 1, today = false, library = false)
+        drag.screenWidth = 400f
+        drag.updatePageGrid(GridGeometry(Offset.Zero, 100f, 100f, GridSpec.Default, 48f))
+        drag.start(entry, DragSource.Page, Rect(0f, 0f, 100f, 100f), Offset(50f, 50f))
+
+        drag.moveWidgetFromWindow(entry.id, Offset(250f, 150f))
+
+        assertTrue(drag.isDragging)
+        assertEquals(Offset(250f, 150f), drag.session?.pointer)
+        assertEquals(DropPosition.PageCell(page = 0, cell = 6), drag.pendingTarget)
+        drag.finishWidgetDrag(entry.id)
+
+        assertEquals(DropPosition.PageCell(page = 0, cell = 6), dropped)
+        assertFalse(drag.isDragging)
+    }
+
+    @Test
+    fun builtInWidgetReleaseStillFinishesThroughTheRootPointerStream() {
+        val entry = WidgetEntry("widget", WidgetKind.Clock, WidgetSize.Small, photo = null)
+        var dropped: DropPosition? = null
+        val callbacks = object : DragController.Callbacks {
+            override fun onDragActivated() = Unit
+            override fun onDrop(id: String, position: DropPosition) { dropped = position }
+            override fun onFlipPage(page: Int) = Unit
+            override fun onLeaveFolder() = Unit
+        }
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val drag = DragController(scope, slopPx = 10f, edgePx = 28f, callbacks = callbacks)
+        drag.state = HomeState(pages = listOf(listOf(entry)), grid = GridSpec.Default, cells = mapOf(entry.id to 0))
+        drag.onPointerEvent(PointerEvent(listOf(finger(7, 50f, 50f, wasPressed = false))))
+        drag.start(entry, DragSource.Page, Rect(0f, 0f, 100f, 100f), Offset(50f, 50f))
+
+        drag.onPointerEvent(PointerEvent(listOf(finger(7, 50f, 50f, pressed = false))))
+
+        assertEquals(DropPosition.PageCell(page = 0, cell = 0), dropped)
+        assertFalse(drag.isDragging)
     }
 }

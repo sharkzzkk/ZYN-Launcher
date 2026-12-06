@@ -202,12 +202,20 @@ fun variantTitleRes(kind: WidgetKind, size: WidgetSize): Int = when (kind) {
  * @param onLongPress long press on a live hosted widget, with the finger in window coordinates.
  */
 @Composable
-fun PageWidgetBody(entry: PageWidgetEntry, modifier: Modifier = Modifier, live: Boolean = true, onLongPress: ((Offset) -> Unit)? = null) {
+fun PageWidgetBody(
+    entry: PageWidgetEntry,
+    modifier: Modifier = Modifier,
+    live: Boolean = true,
+    onLongPress: ((Offset) -> Unit)? = null,
+    onDragMove: ((Offset) -> Unit)? = null,
+    onDragEnd: (() -> Unit)? = null,
+    onDragCancel: (() -> Unit)? = null,
+) {
     when (entry) {
         is WidgetEntry -> WidgetBody(entry, modifier)
-        is AppWidgetEntry -> if (live) HostedWidget(entry, modifier, onLongPress) else HostedSnapshot(entry, modifier)
+        is AppWidgetEntry -> if (live) HostedWidget(entry, modifier, onLongPress, onDragMove, onDragEnd, onDragCancel) else HostedSnapshot(entry, modifier)
         // Previews (menu, drag) show the stack's current widget; the home screen uses WidgetStackBody.
-        is WidgetStackEntry -> PageWidgetBody(entry.currentItem, modifier, live, onLongPress)
+        is WidgetStackEntry -> PageWidgetBody(entry.currentItem, modifier, live, onLongPress, onDragMove, onDragEnd, onDragCancel)
     }
 }
 
@@ -220,6 +228,9 @@ internal fun HostedWidget(
     entry: AppWidgetEntry,
     modifier: Modifier,
     onLongPress: ((Offset) -> Unit)?,
+    onDragMove: ((Offset) -> Unit)? = null,
+    onDragEnd: (() -> Unit)? = null,
+    onDragCancel: (() -> Unit)? = null,
     cache: MutableMap<Int, ZynWidgetHostView>? = null,
     onView: ((ZynWidgetHostView) -> Unit)? = null,
 ) {
@@ -232,6 +243,9 @@ internal fun HostedWidget(
     }
     val radius = with(LocalDensity.current) { HostedRadius.toPx() }
     val currentLongPress by rememberUpdatedState(onLongPress)
+    val currentDragMove by rememberUpdatedState(onDragMove)
+    val currentDragEnd by rememberUpdatedState(onDragEnd)
+    val currentDragCancel by rememberUpdatedState(onDragCancel)
     AndroidView(
         factory = { ctx ->
             cache?.get(entry.appWidgetId)?.also { (it.parent as? ViewGroup)?.removeView(it) }
@@ -240,6 +254,9 @@ internal fun HostedWidget(
         update = { view ->
             view.cornerRadius = radius
             view.onLongPress = { pointer -> currentLongPress?.invoke(pointer) }
+            view.onDragMove = { pointer -> currentDragMove?.invoke(pointer) }
+            view.onDragEnd = { currentDragEnd?.invoke() }
+            view.onDragCancel = { currentDragCancel?.invoke() }
             onView?.invoke(view)
         },
         modifier = modifier,

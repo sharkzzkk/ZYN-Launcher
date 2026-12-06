@@ -117,15 +117,6 @@
     <string name="icons_labels">Назви застосунків</string>
     <string name="icons_edge">Підсвічування країв</string>
     <string name="icons_footer" formatted="false">0% — квадрат, 100% — коло. Розмір підписів — у розділі «Загальні».</string>
-    <string name="icons_section_appearance">Вигляд</string>
-    <string name="icons_appearance_default">Типовий</string>
-    <string name="icons_appearance_dark">Темний</string>
-    <string name="icons_appearance_tinted">Тонований</string>
-    <string name="icons_appearance_auto">Автоматичний</string>
-    <string name="icons_tint_custom">Змінювати стиль власних піктограм</string>
-    <string name="icons_section_tint">Колір тонування</string>
-    <string name="icons_tint_wallpaper">Зі шпалер</string>
-    <string name="icons_tint_saturation">Насиченість</string>
     <string name="home_section_dock">Док</string>
     <string name="home_show_dock">Показувати док</string>
     <string name="home_dock_background">Тло дока</string>
@@ -219,9 +210,6 @@
     <string name="onboarding_wallpaper_action">Дозволити доступ</string>
     <string name="onboarding_import_title">Імпортуйте головний екран</string>
     <string name="onboarding_import_body">Перенесіть сторінки, папки й док із попереднього лаунчера.</string>
-    <string name="onboarding_appearance_title">Виберіть вигляд піктограм</string>
-    <string name="onboarding_appearance_body">Це змінить кожну піктограму на головному екрані.</string>
-    <string name="onboarding_get_started">Почати</string>
     <string name="finish_setup_title">Завершити налаштування</string>
 
     <!-- Settings: screen grid, icon sizes by area, layout lock -->

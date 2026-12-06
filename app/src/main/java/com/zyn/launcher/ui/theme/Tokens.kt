@@ -90,10 +90,6 @@ object Tokens {
     /** Shadow under an icon or widget lifted by a drag. */
     val DragShadow = 16.dp
 
-    /** Vertical gradient behind Dark and Tinted app icons (iOS 18 dark icon backdrop). */
-    val IconDarkTop = Color(0xFF323235)
-    val IconDarkBottom = Color(0xFF0F0F11)
-
     /**
      * Notification badge over an app icon's top-end corner, measured in shares of the icon size so
      * it follows every area's icon size (iOS: about 22 pt on a 60 pt icon, 6 pt past the corner).

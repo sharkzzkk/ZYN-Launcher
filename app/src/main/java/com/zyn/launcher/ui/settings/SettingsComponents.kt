@@ -51,8 +51,6 @@ import com.zyn.launcher.settings.LocalSettingsState
 import com.zyn.launcher.ui.glass.GlassMode
 import com.zyn.launcher.ui.glass.LocalGlassStyle
 import com.zyn.launcher.ui.glass.glass
-import com.zyn.launcher.ui.icon.IconStyle
-import com.zyn.launcher.ui.icon.LocalIconLoader
 import com.zyn.launcher.ui.shape.ContinuousRoundedShape
 import com.zyn.launcher.ui.theme.Haptics
 import com.zyn.launcher.ui.theme.LocalAccent
@@ -221,25 +219,13 @@ fun SettingsRow(
 
 /**
  * Rounded tile with a glyph in front of a row, drawn like the app icons on the home screen:
- * the iOS system [color] with a white glyph for Default icons, the [color] glyph on the dark
- * icon backdrop for Dark ones, and the icons' own tint for Tinted ones, with the same glass edge.
+ * the iOS system [color] with a white glyph, matching Default app icons and keeping the glass edge.
  */
 @Composable
 fun IconTile(icon: ImageVector, color: Color, modifier: Modifier = Modifier) {
     val settings = LocalSettingsState.current
     val shape = ContinuousRoundedShape(SettingsStyle.IconTileSize * settings.iconCorner)
-    val style = LocalIconLoader.current.iconStyle
-    val plain = style == null || style == IconStyle.Plain
-    val background = if (plain) {
-        Brush.verticalGradient(listOf(lerp(color, Color.White, 0.12f), color))
-    } else {
-        Brush.verticalGradient(listOf(Tokens.IconDarkTop, Tokens.IconDarkBottom))
-    }
-    val glyph = when (style) {
-        is IconStyle.Tinted -> Color(style.color)
-        IconStyle.Dark -> lerp(color, Color.White, 0.15f)
-        else -> Color.White
-    }
+    val background = Brush.verticalGradient(listOf(lerp(color, Color.White, 0.12f), color))
     Box(
         modifier
             .size(SettingsStyle.IconTileSize)
@@ -248,7 +234,7 @@ fun IconTile(icon: ImageVector, color: Color, modifier: Modifier = Modifier) {
             .then(if (settings.iconEdge) Modifier.shapeBorder(Tokens.GlassStrokeWidth, TileEdge, shape) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = glyph, modifier = Modifier.size(19.dp))
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(19.dp))
     }
 }
 
