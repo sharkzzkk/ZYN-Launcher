@@ -82,7 +82,7 @@ The script checks that all four secrets are present, copies the Android project,
 
 ## How releases work
 
-The Release workflow runs when app/build.gradle.kts or the release workflow changes on main, or when started manually from **Actions → Release → Run workflow**.
+The Release workflow runs when app/build.gradle.kts changes on main, or when started manually from **Actions → Release → Run workflow**.
 
 It reads versionName and versionCode, restores the persistent keystore outside the checkout, verifies its alias, runs unit tests and assembleRelease, verifies the APK signature, calculates SHA-256, and publishes the versioned APK to a GitHub Release.
 
