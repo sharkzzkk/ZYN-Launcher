@@ -1,8 +1,6 @@
 package com.zyn.launcher.ui.theme
 
 import androidx.compose.ui.graphics.Color
-import com.zyn.launcher.ui.icon.luma
-import com.zyn.launcher.ui.icon.rgbToHsv
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

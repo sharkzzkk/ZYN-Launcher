@@ -3,11 +3,6 @@ package com.zyn.launcher.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import com.zyn.launcher.ui.icon.WHITE
-import com.zyn.launcher.ui.icon.hsvToRgb
-import com.zyn.launcher.ui.icon.luma
-import com.zyn.launcher.ui.icon.mix
-import com.zyn.launcher.ui.icon.rgbToHsv
 
 /**
  * Interactive color of the UI: links, buttons, cursors, slider fills ([primary], with
