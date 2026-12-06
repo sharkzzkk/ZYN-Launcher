@@ -378,4 +378,6 @@
         <item quantity="other">%1$s, %2$d bildirim</item>
     </plurals>
     <string name="wallpaper_set_failed">Duvar kâğıdı ayarlanamadı</string>
+    <string name="gif_wallpaper_name">ZYN GIF duvar kâğıdı</string>
+    <string name="gif_wallpaper_description">Galerinizden seçilen hareketli GIF</string>
 </resources>

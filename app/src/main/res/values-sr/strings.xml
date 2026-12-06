@@ -381,4 +381,6 @@
         <item quantity="other">%1$s, %2$d обавештења</item>
     </plurals>
     <string name="wallpaper_set_failed">Није могуће поставити позадину</string>
+    <string name="gif_wallpaper_name">ZYN GIF позадина</string>
+    <string name="gif_wallpaper_description">Анимирани GIF изабран из галерије</string>
 </resources>

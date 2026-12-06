@@ -374,4 +374,6 @@
         <item quantity="other">%1$s，%2$d 条通知</item>
     </plurals>
     <string name="wallpaper_set_failed">无法设置壁纸</string>
+    <string name="gif_wallpaper_name">ZYN GIF 壁纸</string>
+    <string name="gif_wallpaper_description">从图库选择的动态 GIF</string>
 </resources>

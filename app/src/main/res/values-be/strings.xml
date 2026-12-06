@@ -384,4 +384,6 @@
         <item quantity="other">%1$s, %2$d апавяшчэння</item>
     </plurals>
     <string name="wallpaper_set_failed">Не атрымалася ўсталяваць шпалеры</string>
+    <string name="gif_wallpaper_name">GIF-шпалеры ZYN</string>
+    <string name="gif_wallpaper_description">Анімаваны GIF, выбраны з галерэі</string>
 </resources>

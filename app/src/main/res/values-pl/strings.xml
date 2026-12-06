@@ -384,4 +384,6 @@
         <item quantity="other">%1$s, %2$d powiadomienia</item>
     </plurals>
     <string name="wallpaper_set_failed">Nie udało się ustawić tapety</string>
+    <string name="gif_wallpaper_name">Tapeta GIF ZYN</string>
+    <string name="gif_wallpaper_description">Animowany GIF wybrany z galerii</string>
 </resources>

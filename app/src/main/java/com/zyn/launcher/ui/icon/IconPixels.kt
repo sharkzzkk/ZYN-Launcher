@@ -280,11 +280,20 @@ internal fun enforceDark(pixels: IntArray, maxBackdropLuma: Float = DARK_BACKDRO
     if (count == 0) return
     val median = percentile(histogram, count, 0.5f)
     if (median <= maxBackdropLuma) return
-    val dim = (maxBackdropLuma / median).coerceAtLeast(MIN_DARK_SCALE)
+    // Scaling is multiplicative, so the backdrop keeps its hue and lands exactly on
+    // [maxBackdropLuma] whatever its brightness; a floor here would leave bright tiles bright.
+    val dim = maxBackdropLuma / median
+    // "Brighter than the backdrop" is measured against the room left up to white, so a white
+    // symbol stays white on any backdrop instead of being dimmed together with it.
+    val headroom = 1f - median
     for (i in pixels.indices) {
         val c = pixels[i]
         if (alpha(c) == 0) continue
-        val t = ((luma(c) - (median + GLYPH_MARGIN)) / GLYPH_FADE).coerceIn(0f, 1f)
+        val t = if (headroom > 0f) {
+            ((luma(c) - median) / headroom - GLYPH_MARGIN) / GLYPH_FADE
+        } else {
+            0f
+        }.coerceIn(0f, 1f)
         val glyph = t * t * (3f - 2f * t)
         pixels[i] = scale(c, dim + (1f - dim) * glyph)
     }
@@ -330,9 +339,7 @@ private const val LIFT_BELOW = 0.5f
 
 /** Dark icons never have a backdrop brighter than this (the Dark gradient averages about 0.12). */
 internal const val DARK_BACKDROP_MAX_LUMA = 0.16f
-/** A backdrop is never scaled below this fraction of its brightness. */
-private const val MIN_DARK_SCALE = 0.3f
-/** Pixels this much brighter than the backdrop start to count as symbol... */
-private const val GLYPH_MARGIN = 0.2f
-/** ...and are fully symbol (not dimmed) after this additional brightness. */
-private const val GLYPH_FADE = 0.3f
+/** Pixels this fraction of the way from the backdrop to white start to count as symbol... */
+private const val GLYPH_MARGIN = 0.25f
+/** ...and are fully symbol (not dimmed) after this additional fraction of that room. */
+private const val GLYPH_FADE = 0.35f

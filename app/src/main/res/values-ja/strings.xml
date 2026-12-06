@@ -374,4 +374,6 @@
         <item quantity="other">%1$s、通知%2$d件</item>
     </plurals>
     <string name="wallpaper_set_failed">壁紙を設定できませんでした</string>
+    <string name="gif_wallpaper_name">ZYN GIF壁紙</string>
+    <string name="gif_wallpaper_description">ギャラリーから選択したアニメーションGIF</string>
 </resources>

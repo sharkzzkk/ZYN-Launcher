@@ -381,4 +381,6 @@
         <item quantity="other">%1$s, %2$d notifiche</item>
     </plurals>
     <string name="wallpaper_set_failed">Impossibile impostare lo sfondo</string>
+    <string name="gif_wallpaper_name">Sfondo GIF di ZYN</string>
+    <string name="gif_wallpaper_description">GIF animato scelto dalla galleria</string>
 </resources>

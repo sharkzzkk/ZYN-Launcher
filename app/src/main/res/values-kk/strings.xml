@@ -378,4 +378,6 @@
         <item quantity="other">%1$s, %2$d хабарландыру</item>
     </plurals>
     <string name="wallpaper_set_failed">Тұсқағазды орнату мүмкін болмады</string>
+    <string name="gif_wallpaper_name">ZYN GIF тұсқағазы</string>
+    <string name="gif_wallpaper_description">Галереядан таңдалған анимациялық GIF</string>
 </resources>
