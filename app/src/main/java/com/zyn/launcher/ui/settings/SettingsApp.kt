@@ -28,7 +28,7 @@ import com.zyn.launcher.ui.theme.Motion
 
 /** Screens of the settings app. */
 enum class SettingsRoute {
-    Main, HomeBehavior, General, Grid, Transition, Keyboard, KeyboardAi, Animations, Glass, Icons, HomeScreen, ContextMenu,
+    Main, HomeBehavior, General, Grid, Transition, Animations, Glass, Icons, HomeScreen, ContextMenu,
     HiddenApps, AppIcons, AppNames, About, License, Import, Weather, FinishSetup, Language,
     HomeIcons, DockIcons, FolderIcons, Folders,
     AppLibrary, LibraryPinned, LibraryCategories, LibraryCategory, Island,
@@ -77,8 +77,6 @@ fun SettingsApp(vm: SettingsViewModel, actions: SettingsActions, initialRoute: S
             SettingsRoute.General -> GeneralSettingsScreen(vm, actions, back)
             SettingsRoute.Grid -> GridSettingsScreen(vm, back)
             SettingsRoute.Transition -> TransitionSettingsScreen(vm, back)
-            SettingsRoute.Keyboard -> KeyboardSettingsScreen(actions, onOpenAi = { navigate(SettingsRoute.KeyboardAi) }, onBack = back)
-            SettingsRoute.KeyboardAi -> KeyboardAiSettingsScreen(back)
             SettingsRoute.Animations -> AnimationSettingsScreen(vm, back)
             SettingsRoute.Glass -> GlassSettingsScreen(vm, actions, back)
             SettingsRoute.Icons -> IconSettingsScreen(vm, actions, onOpenArea = { navigate(it.route) }, onBack = back)

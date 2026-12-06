@@ -13,7 +13,6 @@ import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
@@ -139,12 +138,6 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
                     onClick = { navigate(SettingsRoute.Transition) },
                     value = stringResource(settings.pageTransition.labelRes),
                     tileColor = SettingsStyle.Tile.Red,
-                )
-                NavRow(
-                    Icons.Rounded.Keyboard,
-                    stringResource(R.string.keyboard_title),
-                    onClick = { navigate(SettingsRoute.Keyboard) },
-                    tileColor = SettingsStyle.Tile.Blue,
                 )
                 NavRow(
                     Icons.Rounded.Animation,

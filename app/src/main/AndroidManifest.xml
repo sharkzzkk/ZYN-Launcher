@@ -14,7 +14,7 @@
         tools:ignore="ScopedStorage" />
     <!-- Edit mode "Wallpapers" fallback: sets the wallpaper from a picked photo when the system picker can't be opened -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
-    <!-- Weather and optional keyboard AI: AI text is sent only after the user taps its suggestion button. -->
+    <!-- Weather widget: fetches the forecast. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Weather widget, "Current Location" option only: approximate position for the forecast -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -51,18 +51,6 @@
         <!-- Optional Island, enabled by the user: owns the one window around the camera. An
              accessibility overlay is the only window above the status bar, where the capsule must
              be touchable. It receives no events, cannot read the screen and performs no actions. -->
-        <!-- Optional keyboard. Local learning is opt-in and excluded from backup; AI sends at most 160 recently typed characters only after the user taps its button, and skips sensitive editors. -->
-        <service
-            android:name=".keyboard.ZynKeyboardService"
-            android:label="@string/keyboard_ime_name"
-            android:exported="true"
-            android:permission="android.permission.BIND_INPUT_METHOD">
-            <intent-filter>
-                <action android:name="android.view.InputMethod" />
-            </intent-filter>
-            <meta-data android:name="android.view.im" android:resource="@xml/method" />
-        </service>
-
         <service
             android:name=".island.IslandWindowService"
             android:label="@string/island_title"

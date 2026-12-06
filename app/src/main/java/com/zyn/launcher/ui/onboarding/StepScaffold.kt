@@ -79,6 +79,9 @@ internal object OnboardingStyle {
 /** The adaptive icon layer is 108dp, of which the middle 72dp is visible. */
 private const val ICON_LAYER_RATIO = 108f / 72f
 
+/** The icon's own backdrop, matching drawable/ic_launcher_background. */
+private val IconBackground = Color(0xFF000000)
+
 /**
  * Common frame of a setup step: progress bar, a glyph or live preview ([header]), title, one
  * line of why, optional [body], then the main button with an optional "Not Now" link under it.
@@ -238,7 +241,7 @@ internal fun StepGlyph(icon: ImageVector) {
     Icon(icon, contentDescription = null, tint = LocalAccent.current.primary, modifier = Modifier.size(OnboardingStyle.GlyphSize))
 }
 
-/** The app icon artwork (its full-bleed foreground layer) in the squircle of home screen icons. */
+/** The app icon (backdrop plus its full-bleed foreground layer) in the squircle of home screen icons. */
 @Composable
 internal fun AppLogo(modifier: Modifier = Modifier, size: Dp = OnboardingStyle.LogoSize) {
     val description = stringResource(R.string.onboarding_logo_description)
@@ -246,11 +249,12 @@ internal fun AppLogo(modifier: Modifier = Modifier, size: Dp = OnboardingStyle.L
         modifier
             .size(size)
             .clip(SquircleShape)
+            .background(IconBackground)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painterResource(R.mipmap.ic_launcher_foreground),
+            painterResource(R.drawable.ic_launcher_foreground),
             contentDescription = null,
             // The layer bleeds past the icon outline for adaptive masking; only its middle shows.
             modifier = Modifier.requiredSize(size * ICON_LAYER_RATIO),

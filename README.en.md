@@ -64,10 +64,9 @@ The APK is published on [GitHub Releases](https://github.com/sharkzzkk/ZYN-Launc
 - **Today:** keep a separate widget page; hiding it preserves its saved content.
 - **App Library:** browse apps by category, search and open the full list.
 
-### Island, keyboard and wallpaper
+### Island and wallpaper
 
 - **Island:** an optional capsule for compatible media sessions and playback controls, with a charging indicator. Android accessibility/overlay and notification access are explained in the app.
-- **ZYN Keyboard:** a dedicated keyboard with local learning. AI suggestions are optional and only make a request when you tap the suggestion button.
 - **GIF wallpaper:** select a GIF and apply it as an Android live wallpaper.
 - **Gestures:** assign actions to swipes, double-tapping empty space and repeated Home presses.
 
@@ -89,7 +88,6 @@ Some features are optional and require Android special access:
 | Weather by location | Approximate location | Request a forecast for the chosen position. You can select a city manually instead. |
 | Calendar | Calendar read access | Show upcoming events in widgets, only when you choose to use that content. |
 | Island | Accessibility/overlay service and notification access | Display the capsule and read compatible media-session controls. |
-| Keyboard | Enable ZYN IME in Android settings | Use the built-in keyboard. Android controls input-method switching. |
 | GIF wallpaper | File/GIF picker and Android confirmation | Select the GIF and confirm it as a live wallpaper. |
 
 Android grants these permissions. ZYN cannot silently enable them.
@@ -102,10 +100,9 @@ Network requests occur when you use features that need them:
 
 - **Weather:** city searches and forecast coordinates are sent to Open-Meteo.
 - **Web search:** opens the chosen provider in an external app.
-- **Keyboard AI suggestions:** off by default. Typing never sends a request. After configuring an HTTPS endpoint, saving a key and accepting the host-specific consent, tapping the suggestion button sends up to the last 160 characters in the current field to the selected provider for up to three suggestions. The provider handles that text under its own terms and may apply limits or charges. Avoid passwords and sensitive information. Private fields do not trigger the request.
 - **Island:** uses Android-granted access to query compatible media sessions and controls; it is not a cloud-sync service.
 
-The keyboard API key is encrypted on-device with Android Keystore and excluded from Android backups. See [Development](docs/DEVELOPMENT.md) for technical notes.
+See [Development](docs/DEVELOPMENT.md) for technical notes.
 
 ## FAQ
 
@@ -163,7 +160,6 @@ The script can run in Termux from the extracted project folder. It syncs the pro
 | `app/src/main/java/com/zyn/launcher/ui/` | Compose UI: Home, widgets, Library, menus, glass and settings |
 | `app/src/main/java/com/zyn/launcher/data/` | Models, persistence, layout, app library, weather and calendar data |
 | `app/src/main/java/com/zyn/launcher/island/` | Island runtime, window, media and controls |
-| `app/src/main/java/com/zyn/launcher/keyboard/` | Input method and optional AI suggestions |
 | `app/src/main/res/` | Android resources, strings, themes and service declarations |
 | `etc/` | Screenshots and transition demos |
 | `scripts/` | Setup and publishing automation |

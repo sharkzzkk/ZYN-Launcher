@@ -64,10 +64,9 @@ O APK é publicado nas [Releases do GitHub](https://github.com/sharkzzkk/ZYN-Lau
 - **Today:** mantenha uma página de widgets separada da grade principal; ocultá-la preserva o conteúdo salvo.
 - **App Library:** navegue pelos apps por categoria, pesquise e acesse a lista completa.
 
-### Ilha dinâmica, teclado e wallpaper
+### Ilha dinâmica e wallpaper
 
 - **Island:** cápsula opcional com informações e controles de sessões de mídia compatíveis, além de indicação de carregamento. Precisa das permissões de acessibilidade/overlay e acesso a notificações explicadas dentro do app.
-- **Teclado ZYN:** teclado próprio com aprendizado local. Sugestões de IA são opcionais e só fazem uma solicitação quando você toca no botão de sugestões.
 - **Wallpaper GIF:** escolha um GIF e aplique-o como papel de parede animado do Android.
 - **Gestos:** atribua ações a deslizes, toque duplo em espaço vazio e pressionamentos repetidos de Home.
 
@@ -89,7 +88,6 @@ Alguns recursos são opcionais e pedem acesso especial do Android:
 | Clima por localização | Localização aproximada | Consultar a previsão para a posição escolhida. Também é possível selecionar uma cidade manualmente. |
 | Calendário | Leitura do calendário | Mostrar próximos eventos nos widgets, somente quando você escolhe usar esse conteúdo. |
 | Island | Serviço de acessibilidade/overlay e acesso a notificações | Exibir a cápsula e obter controles de sessões de mídia compatíveis. |
-| Teclado | Ativar o método de entrada ZYN nas configurações do Android | Usar o teclado integrado. A troca de teclado é controlada pelo sistema. |
 | Wallpaper GIF | Seletor de arquivos/GIF e confirmação do Android | Selecionar o GIF e confirmar a aplicação como papel de parede animado. |
 
 As permissões são concedidas pelo Android. O ZYN não consegue ativá-las silenciosamente.
@@ -102,10 +100,9 @@ Há conexões de rede quando você usa recursos que precisam delas:
 
 - **Clima:** consultas de cidade e coordenadas da previsão são enviadas ao Open-Meteo.
 - **Busca na web:** abre o provedor escolhido em um aplicativo externo.
-- **Sugestões de IA no teclado:** são desativadas por padrão. Digitar não envia nada. Depois de configurar um endpoint HTTPS, salvar a chave e aceitar a confirmação para aquele host, tocar no botão de sugestões envia até os últimos 160 caracteres do campo atual ao provedor para gerar até três sugestões. O provedor trata esse texto conforme os próprios termos e pode aplicar limites ou cobranças. Evite inserir senhas e informações sensíveis. Campos marcados como privados não disparam a solicitação.
 - **Island:** usa o acesso concedido pelo Android para consultar sessões de mídia e controles compatíveis; não é um serviço de sincronização em nuvem.
 
-A chave de API do teclado é criptografada no dispositivo pelo Android Keystore e não é incluída nos backups do Android. Leia também as notas técnicas em [Desenvolvimento](docs/DEVELOPMENT.md).
+Leia também as notas técnicas em [Desenvolvimento](docs/DEVELOPMENT.md).
 
 ## Perguntas frequentes
 
@@ -163,7 +160,6 @@ O script pode ser executado no Termux a partir da pasta extraída. Ele sincroniz
 | `app/src/main/java/com/zyn/launcher/ui/` | Interface Compose: Home, widgets, biblioteca, menus, vidro e configurações |
 | `app/src/main/java/com/zyn/launcher/data/` | Modelos, persistência, layout, biblioteca e dados de clima/calendário |
 | `app/src/main/java/com/zyn/launcher/island/` | Runtime, janela, mídia e controles da Island |
-| `app/src/main/java/com/zyn/launcher/keyboard/` | Método de entrada e sugestões opcionais de IA |
 | `app/src/main/res/` | Recursos Android, strings, temas e declarações de serviços |
 | `etc/` | Capturas de tela e demonstrações das transições |
 | `scripts/` | Automação de setup e publicação |

@@ -24,7 +24,6 @@ O ZYN é um aplicativo Android nativo escrito em Kotlin, com interface em Jetpac
 
  Serviços independentes:
    island/    → janela/cápsula e controles de sessões de mídia
-   keyboard/  → método de entrada e sugestões de texto sob demanda
    GifWallpaperService → renderização de GIF como live wallpaper
 ```
 
@@ -39,7 +38,6 @@ O ZYN é um aplicativo Android nativo escrito em Kotlin, com interface em Jetpac
 | `ui/settings/` | Telas, componentes e navegação das configurações. |
 | `data/` | Modelos, armazenamento, migrações, importação/exportação e repositórios. |
 | `island/` | Janela da Island, acesso, mídia, timers e estado de execução. |
-| `keyboard/` | IME, composição do teclado, aprendizado local e sugestões opcionais. |
 | `settings/` | Preferências, idioma, ícones, comportamento da Home e configuração da Island. |
 
 O manifesto Android (`app/src/main/AndroidManifest.xml`) declara as atividades e serviços que precisam ser conhecidos pelo sistema. Permissões especiais são solicitadas em contexto e concedidas pelo usuário nas telas do Android.
@@ -119,10 +117,8 @@ O workflow de Release recusa publicar quando os segredos da chave não estão co
 - O clima consulta Open-Meteo quando o usuário abre ou atualiza a previsão.
 - O calendário só é lido quando o usuário habilita conteúdo de eventos.
 - A Island usa os acessos especiais do Android para janela e sessões de mídia compatíveis.
-- A IA do teclado é opcional. Digitar não gera requisição; ao tocar na ação de sugestões, até 160 caracteres do campo atual podem ser enviados ao endpoint HTTPS configurado. O usuário precisa salvar a configuração e aceitar o aviso específico do host. Campos privados não disparam a chamada.
-- A chave da API do teclado é criptografada com Android Keystore no dispositivo.
 
-Não adicione analytics, publicidade, trackers ou envio de conteúdo de digitação em segundo plano. Mudanças que afetem privacidade precisam ser explicadas na interface e nesta documentação.
+Não adicione analytics, publicidade, trackers ou envio de dados do usuário em segundo plano. Mudanças que afetem privacidade precisam ser explicadas na interface e nesta documentação.
 
 ## Convenções para contribuições
 

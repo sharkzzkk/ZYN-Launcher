@@ -115,14 +115,6 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         IslandAccess.refresh(this)
     }
 
-    override fun openKeyboardSettings() {
-        runCatching { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) }
-    }
-
-    override fun showKeyboardPicker() {
-        getSystemService(android.view.inputmethod.InputMethodManager::class.java).showInputMethodPicker()
-    }
-
     override fun requestDefaultHome() {
         if (isDefaultHome || !roleManager.isRoleAvailable(RoleManager.ROLE_HOME)) {
             startActivity(Intent(Settings.ACTION_HOME_SETTINGS))

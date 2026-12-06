@@ -211,8 +211,6 @@ interface SettingsActions {
     val isHomeRoleAvailable: Boolean
 
     fun requestDefaultHome()
-    fun openKeyboardSettings()
-    fun showKeyboardPicker()
     fun requestWallpaperAccess()
     fun requestIslandWindowAccess(): Unit
     /** App info, where Android lifts "restricted settings" for apps installed from a file. */

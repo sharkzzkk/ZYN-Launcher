@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The icon's own black backdrop; the white mark sits on it (see ic_launcher_foreground). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#2A2827" />
+    <solid android:color="#000000" />
 </shape>
