@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ hashFiles('app/build.gradle.kts') != '' }}
     name: Build, test and lint
     runs-on: ubuntu-latest
     timeout-minutes: 45

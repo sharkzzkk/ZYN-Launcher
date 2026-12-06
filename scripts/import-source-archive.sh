@@ -9,6 +9,7 @@ if [[ -z "$ARCHIVE" || ! -f "$ARCHIVE" ]]; then
   echo "Uso: bash scripts/import-source-archive.sh /caminho/ZYN-Launcher-GIF-wallpaper.zip"
   exit 1
 fi
+ARCHIVE="$(cd "$(dirname "$ARCHIVE")" && pwd)/$(basename "$ARCHIVE")"
 for cmd in git unzip gh; do
   command -v "$cmd" >/dev/null 2>&1 || { echo "Instale '$cmd' e tente novamente."; exit 1; }
 done
@@ -52,7 +53,7 @@ fi
 echo "Copiando o projeto Android para o repositório..."
 cp -a "$SOURCE/." "$ROOT/"
 
-rm -rf .git .gradle .kotlin .idea build app/build
+rm -rf .gradle .kotlin .idea build app/build
 rm -f local.properties
 find . -type f \( -name '*.jks' -o -name '*.keystore' -o -name 'keystore.properties' \) -not -path './.git/*' -delete
 
