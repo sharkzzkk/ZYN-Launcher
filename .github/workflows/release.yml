@@ -1,0 +1,125 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/build.gradle.kts"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zyn-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Test, sign and publish APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Validate version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=$(sed -nE 's/^\s*versionName\s*=\s*"([^"]+)".*/\1/p' app/build.gradle.kts)
+          code=$(sed -nE 's/^\s*versionCode\s*=\s*([0-9]+).*/\1/p' app/build.gradle.kts)
+          [[ -n "$name" && -n "$code" ]] || { echo "::error::versionName/versionCode missing"; exit 1; }
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "tag=v$name" >> "$GITHUB_OUTPUT"
+
+      - name: Restore and validate persistent signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ZYN_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ZYN_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ZYN_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ZYN_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" || -z "$STORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+            echo "::error::Release signing is not configured. Run scripts/setup-release-signing.sh and add all four ZYN_* Actions secrets. Refusing to build an unsigned or debug-signed release."
+            exit 1
+          fi
+          KEYSTORE="$RUNNER_TEMP/zyn-release.jks"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+          keytool -list -keystore "$KEYSTORE" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "ZYN_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
+
+      - name: Run tests and build signed release
+        env:
+          ZYN_KEYSTORE_PASSWORD: ${{ secrets.ZYN_KEYSTORE_PASSWORD }}
+          ZYN_KEY_ALIAS: ${{ secrets.ZYN_KEY_ALIAS }}
+          ZYN_KEY_PASSWORD: ${{ secrets.ZYN_KEY_PASSWORD }}
+        run: ./gradlew :app:testDebugUnitTest :app:assembleRelease --stacktrace
+
+      - name: Verify APK and prepare release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="app/build/outputs/apk/release/app-release.apk"
+          [[ -f "$apk" ]] || { echo "::error::Release APK not found: $apk"; exit 1; }
+          apksigner="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -name apksigner -type f | sort -V | tail -n 1)"
+          [[ -x "$apksigner" ]] || { echo "::error::apksigner not found"; exit 1; }
+          "$apksigner" verify --print-certs "$apk"
+          mkdir -p dist
+          name="ZYN-Launcher-${{ steps.version.outputs.name }}.apk"
+          cp "$apk" "dist/$name"
+          (cd dist && sha256sum "$name" > "$name.sha256")
+          cat "dist/$name.sha256"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.name }}"
+          code="${{ steps.version.outputs.code }}"
+          tag="v$version"
+          apk="ZYN-Launcher-$version.apk"
+          notes="$(mktemp)"
+          {
+            echo "# ZYN Launcher $version"
+            echo
+            echo "Android release (versionCode $code), signed with the persistent ZYN release key."
+            echo
+            echo "SHA-256:"
+            echo '~~~'
+            cat "dist/$apk.sha256"
+            echo '~~~'
+          } > "$notes"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "dist/$apk" "dist/$apk.sha256" --clobber
+            gh release edit "$tag" --title "ZYN Launcher $version" --notes-file "$notes" --latest
+          else
+            gh release create "$tag" "dist/$apk" "dist/$apk.sha256" \
+              --target "$GITHUB_SHA" --title "ZYN Launcher $version" \
+              --notes-file "$notes" --latest
+          fi
+          rm -f "$notes"
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/zyn-release.jks"
