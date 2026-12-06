@@ -33,6 +33,13 @@ import com.zyn.launcher.ui.theme.LocalAccent
 fun KeyboardAiSettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    // Read in composition: a language change then updates the messages, which
+    // LocalContext.getString would keep in the language of the first composition.
+    val savedText = stringResource(R.string.keyboard_ai_saved)
+    val invalidEndpointText = stringResource(R.string.keyboard_ai_invalid_endpoint)
+    val invalidModelText = stringResource(R.string.keyboard_ai_invalid_model)
+    val saveErrorText = stringResource(R.string.keyboard_ai_save_error)
+    val setupRequiredText = stringResource(R.string.keyboard_ai_setup_required)
     var config by remember { mutableStateOf(GroqKeyboardAi.config(context)) }
     var endpoint by remember(config.endpoint) { mutableStateOf(config.endpoint) }
     var model by remember(config.model) { mutableStateOf(config.model) }
@@ -87,12 +94,12 @@ fun KeyboardAiSettingsScreen(onBack: () -> Unit) {
                     config = GroqKeyboardAi.config(context)
                     endpoint = config.endpoint
                     model = config.model
-                    status = context.getString(R.string.keyboard_ai_saved)
+                    status = savedText
                 }.onFailure { error ->
                     status = when {
-                        !GroqKeyboardAi.isValidEndpoint(endpoint.trim()) -> context.getString(R.string.keyboard_ai_invalid_endpoint)
-                        model.isBlank() -> context.getString(R.string.keyboard_ai_invalid_model)
-                        else -> context.getString(R.string.keyboard_ai_save_error)
+                        !GroqKeyboardAi.isValidEndpoint(endpoint.trim()) -> invalidEndpointText
+                        model.isBlank() -> invalidModelText
+                        else -> saveErrorText
                     }
                 }
             })
@@ -100,7 +107,7 @@ fun KeyboardAiSettingsScreen(onBack: () -> Unit) {
         if (status.isNotBlank()) item {
             Text(
                 status,
-                color = if (status == context.getString(R.string.keyboard_ai_saved)) Color(0xFF30D158) else Color(0xFFFF6961),
+                color = if (status == savedText) Color(0xFF30D158) else Color(0xFFFF6961),
                 fontSize = 13.sp,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
             )
@@ -148,7 +155,7 @@ fun KeyboardAiSettingsScreen(onBack: () -> Unit) {
                 TextButton(onClick = {
                     val enabled = GroqKeyboardAi.setEnabledAfterConsent(context, true, acceptedDisclosure = true)
                     config = GroqKeyboardAi.config(context)
-                    if (!enabled) status = context.getString(R.string.keyboard_ai_setup_required)
+                    if (!enabled) status = setupRequiredText
                     showConsent = false
                 }) { Text(stringResource(R.string.keyboard_ai_consent_accept), color = LocalAccent.current.primary) }
             },

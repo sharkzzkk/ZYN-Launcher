@@ -394,6 +394,8 @@
         <item quantity="other">%1$s, %2$d уведомления</item>
     </plurals>
     <string name="wallpaper_set_failed">Не удалось установить обои</string>
+    <string name="gif_wallpaper_name">GIF-обои ZYN</string>
+    <string name="gif_wallpaper_description">Анимированный GIF, выбранный из галереи</string>
     <string name="keyboard_title">Клавиатура в стиле iPhone</string>
     <string name="keyboard_ime_name">Клавиатура ZYN</string>
     <string name="keyboard_preview_note" translatable="false">Попробуйте клавиши — клавиатура на телефоне работает так же.</string>
