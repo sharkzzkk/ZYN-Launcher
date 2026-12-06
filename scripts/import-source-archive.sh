@@ -59,7 +59,7 @@ find . -type f \( -name '*.jks' -o -name '*.keystore' -o -name 'keystore.propert
 
 git checkout HEAD -- README.md README.en.md docs/DEVELOPMENT.md \
   scripts/setup-release-signing.sh scripts/import-source-archive.sh \
-  .github/workflows/release.yml
+  .github/workflows/release.yml .github/workflows/ci.yml
 
 git add -A
 if git diff --cached --quiet; then

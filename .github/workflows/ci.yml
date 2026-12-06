@@ -4,6 +4,13 @@ on:
   push:
     branches: ["**"]
     tags-ignore: ["**"]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
   pull_request:
   workflow_dispatch:
 
@@ -16,7 +23,6 @@ permissions:
 
 jobs:
   build:
-    if: ${{ hashFiles('app/build.gradle.kts') != '' }}
     name: Build, test and lint
     runs-on: ubuntu-latest
     timeout-minutes: 45
