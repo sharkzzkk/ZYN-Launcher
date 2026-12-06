@@ -61,6 +61,11 @@ git checkout HEAD -- README.md README.en.md docs/DEVELOPMENT.md \
   scripts/setup-release-signing.sh scripts/import-source-archive.sh \
   .github/workflows/release.yml .github/workflows/ci.yml
 
+# ZIP extraction drops the executable bit, so CI would fail with
+# "./gradlew: Permission denied". Restore it for every entry point.
+chmod 755 gradlew
+find scripts -maxdepth 1 -type f -name '*.sh' -exec chmod 755 {} +
+
 git add -A
 if git diff --cached --quiet; then
   echo "Nenhuma alteração de código encontrada no ZIP."
