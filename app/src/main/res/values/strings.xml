@@ -1,0 +1,464 @@
+<resources>
+    <string name="app_name" translatable="false">ZYN Launcher</string>
+
+    <!-- Home screen -->
+    <string name="search">Search</string>
+    <string name="glass_prompt_title">Enable glass effect</string>
+    <string name="glass_prompt_body">To blur the wallpaper under the dock, the launcher needs All files access. It\'s the only way Android shares the wallpaper image.</string>
+
+    <!-- Long-press menu -->
+    <string name="menu_remove_app">Remove App</string>
+    <string name="menu_app_info">App Info</string>
+    <string name="menu_add_to_dock">Add to Dock</string>
+    <string name="menu_remove_from_dock">Remove from Dock</string>
+    <string name="menu_dock_full">Dock is full</string>
+    <string name="menu_hide_app">Hide App</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_done">Done</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+
+    <!-- Settings: main page -->
+    <string name="settings_title">Settings</string>
+    <string name="default_home_select">Select default home screen</string>
+    <string name="default_home_active">ZYN is your home screen</string>
+    <string name="row_general">General</string>
+    <string name="row_language">Language</string>
+    <string name="row_grid">Screen Grid</string>
+    <string name="row_transition">Transition Effect</string>
+    <string name="row_animations">App Animations</string>
+    <string name="row_hidden_apps">Hidden Apps</string>
+    <string name="row_change_icon">Change App Icon</string>
+    <string name="row_change_name">Change App Name</string>
+    <string name="row_dynamic_color">Dynamic Color</string>
+    <string name="row_version">Version</string>
+    <string name="row_license">License</string>
+    <string name="row_about">About</string>
+    <string name="about_credits">Credits to Shark.</string>
+    <string name="about_whatsapp" translatable="false">WhatsApp</string>
+    <string name="about_github" translatable="false">GitHub</string>
+
+    <!-- Settings: general -->
+    <string name="general_hide_navigation">Hide navigation</string>
+    <string name="general_blur">Blur effect</string>
+    <string name="general_custom_text_size">Custom text size</string>
+    <string name="general_wallpaper_access">Allow wallpaper access</string>
+    <string name="general_wallpaper_access_body">The blur needs to read your wallpaper. Android only allows that with All files access; ZYN never reads anything else.</string>
+
+    <!-- Settings: transition -->
+    <string name="transition_section">Home Screen Pages</string>
+    <string name="effect_default">Default</string>
+    <string name="effect_rotation">Rotation</string>
+    <string name="effect_flip">Flip</string>
+    <string name="effect_zoom_in">Zoom in</string>
+    <string name="effect_alpha">Alpha</string>
+
+    <!-- Settings: animations -->
+    <string name="animations_resume">Resume animation</string>
+    <string name="animations_resume_description">Icons zoom into place when you return to the home screen.</string>
+    <string name="animations_open_close">Open/close apps animation</string>
+    <string name="animations_open_close_description">Apps grow out of their icon when you open them.</string>
+
+    <!-- Settings: app customization -->
+    <string name="hidden_apps_description">Hidden apps disappear from the home screen but stay installed.</string>
+    <string name="change_icon_description">Tap an app to pick an image from your gallery as its icon.</string>
+    <string name="change_name_description">Tap an app to change the name shown under its icon.</string>
+    <string name="icon_import_failed">Couldn\'t read this image</string>
+    <string name="rename_title">Rename app</string>
+    <string name="rename_original">Original name: %1$s</string>
+    <string name="license_summary">ZYN Launcher is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.</string>
+    <string name="license_open_website">Open on gnu.org</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="menu_edit_home">Edit Home Screen</string>
+    <string name="menu_rename_folder">Rename</string>
+    <string name="edit_edit">Edit</string>
+    <string name="edit_done">Done</string>
+    <string name="edit_remove_selected">Remove (%1$d)</string>
+    <string name="edit_customize">Customize</string>
+    <string name="edit_wallpapers">Wallpapers</string>
+    <string name="remove_dialog_title">Remove “%1$s”?</string>
+    <string name="remove_dialog_message">The app stays installed, it just leaves the Home Screen.</string>
+    <string name="remove_dialog_remove_from_home">Remove from Home Screen</string>
+    <string name="remove_dialog_uninstall">Delete App</string>
+    <string name="row_import">Import Layout</string>
+    <string name="import_title">Import Layout</string>
+    <string name="import_description">Bring your Home Screen over from another launcher: pages, folders and the dock. Works with launchers based on Android\'s Launcher3, like iOS27L.</string>
+    <string name="import_choose_launcher">Launcher</string>
+    <string name="import_no_launchers">No compatible launchers found.</string>
+    <string name="import_not_allowed">This launcher doesn\'t allow other apps to read its layout.</string>
+    <string name="import_summary">What will be imported</string>
+    <string name="import_pages">Pages</string>
+    <string name="import_folders">Folders</string>
+    <string name="import_apps_on_home">Apps on Home Screen</string>
+    <string name="import_remove_others">Remove other apps from Home Screen</string>
+    <string name="import_widgets_note">Widgets are not imported yet. Apps removed from the Home Screen stay installed.</string>
+    <string name="import_action">Import</string>
+    <string name="import_confirm_title">Import from %1$s?</string>
+    <string name="import_confirm_message">Your current Home Screen layout will be replaced.</string>
+    <string name="import_done">Home Screen imported</string>
+    <plurals name="import_remove_others_count">
+        <item quantity="one">%d app that isn\'t on its Home Screen</item>
+        <item quantity="other">%d apps that aren\'t on its Home Screen</item>
+    </plurals>
+    <string name="menu_add_to_home">Add to Home Screen</string>
+    <string name="library_title">App Library</string>
+    <string name="library_suggestions">Suggestions</string>
+    <string name="library_recently_added">Recently Added</string>
+    <string name="library_other">Other</string>
+    <string name="search_suggestions">Suggestions</string>
+    <string name="search_show_more">Show More</string>
+    <string name="search_show_less">Show Less</string>
+    <string name="search_hint">Search</string>
+    <string name="search_web">Search the web for “%1$s”</string>
+
+    <!-- Interface settings -->
+    <string name="row_glass">Glass &amp; Blur</string>
+    <string name="row_icons">Icons</string>
+    <string name="row_home_screen">Home Screen &amp; Dock</string>
+    <string name="row_context_menu">Context Menu</string>
+    <string name="glass_section_panels">Dock, pills and menus</string>
+    <string name="glass_tint">Glass brightness</string>
+    <string name="glass_edge">Edge highlight</string>
+    <string name="glass_style">Glass style</string>
+    <string name="glass_style_frosted">Frosted</string>
+    <string name="glass_style_liquid">Liquid</string>
+    <string name="glass_refraction">Refraction</string>
+    <string name="glass_tilt_light">Highlight follows tilt</string>
+    <string name="glass_section_background">Background</string>
+    <string name="glass_home_blur">Blur behind folders and menus</string>
+    <string name="glass_home_blur_radius">Blur strength</string>
+    <string name="icons_size">Icon size</string>
+    <string name="icons_corner">Corner rounding</string>
+    <string name="icons_labels">App names</string>
+    <string name="icons_edge">Edge highlight</string>
+    <string name="icons_footer">0% is a square, 100% a circle. Label size is in General.</string>
+    <string name="icons_section_appearance">Appearance</string>
+    <string name="icons_appearance_default">Default</string>
+    <string name="icons_appearance_dark">Dark</string>
+    <string name="icons_appearance_tinted">Tinted</string>
+    <string name="icons_appearance_auto">Automatic</string>
+    <string name="icons_tint_custom">Restyle custom icons</string>
+    <string name="icons_section_tint">Tint color</string>
+    <string name="icons_tint_wallpaper">From wallpaper</string>
+    <string name="icons_tint_saturation">Saturation</string>
+    <string name="home_section_dock">Dock</string>
+    <string name="home_show_dock">Show dock</string>
+    <string name="home_dock_background">Dock background</string>
+    <string name="home_dock_apps">Apps in dock</string>
+    <string name="home_section_pages">Pages</string>
+    <string name="home_page_pill">Search pill and page dots</string>
+    <string name="home_app_library">App Library</string>
+    <string name="menu_dim">Background dimming</string>
+    <string name="menu_section_items">Items</string>
+    <string name="menu_shortcuts">App shortcuts</string>
+    <string name="menu_dock_toggle">Add to / Remove from Dock</string>
+    <string name="menu_rename_folder_setting">Rename folder</string>
+    <string name="edit_add_widget">Add Widget</string>
+    <string name="widget_add">Add Widget</string>
+    <string name="widget_gallery_search">Search Widgets</string>
+    <string name="widget_remove">Remove Widget</string>
+    <string name="stack_edit">Edit Stack</string>
+    <string name="stack_remove">Remove Stack</string>
+    <string name="stack_smart">Smart Stack</string>
+    <string name="stack_smart_description">Widgets stacked in one place. Swipe up or down to see the next one.</string>
+    <string name="stack_take_out">Move to Home Screen</string>
+    <string name="stack_remove_widget">Remove from Stack</string>
+    <string name="stack_reorder">Reorder</string>
+    <string name="widget_choose_photo">Choose Photo</string>
+    <string name="widget_clock">Clock</string>
+    <string name="widget_calendar">Calendar</string>
+    <string name="widget_weather">Weather</string>
+    <string name="widget_photo">Photo</string>
+    <string name="widget_battery">Battery</string>
+    <string name="widget_suggestions">App Suggestions</string>
+    <string name="widget_clock_description">See the current time at home and around the world.</string>
+    <string name="widget_calendar_description">Track the day of the month and your upcoming events.</string>
+    <string name="widget_weather_description">See the current weather conditions and forecast for a location.</string>
+    <string name="widget_photo_description">Keep a favorite photo on your Home Screen.</string>
+    <string name="widget_battery_description">View the battery level of your phone.</string>
+    <string name="widget_suggestions_description">Get app suggestions based on how you use your phone.</string>
+    <string name="widget_variant_clock">Clock</string>
+    <string name="widget_variant_world_clock">World Clock</string>
+    <string name="widget_variant_month">Month</string>
+    <string name="widget_variant_up_next">Up Next</string>
+    <string name="widget_variant_weather_snapshot">Weather Snapshot</string>
+    <string name="widget_variant_hourly">Hourly Outlook</string>
+    <string name="widget_variant_full_forecast">Full Forecast</string>
+    <string name="widget_variant_photo_small">Small Photo</string>
+    <string name="widget_variant_photo_medium">Medium Photo</string>
+    <string name="widget_variant_photo_large">Large Photo</string>
+    <string name="widget_variant_status">Status</string>
+    <string name="widget_variant_app_suggestion">App Suggestion</string>
+    <string name="city_now">Now</string>
+    <string name="city_paris">Paris</string>
+    <string name="city_new_york">New York</string>
+    <string name="city_london">London</string>
+    <string name="clock_today">Today</string>
+    <string name="clock_tomorrow">Tomorrow</string>
+    <string name="clock_yesterday">Yesterday</string>
+    <string name="clock_offset_hours">%1$sHRS</string>
+    <string name="calendar_no_permission">Tap to show your events.</string>
+    <string name="calendar_no_events">No more events</string>
+    <string name="calendar_all_day">All day</string>
+    <string name="weather_high_low">H:%1$s L:%2$s</string>
+    <string name="weather_set_location">Tap to choose a location</string>
+    <string name="weather_loading">Loading weather…</string>
+    <string name="weather_clear">Clear</string>
+    <string name="weather_mainly_clear">Mainly Clear</string>
+    <string name="weather_partly_cloudy">Partly Cloudy</string>
+    <string name="weather_cloudy">Cloudy</string>
+    <string name="weather_fog">Fog</string>
+    <string name="weather_drizzle">Drizzle</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_freezing_rain">Freezing Rain</string>
+    <string name="weather_snow">Snow</string>
+    <string name="weather_showers">Showers</string>
+    <string name="weather_snow_showers">Snow Showers</string>
+    <string name="weather_thunderstorm">Thunderstorm</string>
+    <string name="weather_location">Location</string>
+    <string name="weather_current_location">Current Location</string>
+    <string name="weather_search_city">Search City</string>
+    <string name="weather_search_hint">City name</string>
+
+    <!-- First-run setup (onboarding) -->
+    <string name="onboarding_hello_description">Hello</string>
+    <string name="onboarding_logo_description">ZYN Launcher logo</string>
+    <string name="onboarding_welcome_title">Welcome to %1$s</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_not_now">Not Now</string>
+    <string name="onboarding_progress">Step %1$d of %2$d</string>
+    <string name="onboarding_language_title">Choose Your Language</string>
+    <string name="onboarding_home_title">Make ZYN Your Home Screen</string>
+    <string name="onboarding_home_body">So the Home button and gesture bring you here.</string>
+    <string name="onboarding_home_action">Set as Default</string>
+    <string name="onboarding_wallpaper_title">Allow Wallpaper Access</string>
+    <string name="onboarding_wallpaper_body">Android calls it All files access. ZYN only reads your wallpaper, to blur it under the glass.</string>
+    <string name="onboarding_wallpaper_action">Allow Access</string>
+    <string name="onboarding_import_title">Import Your Home Screen</string>
+    <string name="onboarding_import_body">Bring your pages, folders and dock from your previous launcher.</string>
+    <string name="onboarding_appearance_title">Choose Icon Look</string>
+    <string name="onboarding_appearance_body">It changes every icon on your Home Screen.</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="finish_setup_title">Finish Setting Up</string>
+
+    <!-- Settings: screen grid, icon sizes by area, layout lock -->
+    <string name="grid_columns">Columns</string>
+    <string name="grid_rows">Rows</string>
+    <string name="grid_section_margins">Margins</string>
+    <string name="grid_margin_side">Sides</string>
+    <string name="grid_margin_top">Top</string>
+    <string name="grid_margin_bottom">Bottom</string>
+    <string name="grid_alignment">Vertical position</string>
+    <string name="grid_align_top">Top</string>
+    <string name="grid_align_center">Center</string>
+    <string name="grid_align_bottom">Bottom</string>
+    <string name="grid_apply">Apply</string>
+    <string name="grid_too_small">A widget on your Home Screen doesn\'t fit this grid.</string>
+    <string name="icons_section_areas">Sizes by Area</string>
+    <string name="area_home">Home Screen</string>
+    <string name="area_dock">Dock</string>
+    <string name="area_folders">Folders</string>
+    <string name="area_custom">Custom</string>
+    <string name="area_custom_icon_size">Own icon size</string>
+    <string name="area_custom_label_size">Own name size</string>
+    <string name="area_label_size">Name size</string>
+    <string name="area_labels_default">Default</string>
+    <string name="area_labels_show">Show</string>
+    <string name="area_labels_hide">Hide</string>
+    <string name="home_section_layout">Layout</string>
+    <string name="layout_lock">Lock Home Screen layout</string>
+    <string name="import_locked">The Home Screen layout is locked. Unlock it to import.</string>
+
+    <!-- App Library customization -->
+    <string name="library_pinned">Pinned</string>
+    <string name="library_all_apps">All Apps</string>
+    <string name="library_view_switch">View: %1$s</string>
+    <string name="library_view_categories">Categories</string>
+    <string name="library_view_grid">Grid</string>
+    <string name="library_view_list">List</string>
+    <string name="library_choose_category">Category</string>
+    <string name="library_category_automatic">Automatic</string>
+    <string name="menu_library_pin">Pin in App Library</string>
+    <string name="menu_library_unpin">Unpin</string>
+    <string name="menu_library_category">Category…</string>
+    <string name="menu_library_category_setting">App Library Category</string>
+    <string name="library_section_view">View</string>
+    <string name="library_section_smart">Smart Groups</string>
+    <string name="library_section_new_apps">New Apps</string>
+    <string name="library_new_home">Home Screen and App Library</string>
+    <string name="library_new_library_only">App Library Only</string>
+    <string name="library_page_off">The App Library page is off in Home Screen &amp; Dock settings. Its apps stay in search.</string>
+    <string name="library_new_category">New Category</string>
+    <string name="library_section_order">Order</string>
+    <string name="library_move_up">Move Up</string>
+    <string name="library_move_down">Move Down</string>
+    <string name="library_reorder">Reorder</string>
+    <string name="library_category_name">Name</string>
+    <string name="library_name_empty">Enter a name.</string>
+    <string name="library_name_duplicate">A category with this name already exists.</string>
+    <string name="library_name_limit">You can’t add more categories.</string>
+    <string name="library_in_category">In This Category</string>
+    <string name="library_other_apps">Other Apps</string>
+    <string name="library_delete_category">Delete Category</string>
+    <string name="library_delete_confirm">Tap Again to Delete</string>
+    <string name="library_delete_footer">Its apps go back to their automatic categories.</string>
+    <string name="library_add_apps">Add Apps</string>
+    <plurals name="library_app_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+
+    <string name="gestures_home">Gestures and Home</string>
+    <string name="gesture_assignments">Gestures</string>
+    <string name="gesture_home_behavior">Returning to Home</string>
+    <string name="gesture_swipe_up">Swipe up</string>
+    <string name="gesture_swipe_down">Swipe down</string>
+    <string name="gesture_double_tap">Double tap on empty space</string>
+    <string name="gesture_repeat_home">Press Home again</string>
+    <string name="gesture_none">No action</string>
+    <string name="gesture_open_app">Open app</string>
+    <string name="home_main_page">Main home page</string>
+    <string name="home_return_stay">Keep the current page</string>
+    <string name="home_return_main">Return to the main page</string>
+    <string name="home_page_number">Page %1$d</string>
+    <string name="home_show_today">Show Today</string>
+    <string name="home_haptics">Haptic feedback</string>
+    <string name="gesture_library_unavailable">App Library (disabled)</string>
+    <string name="gesture_app_unavailable">%1$s · profile %2$s (unavailable)</string>
+    <string name="gesture_app_name">%1$s · profile %2$s</string>
+    <string name="gesture_profile">Profile %1$s</string>
+    <string name="island_title">Island</string>
+    <string name="island_enable">Enable Island</string>
+    <string name="island_window_access">Island accessibility service</string>
+    <string name="island_music_access">Notification access for music and timers</string>
+    <string name="island_charge_setting">Show charging connection</string>
+    <string name="island_allow">Allow</string>
+    <string name="island_allowed">Allowed</string>
+    <string name="island_off">Off</string>
+    <string name="island_need_window">Turn on the Island accessibility service</string>
+    <string name="island_need_music">Allow music access</string>
+    <string name="island_need_connection">Connect music access to use Island</string>
+    <string name="island_ready">Ready</string>
+    <string name="island_connect">Connect music access</string>
+    <string name="island_expand">Show music controls</string>
+    <string name="island_collapse">Collapse</string>
+    <string name="island_open_player">Open player</string>
+    <string name="island_music">Music</string>
+    <string name="island_playing">Playback active</string>
+    <string name="island_paused">Paused</string>
+    <string name="island_play">Play</string>
+    <string name="island_pause">Pause</string>
+    <string name="island_previous">Previous track</string>
+    <string name="island_next">Next track</string>
+    <string name="island_seek">Playback position</string>
+    <string name="island_charging">Charging</string>
+    <string name="island_percent">%1$d%%</string>
+    <string name="island_player_unavailable">Player is unavailable</string>
+    <string name="island_timer">Timer</string>
+    <string name="island_stopwatch">Stopwatch</string>
+    <string name="island_alarm">Alarm</string>
+    <string name="island_open_app">Open app</string>
+    <string name="island_action_unavailable">Action is unavailable</string>
+    <string name="island_window_description">Shows Island around the camera.</string>
+    <string name="island_restricted">Allow restricted settings</string>
+    <string name="island_restricted_footer">If Android blocks the Island service: App info → ⋮ → Allow restricted settings.</string>
+    <string name="island_section_behavior">Behavior</string>
+    <string name="island_always_on">Always show</string>
+    <string name="island_timers_setting">Timers and alarms</string>
+    <string name="island_collapse_delay">Collapse after</string>
+    <string name="island_seconds">%1$d s</string>
+    <string name="island_section_look">Appearance</string>
+    <string name="island_blur_setting">Blur</string>
+    <string name="island_artwork_tint">Album art color</string>
+    <string name="island_pill_width">Capsule width</string>
+    <string name="island_side_margin">Card side margins</string>
+    <string name="island_top_offset">Vertical offset</string>
+    <string name="island_blur_footer">Blur works where Android allows it: not in battery saver or with window blurs turned off.</string>
+    <string name="island_access_unavailable">This access screen is unavailable</string>
+    <!-- Settings: folders -->
+    <string name="folders_panel">Folder Panel</string>
+    <string name="folders_width">Width</string>
+    <string name="folders_height">Height</string>
+    <string name="folders_dim">Background dimming</string>
+    <string name="folders_custom_glass">Custom folder glass</string>
+    <string name="folders_content">Contents</string>
+    <string name="folders_show_title">Show folder name</string>
+    <string name="folders_title_size">Folder name size</string>
+    <string name="folders_page_indicator">Page indicator</string>
+    <string name="folders_app_icons">App icons and labels</string>
+    <string name="badges_section">Notification Badges</string>
+    <string name="badges_off">Off</string>
+    <string name="badges_number">Number</string>
+    <string name="badges_dot">Dot</string>
+    <string name="badges_access">Notification Access</string>
+    <string name="badges_connect">Reconnect</string>
+    <plurals name="icon_badge_description">
+        <item quantity="one">%1$s, %2$d notification</item>
+        <item quantity="other">%1$s, %2$d notifications</item>
+    </plurals>
+    <string name="wallpaper_set_failed">Couldn’t set the wallpaper</string>
+    <string name="gif_wallpaper_name">ZYN GIF wallpaper</string>
+    <string name="gif_wallpaper_description">Animated GIF selected from your gallery</string>
+
+    <!-- iPhone-inspired system keyboard settings -->
+    <string name="keyboard_ime_name" translatable="false">ZYN Keyboard</string>
+    <string name="keyboard_title" translatable="false">iOS-style Keyboard</string>
+    <string name="keyboard_preview_title" translatable="false">A little iPhone-inspired polish</string>
+    <string name="keyboard_preview_subtitle" translatable="false">Soft keys, familiar layout, ZYN finish</string>
+    <string name="keyboard_preview_note" translatable="false">Try the keys here — the keyboard on your phone works the same way.</string>
+    <string name="keyboard_preview_field" translatable="false">Message</string>
+    <string name="keyboard_setup_header" translatable="false">Use it across your phone</string>
+    <string name="keyboard_enable" translatable="false">Enable ZYN Keyboard</string>
+    <string name="keyboard_enable_detail" translatable="false">Allow it in Android keyboard settings. You only need to do this once.</string>
+    <string name="keyboard_enabled" translatable="false">Enabled in Android settings</string>
+    <string name="keyboard_select" translatable="false">Choose ZYN Keyboard</string>
+    <string name="keyboard_select_detail" translatable="false">Set it as the current keyboard to use it in other apps.</string>
+    <string name="keyboard_selected" translatable="false">Currently selected as your keyboard</string>
+    <string name="keyboard_setup_footer" translatable="false">Android keeps this step in your hands. ZYN opens the system screen; it cannot enable or select a keyboard for you.</string>
+    <string name="keyboard_privacy_header" translatable="false">Privacy, plainly</string>
+    <string name="keyboard_privacy_title" translatable="false">Your typing stays on your device</string>
+    <string name="keyboard_limits_note" translatable="false">Next-word suggestions use only locally saved text when learning is enabled. No autocorrect or voice typing. Secure fields may use another keyboard.</string>
+
+    <!-- Local keyboard learning and history controls -->
+    <string name="keyboard_privacy_body" translatable="false">Text learning is off by default. When enabled, up to 100 recent typing sessions are stored in ZYN private storage on this device, excluded from Android backup and device transfer. Nothing is uploaded. Pause learning or erase the history here. Password fields and editors that request no personalized learning are skipped. Android still shows its standard keyboard warning.</string>
+    <string name="keyboard_learn_header" translatable="false">Local text learning</string>
+    <string name="keyboard_learn_toggle" translatable="false">Save typed text for predictions</string>
+    <string name="keyboard_learn_detail" translatable="false">Off by default. When on, the 100 most recent typing sessions are kept on this device only. They are not uploaded or backed up.</string>
+    <string name="keyboard_learn_detail_short" translatable="false">Recent typing stays on this device</string>
+    <string name="keyboard_history_none" translatable="false">Nothing saved yet</string>
+    <string name="keyboard_history_count" translatable="false">%1$d saved sessions</string>
+    <string name="keyboard_history_empty" translatable="false">No saved text yet. Turn on local learning to build predictions.</string>
+    <string name="keyboard_history_clear" translatable="false">Erase all saved text</string>
+    <string name="keyboard_history_warning" translatable="false">Saved sessions can contain private messages. Avoid enabling this on a shared phone; anyone with access to this device may be able to read app data.</string>
+    <string name="keyboard_clear_title" translatable="false">Erase saved keyboard history?</string>
+    <string name="keyboard_clear_body" translatable="false">This permanently deletes all locally saved typing sessions and the words learned from them.</string>
+    <string name="keyboard_clear_action" translatable="false">Erase history</string>
+    <string name="keyboard_features_header" translatable="false">Personalization</string>
+    <string name="keyboard_clean_privacy_note" translatable="false">Local learning is optional and stays on this device. AI is opt-in and runs only when you tap its button. Password and sensitive fields are blocked.</string>
+    <string name="keyboard_ai_title" translatable="false">AI writing suggestions</string>
+    <string name="keyboard_ai_tap_note" translatable="false">Optional Groq connection · nothing is sent automatically</string>
+    <string name="keyboard_ai_provider_header" translatable="false">Provider</string>
+    <string name="keyboard_ai_endpoint" translatable="false">HTTPS Chat Completions endpoint</string>
+    <string name="keyboard_ai_model" translatable="false">Model ID</string>
+    <string name="keyboard_ai_key" translatable="false">API key</string>
+    <string name="keyboard_ai_key_saved" translatable="false">Key saved · enter a new key to replace it</string>
+    <string name="keyboard_ai_key_placeholder" translatable="false">Paste your Groq API key</string>
+    <string name="keyboard_ai_key_note" translatable="false">The key is encrypted on this device with Android Keystore and excluded from Android backups. Leave the field blank to keep the saved key.</string>
+    <string name="keyboard_ai_saved" translatable="false">Settings saved</string>
+    <string name="keyboard_ai_invalid_endpoint" translatable="false">Enter an HTTPS URL ending in /chat/completions.</string>
+    <string name="keyboard_ai_invalid_model" translatable="false">Enter a model ID.</string>
+    <string name="keyboard_ai_save_error" translatable="false">Could not save settings.</string>
+    <string name="keyboard_ai_usage_header" translatable="false">On-demand requests</string>
+    <string name="keyboard_ai_enable" translatable="false">Enable AI suggestions</string>
+    <string name="keyboard_ai_enabled" translatable="false">Enabled · tap the sparkle to request suggestions</string>
+    <string name="keyboard_ai_disabled" translatable="false">Off</string>
+    <string name="keyboard_ai_usage_note" translatable="false">Typing never triggers a request. When you tap the sparkle, up to the last 160 characters typed in the current field are sent to this endpoint to generate up to 3 suggestions. The provider handles that text under its own terms and may apply usage limits or charges. Avoid sensitive text.</string>
+    <string name="keyboard_ai_consent_title" translatable="false">Allow on-demand AI requests?</string>
+    <string name="keyboard_ai_consent_body" translatable="false">When you tap the sparkle, up to the last 160 characters you typed in the current field will be sent to %1$s. No request runs on each keystroke. The provider may process this text under its own terms. Avoid passwords and sensitive text. Continue?</string>
+    <string name="keyboard_ai_consent_accept" translatable="false">Enable</string>
+    <string name="keyboard_ai_setup_required" translatable="false">Save a valid endpoint and API key before enabling AI.</string>
+    <string name="keyboard_ai_request_failed" translatable="false">AI suggestions are unavailable. Check the endpoint, model, key, or connection.</string>
+</resources>

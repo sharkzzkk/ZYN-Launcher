@@ -1,111 +1,139 @@
-# Developing ZYN Launcher
+# Desenvolvendo o ZYN Launcher
 
-This guide covers the Android project, local builds, release signing and GitHub Actions. The user-facing overview and installation steps are in the [Portuguese README](../README.md) and [English README](../README.en.md).
+Este guia reúne a arquitetura, os requisitos e os comandos para trabalhar no código do ZYN. Para instalar o app, consulte o [README](../README.md). Para criar a chave de release e publicar uma versão, siga [Publicação e assinatura](RELEASING.md).
 
-## Project overview
+## Visão geral
 
-ZYN Launcher is a single-module Android application written in Kotlin and Jetpack Compose.
+O ZYN é um aplicativo Android nativo escrito em Kotlin, com interface em Jetpack Compose. O launcher, os serviços do sistema e a persistência ficam no mesmo módulo Android (`app`).
 
-- MainActivity is the Android HOME activity and coordinates the launcher surface.
-- SettingsActivity hosts the settings experience.
-- LauncherViewModel exposes launcher state to Compose.
-- data/ contains app discovery, layout models, persistence, widgets and weather data.
-- settings/ contains persisted preferences and migration logic.
-- ui/home/, ui/menu/ and ui/settings/ contain the main Compose surfaces.
-- ui/glass/, ui/shape/, ui/icon/ and ui/theme/ contain shared visual primitives.
-- island/ implements the optional media capsule and its system-bound services.
-- keyboard/ contains the optional input method.
+```text
+┌───────────────────────────────────────────────────────────┐
+│ MainActivity / SettingsActivity                            │
+├───────────────────────────────────────────────────────────┤
+│ Jetpack Compose                                             │
+│ Home · Dock · Folders · Library · Widgets · Settings        │
+├─────────────────────────┬─────────────────────────────────┤
+│ LauncherViewModel       │ SettingsViewModel                │
+├─────────────────────────┴─────────────────────────────────┤
+│ data/                                                       │
+│ Layout · AppLibrary · Widgets · Weather · Calendar          │
+├───────────────────────────────────────────────────────────┤
+│ Android platform                                            │
+│ PackageManager · AppWidgets · MediaSession · Wallpaper      │
+└───────────────────────────────────────────────────────────┘
 
-The project is not an AOSP Launcher3 fork.
+ Serviços independentes:
+   island/    → janela/cápsula e controles de sessões de mídia
+   keyboard/  → método de entrada e sugestões de texto sob demanda
+   GifWallpaperService → renderização de GIF como live wallpaper
+```
 
-## Requirements
+### Camadas principais
 
-- JDK 17
-- Android SDK with platform 37 and the build tools required by Android Gradle Plugin
-- Android Studio is optional; the Gradle wrapper is included
+| Diretório | Responsabilidade |
+| --- | --- |
+| `ui/home/` | Páginas, dock, grade, pastas, gestos, edição e transições. |
+| `ui/library/` | Biblioteca de apps, categorias, busca e índice alfabético. |
+| `ui/widgets/` | Host de widgets Android, widgets integrados e Smart Stacks. |
+| `ui/glass/` | Material de vidro, blur, geometria, luz e shaders. |
+| `ui/settings/` | Telas, componentes e navegação das configurações. |
+| `data/` | Modelos, armazenamento, migrações, importação/exportação e repositórios. |
+| `island/` | Janela da Island, acesso, mídia, timers e estado de execução. |
+| `keyboard/` | IME, composição do teclado, aprendizado local e sugestões opcionais. |
+| `settings/` | Preferências, idioma, ícones, comportamento da Home e configuração da Island. |
 
-The Gradle plugin and Kotlin versions are pinned in the root build.gradle.kts. Use the wrapper rather than a globally installed Gradle.
+O manifesto Android (`app/src/main/AndroidManifest.xml`) declara as atividades e serviços que precisam ser conhecidos pelo sistema. Permissões especiais são solicitadas em contexto e concedidas pelo usuário nas telas do Android.
 
-## Build and test
+## Stack e versões
 
-Run commands from the repository root:
+- Android `minSdk 31` (Android 12) e `compileSdk 37`.
+- Kotlin com Jetpack Compose e Material 3.
+- Android Gradle Plugin `9.4.1`.
+- Kotlin Compose plugin `2.4.21`.
+- Gradle Wrapper `9.8.1`.
+- Java/JVM target 17.
+- Testes unitários com JUnit 4.
 
-~~~bash
+As versões exatas do build ficam em `build.gradle.kts`, `app/build.gradle.kts` e `gradle/wrapper/gradle-wrapper.properties`. Atualize-as conscientemente e valide o build antes de publicar.
+
+## Preparar o ambiente
+
+Instale JDK 17 e Android SDK com a plataforma 37. No Android Studio, abra a pasta raiz do repositório e aguarde a sincronização do Gradle.
+
+Confira o Java:
+
+```bash
+java -version
+```
+
+Confira o wrapper:
+
+```bash
+./gradlew --version
+```
+
+## Compilar e testar
+
+Build de desenvolvimento:
+
+```bash
 ./gradlew :app:assembleDebug
+```
+
+Testes unitários:
+
+```bash
 ./gradlew :app:testDebugUnitTest
+```
+
+Lint Android:
+
+```bash
 ./gradlew :app:lintDebug
-~~~
+```
 
-Install a debug build on a connected device:
+Build completo usado pelo CI:
 
-~~~bash
+```bash
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
+```
+
+O APK de debug aparece em `app/build/outputs/apk/debug/`. Em um dispositivo conectado e autorizado pelo ADB, também é possível instalar com:
+
+```bash
 ./gradlew :app:installDebug
-~~~
+```
 
-A release build is minified and must be signed with the persistent project key. Do not distribute a debug-signed release APK.
+### Debug e release
 
-## Release signing — one-time setup
+| Variante | Objetivo | Assinatura |
+| --- | --- | --- |
+| `debug` | Desenvolvimento, depuração e iteração rápida. | Chave de debug do Android. |
+| `release` | Distribuição, R8 e redução de recursos. | Chave persistente quando as variáveis `ZYN_*` estão definidas; a configuração local mantém o fallback de debug para testes. |
 
-The release workflow refuses to build or publish unless all four signing secrets exist. This prevents disposable GitHub-hosted runner debug keys from producing APKs that Android cannot install as updates.
+O workflow de Release recusa publicar quando os segredos da chave não estão configurados. Não distribua um APK de debug como se fosse uma atualização de produção.
 
-From a checkout of this repository, run:
+## Persistência, privacidade e permissões
 
-~~~bash
-gh auth login -s repo
-bash scripts/setup-release-signing.sh
-~~~
+- Layout e preferências do launcher são persistidos no dispositivo.
+- O clima consulta Open-Meteo quando o usuário abre ou atualiza a previsão.
+- O calendário só é lido quando o usuário habilita conteúdo de eventos.
+- A Island usa os acessos especiais do Android para janela e sessões de mídia compatíveis.
+- A IA do teclado é opcional. Digitar não gera requisição; ao tocar na ação de sugestões, até 160 caracteres do campo atual podem ser enviados ao endpoint HTTPS configurado. O usuário precisa salvar a configuração e aceitar o aviso específico do host. Campos privados não disparam a chamada.
+- A chave da API do teclado é criptografada com Android Keystore no dispositivo.
 
-The script:
+Não adicione analytics, publicidade, trackers ou envio de conteúdo de digitação em segundo plano. Mudanças que afetem privacidade precisam ser explicadas na interface e nesta documentação.
 
-1. Generates a permanent JKS keystore and a random password pair.
-2. Verifies the alias and keystore.
-3. Registers these GitHub Actions secrets in sharkzzkk/ZYN-Launcher:
-   - ZYN_KEYSTORE_BASE64
-   - ZYN_KEYSTORE_PASSWORD
-   - ZYN_KEY_ALIAS
-   - ZYN_KEY_PASSWORD
-4. Saves a private backup under ~/ZYN-Launcher-signing-backup.
+## Convenções para contribuições
 
-The script deliberately refuses to overwrite any existing signing secret or local keystore. If a key already exists, keep using that exact key; do not generate a replacement.
-
-**Back up the entire signing folder in two secure locations.** Never commit the JKS file or credentials. Losing the key prevents future in-place updates for installations signed with it.
-
-## Importing the supplied source archive
-
-After cloning the repository and configuring signing, import the project ZIP:
-
-~~~bash
-bash scripts/import-source-archive.sh /path/to/ZYN-Launcher-GIF-wallpaper.zip
-~~~
-
-The script checks that all four secrets are present, copies the Android project, removes local build/IDE state and keystore files, preserves the reviewed documentation and release workflow, then commits and pushes the source to main.
-
-## How releases work
-
-The Release workflow runs when app/build.gradle.kts changes on main, or when started manually from **Actions → Release → Run workflow**.
-
-It reads versionName and versionCode, restores the persistent keystore outside the checkout, verifies its alias, runs unit tests and assembleRelease, verifies the APK signature, calculates SHA-256, and publishes the versioned APK to a GitHub Release.
-
-To publish a new version, increment both values in app/build.gradle.kts:
-
-~~~kotlin
-versionCode = 4
-versionName = "0.4.0"
-~~~
-
-Use a strictly increasing versionCode. Keep the same keystore and alias for every release. The workflow never falls back to a temporary signing key.
+- Mantenha nomes de classes, funções, variáveis e comentários em inglês.
+- Coloque textos de interface em `app/src/main/res/values/strings.xml` e adicione/atualize os diretórios de idioma necessários.
+- Preserve migrações de preferências: não reutilize chaves antigas com outro significado.
+- Teste mudanças de persistência, gestos, permissões e estado da Island no mínimo em um dispositivo Android real quando possível.
+- Não inclua `local.properties`, arquivos de assinatura, credenciais, APKs ou saídas de build no commit.
 
 ## CI
 
-The CI workflow builds the debug APK, runs JVM unit tests and Android lint on pushes and pull requests. Release signing secrets are not needed for debug CI.
+O workflow [CI](../.github/workflows/ci.yml) executa build de debug, testes unitários e lint em pushes e pull requests. O APK de debug e os relatórios são enviados como artefatos temporários do GitHub Actions.
 
-## Repository rules
-
-- Keep code, comments, KDoc and identifiers in English.
-- Keep user-facing strings in Android string resources and provide translations consistently.
-- Do not add ads, analytics, trackers, crash reporters, Firebase or Google Play Services.
-- Every permission must support a documented feature and be explained in the manifest.
-- Do not add non-functional controls or claim device validation from a successful compile alone.
-- Never clear launcher data, uninstall the app or reset the default HOME app on a user's device without explicit approval.
-
-See AGENTS.md for the complete engineering and validation rules.
+O workflow [Release](../.github/workflows/release.yml) compila a variante de produção, usa a chave persistente armazenada nos GitHub Actions Secrets e anexa o APK a uma GitHub Release. O processo está descrito em [RELEASING.md](RELEASING.md).

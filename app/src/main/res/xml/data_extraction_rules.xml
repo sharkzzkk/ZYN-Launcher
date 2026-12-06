@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same as the platform default: the layout and settings are included in the user's own device
+     backup and device-to-device transfer. Nothing is sent anywhere by the launcher itself. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- The user's keyboard history can contain private text; never back it up. -->
+        <exclude domain="sharedpref" path="zyn_keyboard_learning.xml" />
+        <!-- AI preferences contain an encrypted provider credential; never back them up. -->
+        <exclude domain="sharedpref" path="zyn_keyboard_ai.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="zyn_keyboard_learning.xml" />
+        <exclude domain="sharedpref" path="zyn_keyboard_ai.xml" />
+    </device-transfer>
+</data-extraction-rules>
