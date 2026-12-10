@@ -17,12 +17,14 @@ import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -32,6 +34,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.consume
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
@@ -67,6 +70,17 @@ interface LauncherActions {
     fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect)
     fun openAppInfo(app: AppInfo)
     fun uninstall(app: AppInfo)
+    fun toggleFlashlight(enabled: Boolean)
+    fun setScreenBrightness(value: Float)
+    fun setMusicVolume(value: Float)
+    fun toggleRotation(enabled: Boolean)
+    fun openWifiSettings()
+    fun openBluetoothSettings()
+    fun openAirplaneSettings()
+    fun openDoNotDisturbSettings()
+    fun openCamera()
+    fun lockScreen()
+    fun openSystemSettings()
     fun requestGlassAccess()
     fun openSettings()
     fun openWallpaperPicker()
@@ -124,6 +138,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
             callbacks = HomeDragCallbacks(vm, scope, pager) { pagerMap.value.firstHome },
         )
     }
+    var controlCenterOpen by remember { mutableStateOf(false) }
 
     // A tick when a dragged item is about to make (or join) a folder or a stack.
     val haptic = launcherHaptics()
@@ -194,8 +209,9 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
     LaunchedEffect(dispatcher) {
         vm.returnToHome.collect { dispatcher.returned(vm.settings.state.value.homeBehavior.returnPolicy) }
     }
-    BackHandler(enabled = menu != null || openFolder != null || editMode || drag.isDragging) {
+    BackHandler(enabled = controlCenterOpen || menu != null || openFolder != null || editMode || drag.isDragging) {
         when {
+            controlCenterOpen -> controlCenterOpen = false
             drag.isDragging -> { drag.cancel(); vm.exitEditMode() }
             menu != null -> vm.closeMenu()
             openFolder != null -> vm.closeFolder()
@@ -238,10 +254,25 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
 
     CompositionLocalProvider(LocalWidgetEnvironment provides widgetEnvironment, LocalSelectedApps provides selection) {
     Box(
-        Modifier
-            .fillMaxSize()
-            .onGloballyPositioned { drag.rootWindowOrigin = it.positionInWindow() }
-            // Follow the finger at the root, so a drag survives its page scrolling away.
+            Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { drag.rootWindowOrigin = it.positionInWindow() }
+                .pointerInput(controlCenterOpen, windowWidth) {
+                    var startX = 0f
+                    var startY = 0f
+                    var distanceY = 0f
+                    detectDragGestures(
+                        onDragStart = { startX = it.x; startY = it.y; distanceY = 0f },
+                        onDrag = { change, amount ->
+                            distanceY += amount.y
+                            if (startX > windowWidth - 110f && startY < 120f) change.consume()
+                        },
+                        onDragEnd = {
+                            if (!controlCenterOpen && startX > windowWidth - 110f && startY < 120f && distanceY > 90f) controlCenterOpen = true
+                        },
+                    )
+                }
+                // Follow the finger at the root, so a drag survives its page scrolling away.
             .pointerInput(drag) {
                 awaitPointerEventScope {
                     while (true) drag.onPointerEvent(awaitPointerEvent(PointerEventPass.Initial))
@@ -399,6 +430,10 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
             onAddAppWidget = { info -> actions.addAppWidget(info, widgetTarget()) },
             onAddStack = { size -> vm.addSmartStack(size, widgetTarget()) },
         )
+
+        if (controlCenterOpen) {
+            ControlCenter(onClose = { controlCenterOpen = false }, actions = actions)
+        }
 
         DraggedIcon(drag)
     }

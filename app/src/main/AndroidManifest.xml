@@ -20,6 +20,8 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Calendar "Up Next" widget: shows your upcoming events, asked when you tap the widget -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Control Center: user-granted direct brightness and rotation controls. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
     <!-- localeConfig (per-app language list) only exists on Android 13+; older versions ignore it. -->
     <application

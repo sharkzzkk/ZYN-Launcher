@@ -13,6 +13,9 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import androidx.core.net.toUri
 import com.zyn.launcher.data.WidgetTarget
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.media.AudioManager
 import android.app.SearchManager
 import android.app.WallpaperColors
 import android.app.WallpaperManager
@@ -330,6 +333,53 @@ class MainActivity : ComponentActivity(), LauncherActions {
     override fun uninstall(app: AppInfo) {
         startActivity(Intent(Intent.ACTION_DELETE, "package:${app.packageName}".toUri()))
     }
+
+    override fun toggleFlashlight(enabled: Boolean) {
+        runCatching {
+            val camera = getSystemService(CameraManager::class.java)
+            val id = camera.cameraIdList.firstOrNull { camera.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true }
+            if (id != null) camera.setTorchMode(id, enabled)
+        }
+    }
+
+    override fun setScreenBrightness(value: Float) {
+        if (!Settings.System.canWrite(this)) {
+            runCatching { startActivity(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, "package:$packageName".toUri())) }
+            return
+        }
+        runCatching { Settings.System.putInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS, (value.coerceIn(0f, 1f) * 255).roundToInt()) }
+    }
+
+    override fun setMusicVolume(value: Float) {
+        val audio = getSystemService(AudioManager::class.java)
+        audio.setStreamVolume(AudioManager.STREAM_MUSIC, (value.coerceIn(0f, 1f) * audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)).roundToInt(), 0)
+    }
+
+    override fun toggleRotation(enabled: Boolean) {
+        if (!Settings.System.canWrite(this)) {
+            runCatching { startActivity(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, "package:$packageName".toUri())) }
+            return
+        }
+        runCatching { Settings.System.putInt(contentResolver, Settings.System.ACCELEROMETER_ROTATION, if (enabled) 1 else 0) }
+    }
+
+    override fun openWifiSettings() {
+        openExternal(Intent(Settings.Panel.ACTION_WIFI)).onFailure { openExternal(Intent(Settings.ACTION_WIFI_SETTINGS)) }
+    }
+
+    override fun openBluetoothSettings() {
+        openExternal(Intent(Settings.Panel.ACTION_BLUETOOTH)).onFailure { openExternal(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+    }
+
+    override fun openAirplaneSettings() { openExternal(Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS)) }
+
+    override fun openDoNotDisturbSettings() { openExternal(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
+
+    override fun openCamera() { openExternal(Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)) }
+
+    override fun lockScreen() { openExternal(Intent(Settings.ACTION_SECURITY_SETTINGS)) }
+
+    override fun openSystemSettings() { openExternal(Intent(Settings.ACTION_SETTINGS)) }
 
     override fun requestGlassAccess() {
         val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, "package:$packageName".toUri())
