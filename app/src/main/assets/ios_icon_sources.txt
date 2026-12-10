@@ -1,0 +1,6 @@
+The iPhone icon assets in drawable-nodpi/ios_*.jpg and ios_*.png are sourced from:
+https://github.com/zagnut531/iOS-6-Icons
+
+The source collection README credits Apple Inc. for first-party Apple icons and identifies
+third-party assets separately. These assets are used only as an optional visual theme in ZYN
+Launcher; app packages, labels, and launch intents remain unchanged.

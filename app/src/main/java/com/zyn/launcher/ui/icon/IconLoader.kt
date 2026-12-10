@@ -10,6 +10,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
@@ -137,8 +138,9 @@ class IconLoader(
         cache.get(key)?.let { return it }
         return withContext(Dispatchers.IO) {
             val density = resources.displayMetrics.densityDpi
-            val icon = stamp?.let { loadCustom(app, spec, sizePx) }
-                ?: render(app.info.getIcon(density), spec, sizePx, app.packageName)
+            val icon = themedAsset(app, spec, sizePx)
+                ?: stamp?.let { loadCustom(app, spec, sizePx) }
+                ?: render(app.info.getIcon(density), spec, sizePx)
             if (key.endsWith(liveSuffix)) cache.put(key, icon)
             icon
         }
@@ -153,8 +155,18 @@ class IconLoader(
         drawCustom(icon, Canvas(styled), s)
         icon.recycle()
         icon = styled
-        if (spec.iphoneTheme) IPhoneIconTheme.apply(icon, app.packageName)
         return finish(icon, spec, s)
+    }
+
+    /** Loads an original icon image from the optional iPhone theme, never a hand-drawn substitute. */
+    private fun themedAsset(app: AppInfo, spec: IconSpec, s: Int): ImageBitmap? {
+        if (!spec.iphoneTheme) return null
+        val resource = IconThemeAssets.resourceFor(app.packageName) ?: return null
+        val source = BitmapFactory.decodeResource(resources, resource) ?: return null
+        val themed = createBitmap(s, s)
+        Canvas(themed).drawBitmap(source, null, RectF(0f, 0f, s.toFloat(), s.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG))
+        source.recycle()
+        return finish(themed, spec, s)
     }
 
     fun clear(): Unit = cache.evictAll()
@@ -162,10 +174,10 @@ class IconLoader(
     /** Renders any drawable into an icon-sized square bitmap in Default. Also used for shortcut icons. */
     fun render(drawable: Drawable): ImageBitmap {
         val spec = spec
-        return render(drawable, spec, spec.sizePx, null)
+        return render(drawable, spec, spec.sizePx)
     }
 
-    private fun render(drawable: Drawable, spec: IconSpec, s: Int, packageName: String?): ImageBitmap {
+    private fun render(drawable: Drawable, spec: IconSpec, s: Int): ImageBitmap {
         val bitmap = createBitmap(s, s)
         val canvas = Canvas(bitmap)
         if (drawable is AdaptiveIconDrawable) {
@@ -173,7 +185,6 @@ class IconLoader(
         } else {
             drawLegacy(drawable, canvas, s)
         }
-        if (spec.iphoneTheme) IPhoneIconTheme.apply(bitmap, packageName)
         return finish(bitmap, spec, s)
     }
 
