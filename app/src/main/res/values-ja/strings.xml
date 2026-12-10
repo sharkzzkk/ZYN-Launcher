@@ -111,6 +111,7 @@
     <string name="icons_size">アイコンのサイズ</string>
     <string name="icons_corner">角の丸み</string>
     <string name="icons_labels">アプリ名</string>
+    <string name="icons_iphone_theme">iPhoneアイコンモード</string>
     <string name="icons_edge">エッジのハイライト</string>
     <string name="icons_footer" formatted="false">0% は正方形、100% は円です。ラベルのサイズは「一般」で変更できます。</string>
     <string name="home_section_dock">ドック</string>

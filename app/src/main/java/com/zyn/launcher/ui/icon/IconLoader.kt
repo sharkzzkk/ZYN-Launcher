@@ -40,9 +40,9 @@ import kotlinx.coroutines.withContext
 
 /**
  * Renders app icons into bitmaps of the size they are drawn at, already cut to the user's
- * icon shape (a squircle by default), with the glass edge highlight if enabled, and drawn in
- * Default with its original colors, so every icon looks consistent and the UI draws them as plain
- * images, with no per-frame clipping or filters. One bounded cache serves every size.
+ * icon shape (a squircle by default), with the glass edge highlight if enabled. The optional
+ * iPhone theme is applied here too, so the UI draws plain images with no per-frame transformation.
+ * One bounded cache serves every size.
  *
  * The current [IconSpec] (size, shape and edge) follows the settings. It is snapshot state:
  * [AppIconImage] reads [cacheKey] and reloads only when its own key changes. Rendering happens
@@ -137,7 +137,8 @@ class IconLoader(
         cache.get(key)?.let { return it }
         return withContext(Dispatchers.IO) {
             val density = resources.displayMetrics.densityDpi
-            val icon = stamp?.let { loadCustom(app, spec, sizePx) } ?: render(app.info.getIcon(density), spec, sizePx)
+            val icon = stamp?.let { loadCustom(app, spec, sizePx) }
+                ?: render(app.info.getIcon(density), spec, sizePx, app.packageName)
             if (key.endsWith(liveSuffix)) cache.put(key, icon)
             icon
         }
@@ -152,6 +153,7 @@ class IconLoader(
         drawCustom(icon, Canvas(styled), s)
         icon.recycle()
         icon = styled
+        if (spec.iphoneTheme) IPhoneIconTheme.apply(icon, app.packageName)
         return finish(icon, spec, s)
     }
 
@@ -160,10 +162,10 @@ class IconLoader(
     /** Renders any drawable into an icon-sized square bitmap in Default. Also used for shortcut icons. */
     fun render(drawable: Drawable): ImageBitmap {
         val spec = spec
-        return render(drawable, spec, spec.sizePx)
+        return render(drawable, spec, spec.sizePx, null)
     }
 
-    private fun render(drawable: Drawable, spec: IconSpec, s: Int): ImageBitmap {
+    private fun render(drawable: Drawable, spec: IconSpec, s: Int, packageName: String?): ImageBitmap {
         val bitmap = createBitmap(s, s)
         val canvas = Canvas(bitmap)
         if (drawable is AdaptiveIconDrawable) {
@@ -171,6 +173,7 @@ class IconLoader(
         } else {
             drawLegacy(drawable, canvas, s)
         }
+        if (spec.iphoneTheme) IPhoneIconTheme.apply(bitmap, packageName)
         return finish(bitmap, spec, s)
     }
 

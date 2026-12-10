@@ -114,6 +114,7 @@
     <string name="icons_size">Tamaño de iconos</string>
     <string name="icons_corner">Redondeo de esquinas</string>
     <string name="icons_labels">Nombres de aplicaciones</string>
+    <string name="icons_iphone_theme">Modo de iconos de iPhone</string>
     <string name="icons_edge">Iluminación de bordes</string>
     <string name="icons_footer" formatted="false">0% es un cuadrado, 100% un círculo. El tamaño del texto está en General.</string>
     <string name="home_section_dock">Dock</string>

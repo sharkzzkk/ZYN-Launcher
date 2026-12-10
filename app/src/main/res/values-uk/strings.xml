@@ -115,6 +115,7 @@
     <string name="icons_size">Розмір піктограм</string>
     <string name="icons_corner">Заокруглення кутів</string>
     <string name="icons_labels">Назви застосунків</string>
+    <string name="icons_iphone_theme">Режим значків iPhone</string>
     <string name="icons_edge">Підсвічування країв</string>
     <string name="icons_footer" formatted="false">0% — квадрат, 100% — коло. Розмір підписів — у розділі «Загальні».</string>
     <string name="home_section_dock">Док</string>

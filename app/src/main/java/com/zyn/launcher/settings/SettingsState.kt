@@ -80,6 +80,8 @@ data class SettingsState(
     val folders: FolderPreferences = FolderPreferences(),
     /** The glass edge highlight along every app icon. */
     val iconEdge: Boolean = true,
+    /** Replaces only the icons drawn by the launcher with iPhone-inspired artwork. */
+    val iphoneIconTheme: Boolean = false,
     /** Off until the user picks a style; counts need notification access, checked at runtime. */
     val badges: BadgeStyle = BadgeStyle.Off,
 

@@ -123,6 +123,7 @@
     <string name="icons_size">Размер иконок</string>
     <string name="icons_corner">Скругление углов</string>
     <string name="icons_labels">Названия приложений</string>
+    <string name="icons_iphone_theme">Режим значков iPhone</string>
     <string name="icons_edge">Обводка</string>
     <string name="icons_footer">0% — квадрат, 100% — круг. Размер подписей — в разделе «Основные».</string>
     <string name="home_section_dock">Dock</string>

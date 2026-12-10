@@ -114,6 +114,7 @@
     <string name="icons_size">Taille des icônes</string>
     <string name="icons_corner">Arrondi des coins</string>
     <string name="icons_labels">Noms des applications</string>
+    <string name="icons_iphone_theme">Mode d’icônes iPhone</string>
     <string name="icons_edge">Reflet des bords</string>
     <string name="icons_footer" formatted="false">0% donne un carré, 100% un cercle. La taille du texte se règle dans Général.</string>
     <string name="home_section_dock">Dock</string>

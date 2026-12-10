@@ -113,6 +113,7 @@
     <string name="icons_size">Simge boyutu</string>
     <string name="icons_corner">Köşe yuvarlaklığı</string>
     <string name="icons_labels">Uygulama adları</string>
+    <string name="icons_iphone_theme">iPhone simge modu</string>
     <string name="icons_edge">Kenar vurgusu</string>
     <string name="icons_footer">%0 kare, %100 dairedir. Etiket boyutu Genel bölümündedir.</string>
     <string name="home_section_dock">Dock</string>

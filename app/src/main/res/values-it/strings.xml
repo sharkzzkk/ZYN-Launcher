@@ -114,6 +114,7 @@
     <string name="icons_size">Dimensione icone</string>
     <string name="icons_corner">Arrotondamento angoli</string>
     <string name="icons_labels">Nomi delle app</string>
+    <string name="icons_iphone_theme">Modalità icone iPhone</string>
     <string name="icons_edge">Riflesso sui bordi</string>
     <string name="icons_footer" formatted="false">0% è un quadrato, 100% un cerchio. La dimensione del testo si trova in Generali.</string>
     <string name="home_section_dock">Dock</string>

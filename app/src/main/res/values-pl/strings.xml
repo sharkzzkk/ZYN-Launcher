@@ -115,6 +115,7 @@
     <string name="icons_size">Rozmiar ikon</string>
     <string name="icons_corner">Zaokrąglenie rogów</string>
     <string name="icons_labels">Nazwy aplikacji</string>
+    <string name="icons_iphone_theme">Tryb ikon iPhone</string>
     <string name="icons_edge">Podświetlenie krawędzi</string>
     <string name="icons_footer" formatted="false">0% to kwadrat, 100% to koło. Rozmiar podpisów znajdziesz w sekcji Ogólne.</string>
     <string name="home_section_dock">Dok</string>

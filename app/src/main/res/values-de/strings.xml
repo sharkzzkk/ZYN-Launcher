@@ -112,6 +112,7 @@
     <string name="icons_size">Symbolgröße</string>
     <string name="icons_corner">Eckenrundung</string>
     <string name="icons_labels">App-Namen</string>
+    <string name="icons_iphone_theme">iPhone-Symbolmodus</string>
     <string name="icons_edge">Kantenlicht</string>
     <string name="icons_footer" formatted="false">0% ist ein Quadrat, 100% ein Kreis. Die Textgröße findest du unter Allgemein.</string>
     <string name="home_section_dock">Dock</string>

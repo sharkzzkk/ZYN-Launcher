@@ -113,6 +113,7 @@
     <string name="icons_size">Белгіше өлшемі</string>
     <string name="icons_corner">Бұрыштарды дөңгелектеу</string>
     <string name="icons_labels">Қолданба атаулары</string>
+    <string name="icons_iphone_theme">iPhone белгішелері режимі</string>
     <string name="icons_edge">Жиектің жарқырауы</string>
     <string name="icons_footer">0% — шаршы, 100% — шеңбер. Жазу өлшемі «Жалпы» бөлімінде.</string>
     <string name="home_section_dock">Док</string>

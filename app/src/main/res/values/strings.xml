@@ -133,6 +133,7 @@
     <string name="icons_size">Icon size</string>
     <string name="icons_corner">Corner rounding</string>
     <string name="icons_labels">App names</string>
+    <string name="icons_iphone_theme">iPhone icon mode</string>
     <string name="icons_edge">Edge highlight</string>
     <string name="icons_footer">0% is a square, 100% a circle. Label size is in General.</string>
     <string name="home_section_dock">Dock</string>

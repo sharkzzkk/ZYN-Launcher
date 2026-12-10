@@ -78,6 +78,7 @@ class LauncherSettings private constructor(context: Context) {
             IconArea.entries.forEach { putAreaStyle(it, next.style(it)) }
             putFolders(next.folders)
             putBoolean(KEY_ICON_EDGE, next.iconEdge)
+            putBoolean(KEY_IPHONE_ICON_THEME, next.iphoneIconTheme)
             putString(KEY_BADGES, next.badges.name)
             putBoolean(KEY_SHOW_DOCK, next.showDock)
             putInt(KEY_DOCK_SLOTS, next.dockSlots)
@@ -125,6 +126,7 @@ class LauncherSettings private constructor(context: Context) {
     fun setTextScale(value: Float): Unit = update { it.copy(textScale = value) }
     fun setLayoutLocked(value: Boolean): Unit = update { it.copy(layoutLocked = value) }
     fun setDynamicColor(value: Boolean): Unit = update { it.copy(dynamicColor = value) }
+    fun setIphoneIconTheme(value: Boolean): Unit = update { it.copy(iphoneIconTheme = value) }
 
     fun setMenuActionEnabled(action: MenuAction, enabled: Boolean): Unit = update {
         it.copy(hiddenMenuActions = if (enabled) it.hiddenMenuActions - action else it.hiddenMenuActions + action)
@@ -220,6 +222,7 @@ class LauncherSettings private constructor(context: Context) {
         customLabels = readJsonMap(KEY_LABELS) { obj, key -> obj.getString(key) },
         customIcons = readJsonMap(KEY_ICONS) { obj, key -> obj.getLong(key) },
         dynamicColor = prefs.getBoolean(KEY_DYNAMIC_COLOR, Defaults.dynamicColor),
+        iphoneIconTheme = prefs.getBoolean(KEY_IPHONE_ICON_THEME, Defaults.iphoneIconTheme),
         island = IslandPreferences.fromStored(prefs.all),
         onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, Defaults.onboardingDone),
     )
@@ -288,6 +291,7 @@ class LauncherSettings private constructor(context: Context) {
             "tint_custom_icons",
         )
         private const val KEY_ICON_EDGE = "icon_edge"
+        private const val KEY_IPHONE_ICON_THEME = "iphone_icon_theme"
         private const val KEY_BADGES = "notification_badges"
         private const val KEY_SHOW_DOCK = "show_dock"
         private const val KEY_DOCK_SLOTS = "dock_slots"

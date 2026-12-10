@@ -111,6 +111,7 @@
     <string name="icons_size">图标大小</string>
     <string name="icons_corner">圆角程度</string>
     <string name="icons_labels">应用名称</string>
+    <string name="icons_iphone_theme">iPhone 图标模式</string>
     <string name="icons_edge">边缘高光</string>
     <string name="icons_footer" formatted="false">0% 为正方形，100% 为圆形。标签大小可在“通用”中设置。</string>
     <string name="home_section_dock">程序坞</string>

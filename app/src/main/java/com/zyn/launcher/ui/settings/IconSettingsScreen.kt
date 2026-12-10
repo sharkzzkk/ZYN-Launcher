@@ -38,6 +38,7 @@ fun IconSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onOpenAr
                         iconCorner = Defaults.iconCorner,
                         showLabels = Defaults.showLabels,
                         iconEdge = Defaults.iconEdge,
+                        iphoneIconTheme = Defaults.iphoneIconTheme,
                     )
                 }
             }
@@ -65,6 +66,9 @@ fun IconSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, onOpenAr
                 )
                 SwitchRow(stringResource(R.string.icons_edge), settings.iconEdge, onCheckedChange = { value ->
                     vm.settings.update { it.copy(iconEdge = value) }
+                })
+                SwitchRow(stringResource(R.string.icons_iphone_theme), settings.iphoneIconTheme, onCheckedChange = { value ->
+                    vm.settings.setIphoneIconTheme(value)
                 })
                 SwitchRow(stringResource(R.string.icons_labels), settings.showLabels, onCheckedChange = { value ->
                     vm.settings.update { it.copy(showLabels = value) }

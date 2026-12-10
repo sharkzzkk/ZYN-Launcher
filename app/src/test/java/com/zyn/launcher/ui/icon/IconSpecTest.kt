@@ -30,6 +30,7 @@ class IconSpecTest {
         assertNotEquals(key, cacheKey(APP, 0, null, spec(SettingsState(iconScale = 1.2f))))
         assertNotEquals(key, cacheKey(APP, 0, null, spec(SettingsState(iconCorner = 0.3f))))
         assertNotEquals(key, cacheKey(APP, 0, null, spec(SettingsState(iconEdge = false))))
+        assertNotEquals(key, cacheKey(APP, 0, null, spec(SettingsState(iphoneIconTheme = true))))
         assertNotEquals(key, cacheKey("other#0", 0, null, base))
     }
 

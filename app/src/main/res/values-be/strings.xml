@@ -115,6 +115,7 @@
     <string name="icons_size">Памер значкоў</string>
     <string name="icons_corner">Закругленне вуглоў</string>
     <string name="icons_labels">Назвы праграм</string>
+    <string name="icons_iphone_theme">Рэжым значкоў iPhone</string>
     <string name="icons_edge">Падсвятленне краёў</string>
     <string name="icons_footer" formatted="false">0% — квадрат, 100% — круг. Памер подпісаў — у раздзеле «Агульныя».</string>
     <string name="home_section_dock">Док</string>
