@@ -46,12 +46,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zyn.launcher.ui.theme.Tokens
 
 @Composable
 internal fun ControlCenter(
@@ -151,7 +151,7 @@ internal fun ControlCenter(
 @Composable private fun VerticalSliderCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, value: Float, modifier: Modifier, onValueChange: (Float) -> Unit) {
     Panel(modifier) {
         Icon(icon, label, tint = Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.height(4.dp)); Text(label, color = Color.White.copy(alpha = .8f), fontSize = 12.sp)
-        Slider(value = value, onValueChange = onValueChange, modifier = Modifier.weight(1f).width(54.dp), valueRange = 0f..1f)
+        Slider(value = value, onValueChange = onValueChange, modifier = Modifier.weight(1f).width(54.dp).rotate(270f), valueRange = 0f..1f)
     }
 }
 
