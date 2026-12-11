@@ -34,7 +34,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.consume
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
@@ -265,7 +264,6 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         onDragStart = { startX = it.x; startY = it.y; distanceY = 0f },
                         onDrag = { change, amount ->
                             distanceY += amount.y
-                            if (startX > windowWidth - 110f && startY < 120f) change.consume()
                         },
                         onDragEnd = {
                             if (!controlCenterOpen && startX > windowWidth - 110f && startY < 120f && distanceY > 90f) controlCenterOpen = true

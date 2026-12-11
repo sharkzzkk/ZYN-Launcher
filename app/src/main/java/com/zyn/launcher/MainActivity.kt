@@ -368,7 +368,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
     }
 
     override fun openBluetoothSettings() {
-        openExternal(Intent(Settings.Panel.ACTION_BLUETOOTH)).onFailure { openExternal(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+        openExternal(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
     }
 
     override fun openAirplaneSettings() { openExternal(Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS)) }

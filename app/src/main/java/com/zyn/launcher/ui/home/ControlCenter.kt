@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -136,7 +137,7 @@ internal fun ControlCenter(
     }
 }
 
-@Composable private fun Panel(modifier: Modifier, content: @Composable Column.() -> Unit) = Column(modifier.clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = .10f)).padding(12.dp), content = content)
+@Composable private fun Panel(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) = Column(modifier.clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = .10f)).padding(12.dp), content = content)
 
 @Composable private fun ToggleCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, active: Boolean, onClick: () -> Unit) = Panel(Modifier.fillMaxWidth().height(85.dp)) { Toggle(icon, label, active, onClick) }
 
