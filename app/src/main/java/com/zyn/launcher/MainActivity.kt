@@ -103,6 +103,24 @@ class MainActivity : ComponentActivity(), LauncherActions {
         if (uri != null && widgetId != null) vm.setWidgetPhoto(widgetId, uri)
     }
 
+    private var pendingGifPath: String? = null
+    private var previousGifPath: String? = null
+
+    private val applyGifWallpaper = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val pending = pendingGifPath ?: return@registerForActivityResult
+        val prefs = getSharedPreferences(GifWallpaperService.PREFS, MODE_PRIVATE)
+        if (result.resultCode == RESULT_OK) {
+            deleteWallpaperFile(previousGifPath)
+        } else {
+            previousGifPath?.let { prefs.edit().putString(GifWallpaperService.KEY_GIF_PATH, it).apply() }
+                ?: prefs.edit().remove(GifWallpaperService.KEY_GIF_PATH).apply()
+            deleteWallpaperFile(pending)
+        }
+        pendingGifPath = null
+        previousGifPath = null
+        vm.refreshWallpaper(force = true)
+    }
+
     /** Another app's widget being added; kept across the bind/configure screens and process death. */
     private var pendingWidget: PendingAppWidget? = null
 
@@ -111,10 +129,11 @@ class MainActivity : ComponentActivity(), LauncherActions {
         if (uri == null) return@registerForActivityResult
         lifecycleScope.launch {
             val mime = contentResolver.getType(uri)
-            if (mime == "image/gif") {
+            if (mime?.equals("image/gif", ignoreCase = true) == true) {
                 val path = withContext(Dispatchers.IO) {
                     runCatching {
-                        val target = File(filesDir, "selected-wallpaper.gif")
+                        // Never overwrite the file currently being decoded by the live wallpaper.
+                        val target = File(filesDir, "selected-wallpaper-${System.currentTimeMillis()}.gif")
                         contentResolver.openInputStream(uri)?.use { input -> target.outputStream().use(input::copyTo) }
                             ?: return@runCatching null
                         target.absolutePath
@@ -124,21 +143,40 @@ class MainActivity : ComponentActivity(), LauncherActions {
                     Toast.makeText(this@MainActivity, R.string.wallpaper_set_failed, Toast.LENGTH_SHORT).show()
                     return@launch
                 }
-                getSharedPreferences(GifWallpaperService.PREFS, MODE_PRIVATE).edit()
+                val prefs = getSharedPreferences(GifWallpaperService.PREFS, MODE_PRIVATE)
+                previousGifPath = prefs.getString(GifWallpaperService.KEY_GIF_PATH, null)
+                pendingGifPath = path
+                prefs.edit()
                     .putString(GifWallpaperService.KEY_GIF_PATH, path).apply()
                 val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(
                     WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
                     ComponentName(this@MainActivity, GifWallpaperService::class.java),
                 )
-                runCatching { startActivity(intent) }.onFailure {
+                runCatching { applyGifWallpaper.launch(intent) }.onFailure {
+                    prefs.edit().apply {
+                        previousGifPath?.let { putString(GifWallpaperService.KEY_GIF_PATH, it) }
+                            ?: remove(GifWallpaperService.KEY_GIF_PATH)
+                    }.apply()
+                    deleteWallpaperFile(path)
+                    pendingGifPath = null
+                    previousGifPath = null
                     Toast.makeText(this@MainActivity, R.string.wallpaper_set_failed, Toast.LENGTH_SHORT).show()
                 }
             } else if (WallpaperSetter.set(this@MainActivity, uri)) {
+                val prefs = getSharedPreferences(GifWallpaperService.PREFS, MODE_PRIVATE)
+                deleteWallpaperFile(prefs.getString(GifWallpaperService.KEY_GIF_PATH, null))
+                prefs.edit().remove(GifWallpaperService.KEY_GIF_PATH).apply()
                 vm.refreshWallpaper(force = true)
             } else {
                 Toast.makeText(this@MainActivity, R.string.wallpaper_set_failed, Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    /** Deletes only GIFs stored by this app, never a path supplied by another source. */
+    private fun deleteWallpaperFile(path: String?) {
+        val root = filesDir.absolutePath + File.separator
+        if (path?.startsWith(root) == true) File(path).delete()
     }
 
     private val bindWidget = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
