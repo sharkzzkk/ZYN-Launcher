@@ -37,7 +37,9 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -86,6 +88,10 @@ class MainActivity : ComponentActivity(), LauncherActions {
 
     private val vm: LauncherViewModel by viewModels()
     private val launcherApps: LauncherApps by lazy { getSystemService(LauncherApps::class.java) }
+
+    /** Whether Android currently grants access to the wallpaper bitmap. */
+    override var hasWallpaperAccess: Boolean by mutableStateOf(false)
+        private set
 
     /** Photo widget waiting for the picker result; kept across process death. */
     private var pendingPhotoWidget: String? = null
@@ -161,6 +167,7 @@ class MainActivity : ComponentActivity(), LauncherActions {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        hasWallpaperAccess = WallpaperBlur.hasAccess()
         pendingPhotoWidget = savedInstanceState?.getString(KEY_PENDING_PHOTO)
         pendingWidget = savedInstanceState?.let(PendingAppWidget::restore)
 
@@ -228,8 +235,12 @@ class MainActivity : ComponentActivity(), LauncherActions {
             recreate()
             return
         }
-        // Cheap when nothing changed; also picks up a freshly granted file access permission.
-        vm.refreshWallpaper()
+        // Refresh the permission state separately from the wallpaper bitmap. The bitmap can be
+        // null while it is loading (or for a live wallpaper), which must not be treated as a
+        // missing All files access grant by the home-screen prompt.
+        val previousAccess = hasWallpaperAccess
+        hasWallpaperAccess = WallpaperBlur.hasAccess()
+        vm.refreshWallpaper(force = previousAccess != hasWallpaperAccess)
         vm.refreshWidgets()
         if (homeIntents.resume()) vm.returnToHome.tryEmit(Unit)
         if (leftHome) {

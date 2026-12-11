@@ -65,6 +65,8 @@ import com.zyn.launcher.ui.theme.Haptics
 
 /** Actions that need an Activity: launching apps and opening system screens. */
 interface LauncherActions {
+    /** Whether Android currently grants access to the wallpaper bitmap for the glass effect. */
+    val hasWallpaperAccess: Boolean
     fun launch(app: AppInfo, bounds: Rect)
     fun launchShortcut(shortcut: ShortcutInfo, bounds: Rect)
     fun openAppInfo(app: AppInfo)
@@ -345,7 +347,7 @@ fun HomeScreen(vm: LauncherViewModel, actions: LauncherActions) {
                         liftedId = liftedId,
                         callbacks = pageIcons,
                         widgetCallbacks = pageWidgets,
-                        showGlassPrompt = homePage == 0 && !editMode && settings.blurEffect && LocalGlassSource.current == null,
+                        showGlassPrompt = homePage == 0 && !editMode && settings.blurEffect && !actions.hasWallpaperAccess,
                         onGlassPrompt = actions::requestGlassAccess,
                         onEnterEdit = vm::enterEditMode,
                         onExitEdit = vm::exitEditMode,
