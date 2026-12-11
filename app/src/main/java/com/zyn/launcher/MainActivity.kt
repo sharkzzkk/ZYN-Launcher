@@ -69,6 +69,7 @@ import com.zyn.launcher.ui.glass.glassStyle
 import com.zyn.launcher.ui.glass.isLiquidGlassReady
 import com.zyn.launcher.ui.glass.resolveGlassMode
 import com.zyn.launcher.ui.glass.LocalGlassStyle
+import com.zyn.launcher.ui.glass.WallpaperBlur
 import com.zyn.launcher.ui.home.HomeScreen
 import com.zyn.launcher.ui.home.LauncherActions
 import com.zyn.launcher.ui.icon.BadgeSource
