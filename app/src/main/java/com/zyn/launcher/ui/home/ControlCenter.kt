@@ -126,10 +126,10 @@ internal fun ControlCenter(
             Spacer(Modifier.height(10.dp))
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionCard(Icons.Default.CameraAlt, "Câmera") { actions.openCamera() }
-                ActionCard(Icons.Default.Settings, "Ajustes") { actions.openSettings() }
-                ActionCard(Icons.Default.Lock, "Tela") { actions.lockScreen() }
-                ActionCard(Icons.Default.MoreHoriz, "Mais") { actions.openSystemSettings() }
+                ActionCard(Icons.Default.CameraAlt, "Câmera", Modifier.weight(1f)) { actions.openCamera() }
+                ActionCard(Icons.Default.Settings, "Ajustes", Modifier.weight(1f)) { actions.openSettings() }
+                ActionCard(Icons.Default.Lock, "Tela", Modifier.weight(1f)) { actions.lockScreen() }
+                ActionCard(Icons.Default.MoreHoriz, "Mais", Modifier.weight(1f)) { actions.openSystemSettings() }
             }
             Spacer(Modifier.weight(1f))
             Text("Deslize para baixo a partir do canto superior direito para abrir", color = Color.White.copy(alpha = .48f), fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
@@ -155,7 +155,7 @@ internal fun ControlCenter(
     }
 }
 
-@Composable private fun ActionCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) = Column(Modifier.weight(1f).height(72.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = .1f)).clickable(onClick = onClick).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) { Icon(icon, label, tint = Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.height(4.dp)); Text(label, color = Color.White.copy(alpha = .82f), fontSize = 10.sp) }
+@Composable private fun ActionCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) = Column(modifier.height(72.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = .1f)).clickable(onClick = onClick).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) { Icon(icon, label, tint = Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.height(4.dp)); Text(label, color = Color.White.copy(alpha = .82f), fontSize = 10.sp) }
 
 @Composable private fun IconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit, color: Color) = Box(Modifier.size(42.dp).clip(RoundedCornerShape(16.dp)).background(color).clickable(onClick = onClick), contentAlignment = Alignment.Center) { Icon(icon, label, tint = Color.White, modifier = Modifier.size(22.dp)) }
 
