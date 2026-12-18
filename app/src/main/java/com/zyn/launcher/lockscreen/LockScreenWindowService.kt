@@ -10,6 +10,8 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
+import android.util.Log
 import android.view.Gravity
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -32,7 +34,7 @@ import com.zyn.launcher.ui.lockscreen.LockScreenSurface
 
 /**
  * Owns the real lock-screen visual layer. It never reads other windows and never replaces the
- * Android PIN, pattern or biometric prompt: a tap removes this visual layer and reveals Android's
+ * Android PIN, pattern or biometric prompt: a swipe removes this layer and reveals Android's
  * own secure keyguard.
  */
 class LockScreenWindowService : AccessibilityService() {
@@ -71,24 +73,38 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
     private var view: ComposeView? = null
     private var lifecycle: LockScreenLifecycle? = null
     private var closed = false
+    private var dismissedForCurrentWake = false
+    private var screenOnDeadline = 0L
 
-    private val updateTask = Runnable { update() }
-    private val screenOnRetry = Runnable { update() }
+    /**
+     * Xiaomi builds can deliver SCREEN_ON before their keyguard window is fully attached.
+     * Recheck briefly until the keyguard is visible, the screen is off, or the deadline expires.
+     */
+    private val screenOnCheck = object : Runnable {
+        override fun run() {
+            if (closed || dismissedForCurrentWake) return
+            update()
+            if (view != null || SystemClock.elapsedRealtime() >= screenOnDeadline) return
+            main.postDelayed(this, SCREEN_ON_RECHECK_MILLIS)
+        }
+    }
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> {
-                    main.removeCallbacks(updateTask)
-                    main.removeCallbacks(screenOnRetry)
+                    dismissedForCurrentWake = false
+                    cancelScreenOnChecks()
                     hide()
                 }
                 Intent.ACTION_USER_PRESENT -> {
-                    main.removeCallbacks(updateTask)
-                    main.removeCallbacks(screenOnRetry)
+                    cancelScreenOnChecks()
                     hide()
                 }
-                Intent.ACTION_SCREEN_ON -> scheduleScreenOnChecks()
+                Intent.ACTION_SCREEN_ON -> {
+                    dismissedForCurrentWake = false
+                    scheduleScreenOnChecks()
+                }
             }
         }
     }
@@ -105,32 +121,29 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
             @Suppress("DEPRECATION")
             context.registerReceiver(receiver, filter)
         }
+        // The accessibility service may reconnect while the display is already awake and locked.
         scheduleScreenOnChecks()
     }
 
     fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
-            event?.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
+            !dismissedForCurrentWake
         ) {
-            scheduleUpdate(180L)
+            // This is a second signal for ROMs that dispatch keyguard window changes late.
+            scheduleScreenOnChecks()
         }
     }
 
-    private fun scheduleUpdate(delayMillis: Long) {
-        if (closed) return
-        main.removeCallbacks(updateTask)
-        main.postDelayed(updateTask, delayMillis)
+    private fun scheduleScreenOnChecks() {
+        if (closed || dismissedForCurrentWake) return
+        main.removeCallbacks(screenOnCheck)
+        screenOnDeadline = SystemClock.elapsedRealtime() + SCREEN_ON_CHECK_WINDOW_MILLIS
+        main.post(screenOnCheck)
     }
 
-    /**
-     * Screen-on and keyguard window events can arrive in different orders across Android builds.
-     * A second bounded check avoids missing the lock transition without polling forever.
-     */
-    private fun scheduleScreenOnChecks() {
-        if (closed) return
-        main.removeCallbacks(screenOnRetry)
-        scheduleUpdate(250L)
-        main.postDelayed(screenOnRetry, 900L)
+    private fun cancelScreenOnChecks() {
+        main.removeCallbacks(screenOnCheck)
+        screenOnDeadline = 0L
     }
 
     private fun update() {
@@ -141,7 +154,7 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
     }
 
     private fun show() {
-        if (view != null || closed) return
+        if (view != null || closed || dismissedForCurrentWake) return
         val owner = LockScreenLifecycle()
         val compose = ComposeView(AppLanguage.wrap(context)).apply {
             setViewTreeLifecycleOwner(owner)
@@ -152,7 +165,11 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
                 val wallpaper by produceState<androidx.compose.ui.graphics.ImageBitmap?>(initialValue = null) {
                     value = WallpaperBlur.loadPreview(context)
                 }
-                LockScreenSurface(preferences = prefs.lockScreen, wallpaper = wallpaper, onUnlock = ::hide)
+                LockScreenSurface(
+                    preferences = prefs.lockScreen,
+                    wallpaper = wallpaper,
+                    onUnlock = ::dismissForCurrentWake,
+                )
             }
         }
         val params = WindowManager.LayoutParams(
@@ -177,12 +194,19 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
             view = compose
             owner.registry.currentState = Lifecycle.State.STARTED
             manager.addView(compose, params)
-        } catch (_: RuntimeException) {
+        } catch (error: RuntimeException) {
             lifecycle = null
             view = null
             owner.registry.currentState = Lifecycle.State.DESTROYED
             compose.disposeComposition()
+            Log.w(TAG, "Unable to attach the lock-screen accessibility overlay", error)
         }
+    }
+
+    private fun dismissForCurrentWake() {
+        dismissedForCurrentWake = true
+        cancelScreenOnChecks()
+        hide()
     }
 
     private fun hide() {
@@ -197,9 +221,15 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
     override fun close() {
         if (closed) return
         closed = true
-        main.removeCallbacksAndMessages(null)
+        cancelScreenOnChecks()
         runCatching { context.unregisterReceiver(receiver) }
         hide()
+    }
+
+    private companion object {
+        const val TAG = "ZYNLockScreen"
+        const val SCREEN_ON_RECHECK_MILLIS = 200L
+        const val SCREEN_ON_CHECK_WINDOW_MILLIS = 3_500L
     }
 }
 
