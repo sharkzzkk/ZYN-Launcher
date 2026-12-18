@@ -13,12 +13,14 @@ object LockScreenAccess {
         ComponentName(context, LockScreenWindowService::class.java)
 
     fun isEnabled(context: Context): Boolean {
-        val expected = component(context).flattenToString()
+        val expected = component(context)
         val enabled = Settings.Secure.getString(
             context.contentResolver,
             Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
         ) ?: return false
-        return enabled.split(':').any { it.equals(expected, ignoreCase = true) }
+        return enabled.split(':').any { flattened ->
+            ComponentName.unflattenFromString(flattened) == expected
+        }
     }
 
     /**
