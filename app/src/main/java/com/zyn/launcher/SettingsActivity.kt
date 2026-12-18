@@ -48,6 +48,7 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
 
     private val vm: SettingsViewModel by viewModels()
     private val roleManager: RoleManager by lazy { getSystemService(RoleManager::class.java) }
+    private var openXiaomiPermissionsAfterAccessibility = false
 
     override var isDefaultHome: Boolean by mutableStateOf(false)
         private set
@@ -111,6 +112,11 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         val hadAccess = hasWallpaperAccess
         refreshSystemState()
         if (!hadAccess && hasWallpaperAccess) vm.refreshGlass()
+        if (openXiaomiPermissionsAfterAccessibility && isLockScreenServiceEnabled) {
+            openXiaomiPermissionsAfterAccessibility = false
+            runCatching { LockScreenAccess.openXiaomiOtherPermissions(this) }
+                .onFailure { showLockScreenSettingsError() }
+        }
     }
 
     private fun refreshSystemState() {
@@ -145,8 +151,12 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
     }
 
     override fun requestLockScreenAccess(): Unit {
+        openXiaomiPermissionsAfterAccessibility = isXiaomiDevice
         runCatching { LockScreenAccess.openSettings(this) }
-            .onFailure { android.widget.Toast.makeText(this, R.string.island_access_unavailable, android.widget.Toast.LENGTH_SHORT).show() }
+            .onFailure {
+                openXiaomiPermissionsAfterAccessibility = false
+                showLockScreenSettingsError()
+            }
     }
 
     override fun openLockScreenOemPermissions(): Unit {
