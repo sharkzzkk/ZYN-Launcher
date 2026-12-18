@@ -11,8 +11,8 @@ android {
         applicationId = "com.zyn.launcher"
         minSdk = 31
         targetSdk = 37
-        versionCode = 13
-        versionName = "0.8.0"
+        versionCode = 14
+        versionName = "0.8.1"
     }
 
     // CI signs releases with the project keystore passed through the environment; local
