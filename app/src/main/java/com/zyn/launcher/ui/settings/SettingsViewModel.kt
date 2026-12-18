@@ -209,10 +209,13 @@ interface SettingsActions {
     val hasWallpaperAccess: Boolean
     /** Whether Android lets ZYN ask to become the home app. */
     val isHomeRoleAvailable: Boolean
+    /** Whether the real lock-screen accessibility service is enabled in Android settings. */
+    val isLockScreenServiceEnabled: Boolean
 
     fun requestDefaultHome()
     fun requestWallpaperAccess()
     fun requestIslandWindowAccess(): Unit
+    fun requestLockScreenAccess(): Unit
     /** App info, where Android lifts "restricted settings" for apps installed from a file. */
     fun openIslandAppInfo(): Unit
     fun requestIslandMusicAccess(): Unit

@@ -61,6 +61,19 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
                         valueRange = 0f..0.65f,
                     )
                     Text(stringResource(R.string.lockscreen_security_note), color = SettingsStyle.SecondaryText, fontSize = 13.sp)
+                    Text(
+                        stringResource(
+                            if (actions.isLockScreenServiceEnabled) R.string.lockscreen_accessibility_status_on
+                            else R.string.lockscreen_accessibility_status_off,
+                        ),
+                        color = if (actions.isLockScreenServiceEnabled) Color(0xFF8FE3B0) else SettingsStyle.SecondaryText,
+                        fontSize = 13.sp,
+                    )
+                    if (!actions.isLockScreenServiceEnabled) {
+                        Button(onClick = actions::requestLockScreenAccess, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.lockscreen_accessibility_action))
+                        }
+                    }
                     Button(onClick = actions::openLockScreenPreview, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.lockscreen_test))
                     }

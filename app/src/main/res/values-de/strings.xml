@@ -378,4 +378,9 @@
     <string name="wallpaper_set_failed">Hintergrundbild konnte nicht festgelegt werden</string>
     <string name="gif_wallpaper_name">ZYN GIF-Hintergrund</string>
     <string name="gif_wallpaper_description">Animiertes GIF aus deiner Galerie</string>
+    <string name="lockscreen_accessibility_description">Shows the ZYN visual lock screen overlay. It does not read window content or capture credentials.</string>
+    <string name="lockscreen_accessibility_status_on">Lock screen service is active</string>
+    <string name="lockscreen_accessibility_status_off">Enable the lock screen accessibility service to make it work when the phone locks.</string>
+    <string name="lockscreen_accessibility_action">Enable lock screen service</string>
+
 </resources>

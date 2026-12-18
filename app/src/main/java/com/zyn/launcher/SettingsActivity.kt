@@ -26,6 +26,7 @@ import com.zyn.launcher.ui.glass.WallpaperBlur
 import com.zyn.launcher.settings.AppLanguage
 import com.zyn.launcher.settings.LocalSettingsState
 import com.zyn.launcher.island.IslandAccess
+import com.zyn.launcher.lockscreen.LockScreenAccess
 import com.zyn.launcher.ui.icon.IconLoader
 import com.zyn.launcher.ui.icon.LocalIconLoader
 import com.zyn.launcher.ui.onboarding.OnboardingFlow
@@ -53,6 +54,8 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
     override var hasWallpaperAccess: Boolean by mutableStateOf(false)
         private set
     override var isHomeRoleAvailable: Boolean by mutableStateOf(true)
+        private set
+    override var isLockScreenServiceEnabled: Boolean by mutableStateOf(false)
         private set
     override val versionName: String by lazy {
         packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
@@ -113,6 +116,7 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         isHomeRoleAvailable = roleManager.isRoleAvailable(RoleManager.ROLE_HOME)
         hasWallpaperAccess = WallpaperBlur.hasAccess()
         IslandAccess.refresh(this)
+        isLockScreenServiceEnabled = LockScreenAccess.isEnabled(this)
     }
 
     override fun requestDefaultHome() {
@@ -136,6 +140,11 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
     override fun requestIslandWindowAccess(): Unit {
         // Apps can only open the list; the Island service is under "Downloaded apps" there.
         openIslandAccess(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+    }
+
+    override fun requestLockScreenAccess(): Unit {
+        runCatching { LockScreenAccess.openSettings(this) }
+            .onFailure { android.widget.Toast.makeText(this, R.string.island_access_unavailable, android.widget.Toast.LENGTH_SHORT).show() }
     }
 
     override fun openIslandAppInfo(): Unit {
