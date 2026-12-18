@@ -19,7 +19,7 @@ O serviço usa `TYPE_ACCESSIBILITY_OVERLAY` e declara `canRetrieveWindowContent=
 
 O ZYN usa APIs padrão do Android, mas não existe uma API pública que garanta comportamento idêntico em todas as versões e personalizações de fabricantes. Nomes e caminhos dos menus mudam entre versões.
 
-- **Xiaomi / Redmi / POCO (MIUI e HyperOS):** se o serviço for encerrado, procure por **Inicialização automática / Background autostart** e defina a bateria do ZYN como **Sem restrições**. Em algumas versões há também uma permissão separada para janelas/pop-ups em segundo plano.
+- **Xiaomi / Redmi / POCO (MIUI e HyperOS):** em **Outras permissões** do ZYN, ative **Mostrar na tela de bloqueio**, **Abrir novas janelas em segundo plano** e **Exibir janelas pop-up** quando essas opções existirem. Ative também **Configurações → Apps → Inicialização em segundo plano** (ou Autostart, em versões antigas), abra as informações do ZYN e defina **Bateria → Sem restrições**. A tela de configurações das permissões específicas pode ser aberta pelos botões da seção Redmi/HyperOS nas configurações de Tela de bloqueio do ZYN. O nome e a localização exata mudam conforme a versão.
 - **Samsung (One UI):** confira **Bateria → Limites de uso em segundo plano** e adicione o ZYN a **Nunca suspensos / Never sleeping apps**. Não o coloque em suspensão profunda.
 - **Motorola (Android próximo do padrão):** confira **Bateria → Otimização de bateria** e permita uso irrestrito/sem otimização para o ZYN, se o aparelho oferecer essa opção.
 - **Outros fabricantes:** procure nas configurações por **inicialização automática**, **bateria sem restrições**, **apps em suspensão** e **exibir na tela de bloqueio**. Ative apenas opções que existam no aparelho.
@@ -28,7 +28,7 @@ Não force a parada do ZYN. O sistema ou o fabricante ainda pode encerrar/revoga
 
 ### Comportamento e segurança
 
-A camada é exibida quando o display está interativo e o Android informa que o keyguard está bloqueado. O ZYN reavalia o estado após os eventos de tela ligada/desligada e mudanças de janela, pois a ordem desses eventos varia entre versões do Android.
+A camada é exibida quando o display está interativo e o Android informa que o keyguard está bloqueado. Após o serviço conectar, após a tela acender e após uma mudança de janela de bloqueio, o ZYN verifica o estado repetidamente por um período curto. Isso cobre ROMs que entregam o evento de tela ligada antes de o keyguard terminar de aparecer. O gesto de deslizar para cima descarta a camada somente para aquele ciclo de tela ligada, evitando que ela reapareça sobre a tela nativa enquanto o usuário desbloqueia.
 
 Deslize para cima para remover a camada e revelar a tela de bloqueio nativa; a autenticação segura continua sendo feita pelo Android. Se não houver PIN, senha, padrão ou biometria configurados, remover a camada visual pode revelar diretamente o conteúdo do dispositivo.
 
@@ -62,7 +62,7 @@ Do not force-stop ZYN. Android or the manufacturer can still stop or revoke the 
 
 ### Behavior and security
 
-The layer is shown when the display is interactive and Android reports that the keyguard is locked. ZYN rechecks state after screen on/off and window-change events because their order varies across Android builds.
+The layer is shown when the display is interactive and Android reports that the keyguard is locked. After the service connects, the display turns on, or a lock-screen window changes, ZYN checks the state repeatedly for a short bounded period. This covers ROMs that deliver the screen-on event before the keyguard has finished appearing. Swiping up dismisses the visual layer for that wake cycle only, so it does not reopen over the native keyguard while the user unlocks.
 
 Swipe up to dismiss the layer and reveal the native lock screen; Android still performs secure authentication. If no PIN, password, pattern or biometric security is configured, dismissing the visual layer may reveal the device content directly.
 
