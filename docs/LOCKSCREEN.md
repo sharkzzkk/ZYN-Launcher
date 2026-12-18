@@ -30,7 +30,7 @@ Não force a parada do ZYN. O sistema ou o fabricante ainda pode encerrar/revoga
 
 A camada é exibida quando o display está interativo e o Android informa que o keyguard está bloqueado. O ZYN reavalia o estado após os eventos de tela ligada/desligada e mudanças de janela, pois a ordem desses eventos varia entre versões do Android.
 
-Toque na camada para removê-la e revelar a tela de bloqueio nativa; a autenticação segura continua sendo feita pelo Android. Se não houver PIN, senha, padrão ou biometria configurados, remover a camada visual pode revelar diretamente o conteúdo do dispositivo.
+Deslize para cima para remover a camada e revelar a tela de bloqueio nativa; a autenticação segura continua sendo feita pelo Android. Se não houver PIN, senha, padrão ou biometria configurados, remover a camada visual pode revelar diretamente o conteúdo do dispositivo.
 
 Os atalhos visuais não substituem controles do sistema. A disponibilidade e o momento de exibição dependem da versão do Android, do fabricante e das políticas do aparelho.
 
@@ -64,6 +64,6 @@ Do not force-stop ZYN. Android or the manufacturer can still stop or revoke the 
 
 The layer is shown when the display is interactive and Android reports that the keyguard is locked. ZYN rechecks state after screen on/off and window-change events because their order varies across Android builds.
 
-Tap the layer to dismiss it and reveal the native lock screen; Android still performs secure authentication. If no PIN, password, pattern or biometric security is configured, dismissing the visual layer may reveal the device content directly.
+Swipe up to dismiss the layer and reveal the native lock screen; Android still performs secure authentication. If no PIN, password, pattern or biometric security is configured, dismissing the visual layer may reveal the device content directly.
 
 Visual shortcuts do not replace system controls. Availability and timing depend on Android, the manufacturer and device policies.
