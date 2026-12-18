@@ -85,6 +85,33 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
                             Text(stringResource(R.string.lockscreen_accessibility_action))
                         }
                     }
+                    if (actions.isXiaomiDevice) {
+                        SectionGap()
+                        Text(stringResource(R.string.lockscreen_xiaomi_title), color = Color.White, fontSize = 16.sp)
+                        Text(
+                            stringResource(R.string.lockscreen_xiaomi_help),
+                            color = SettingsStyle.SecondaryText,
+                            fontSize = 13.sp,
+                        )
+                        Button(
+                            onClick = actions::openLockScreenOemPermissions,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.lockscreen_xiaomi_other_permissions))
+                        }
+                        Button(
+                            onClick = actions::openLockScreenAutoStart,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.lockscreen_xiaomi_autostart))
+                        }
+                        Button(
+                            onClick = actions::openLockScreenBatterySettings,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.lockscreen_xiaomi_battery))
+                        }
+                    }
                     Button(onClick = actions::openLockScreenPreview, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.lockscreen_test))
                     }
