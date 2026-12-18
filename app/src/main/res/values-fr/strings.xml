@@ -387,7 +387,7 @@
     <string name="lockscreen_accessibility_status_off">Enable the lock screen accessibility service to make it work when the phone locks.</string>
     <string name="lockscreen_accessibility_action">Enable lock screen service</string>
     <string name="lockscreen_xiaomi_title">Compatibilité Redmi / HyperOS</string>
-    <string name="lockscreen_xiaomi_help">Dans Autres autorisations, autorisez l'affichage sur l'écran de verrouillage, l'ouverture de nouvelles fenêtres en arrière-plan et les fenêtres contextuelles. Activez également le démarrage automatique en arrière-plan et réglez la batterie de ZYN sur Aucune restriction. Les noms des menus varient selon la version d'HyperOS.</string>
+    <string name="lockscreen_xiaomi_help">Dans Autres autorisations, autorisez l’affichage sur l’écran de verrouillage, l’ouverture de nouvelles fenêtres en arrière-plan et les fenêtres contextuelles. Activez également le démarrage automatique en arrière-plan et réglez la batterie de ZYN sur Aucune restriction. Les noms des menus varient selon la version d'HyperOS.</string>
     <string name="lockscreen_xiaomi_other_permissions">Ouvrir les autorisations HyperOS</string>
     <string name="lockscreen_xiaomi_autostart">Ouvrir le démarrage automatique en arrière-plan</string>
     <string name="lockscreen_xiaomi_battery">Ouvrir les infos de ZYN / paramètres de batterie</string>
