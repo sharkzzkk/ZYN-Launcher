@@ -386,5 +386,10 @@
     <string name="lockscreen_accessibility_status_on">Lock screen service is active</string>
     <string name="lockscreen_accessibility_status_off">Enable the lock screen accessibility service to make it work when the phone locks.</string>
     <string name="lockscreen_accessibility_action">Enable lock screen service</string>
+    <string name="lockscreen_xiaomi_title">Compatibilidad con Redmi / HyperOS</string>
+    <string name="lockscreen_xiaomi_help">En Otros permisos, permite Mostrar en la pantalla de bloqueo, Abrir ventanas nuevas en segundo plano y Mostrar ventanas emergentes. Activa también el inicio automático en segundo plano y configura la batería de ZYN como Sin restricciones. Los nombres de los menús varían según la versión de HyperOS.</string>
+    <string name="lockscreen_xiaomi_other_permissions">Abrir permisos de aplicaciones de HyperOS</string>
+    <string name="lockscreen_xiaomi_autostart">Abrir inicio automático en segundo plano</string>
+    <string name="lockscreen_xiaomi_battery">Abrir información de ZYN / ajustes de batería</string>
 
 </resources>
