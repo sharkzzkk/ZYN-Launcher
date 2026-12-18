@@ -57,6 +57,8 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
         private set
     override var isLockScreenServiceEnabled: Boolean by mutableStateOf(false)
         private set
+    override val isXiaomiDevice: Boolean
+        get() = LockScreenAccess.isXiaomiDevice()
     override val versionName: String by lazy {
         packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
     }
@@ -145,6 +147,29 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
     override fun requestLockScreenAccess(): Unit {
         runCatching { LockScreenAccess.openSettings(this) }
             .onFailure { android.widget.Toast.makeText(this, R.string.island_access_unavailable, android.widget.Toast.LENGTH_SHORT).show() }
+    }
+
+    override fun openLockScreenOemPermissions(): Unit {
+        runCatching { LockScreenAccess.openXiaomiOtherPermissions(this) }
+            .onFailure { showLockScreenSettingsError() }
+    }
+
+    override fun openLockScreenAutoStart(): Unit {
+        runCatching { LockScreenAccess.openXiaomiAutoStart(this) }
+            .onFailure { showLockScreenSettingsError() }
+    }
+
+    override fun openLockScreenBatterySettings(): Unit {
+        runCatching { LockScreenAccess.openAppInfo(this) }
+            .onFailure { showLockScreenSettingsError() }
+    }
+
+    private fun showLockScreenSettingsError() {
+        android.widget.Toast.makeText(
+            this,
+            R.string.island_access_unavailable,
+            android.widget.Toast.LENGTH_SHORT,
+        ).show()
     }
 
     override fun openIslandAppInfo(): Unit {
