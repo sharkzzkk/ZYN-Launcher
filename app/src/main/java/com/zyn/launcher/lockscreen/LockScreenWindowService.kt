@@ -6,18 +6,20 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.PixelFormat
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.view.Gravity
 import android.view.WindowManager
-import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.ViewCompositionStrategy
+import android.view.accessibility.AccessibilityEvent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
@@ -27,11 +29,6 @@ import com.zyn.launcher.settings.AppLanguage
 import com.zyn.launcher.settings.LauncherSettings
 import com.zyn.launcher.ui.glass.WallpaperBlur
 import com.zyn.launcher.ui.lockscreen.LockScreenSurface
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
 
 /**
  * Owns the real lock-screen visual layer. It never reads other windows and never replaces the
@@ -39,25 +36,28 @@ import kotlinx.coroutines.launch
  * own secure keyguard.
  */
 class LockScreenWindowService : AccessibilityService() {
-    private lateinit var window: LockScreenWindow
+    private var window: LockScreenWindow? = null
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        window = LockScreenWindow(this)
-        window.start()
+        window = LockScreenWindow(this).also { it.start() }
     }
 
-    override fun onAccessibilityEvent(event: android.view.accessibility.AccessibilityEvent?) = Unit
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        window?.onAccessibilityEvent(event)
+    }
 
     override fun onInterrupt() = Unit
 
     override fun onUnbind(intent: Intent?): Boolean {
-        if (::window.isInitialized) window.close()
+        window?.close()
+        window = null
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
-        if (::window.isInitialized) window.close()
+        window?.close()
+        window = null
         super.onDestroy()
     }
 }
@@ -72,22 +72,65 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
     private var lifecycle: LockScreenLifecycle? = null
     private var closed = false
 
+    private val updateTask = Runnable { update() }
+    private val screenOnRetry = Runnable { update() }
+
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                Intent.ACTION_SCREEN_OFF, Intent.ACTION_USER_PRESENT -> hide()
-                Intent.ACTION_SCREEN_ON -> update()
+                Intent.ACTION_SCREEN_OFF -> {
+                    main.removeCallbacks(updateTask)
+                    main.removeCallbacks(screenOnRetry)
+                    hide()
+                }
+                Intent.ACTION_USER_PRESENT -> {
+                    main.removeCallbacks(updateTask)
+                    main.removeCallbacks(screenOnRetry)
+                    hide()
+                }
+                Intent.ACTION_SCREEN_ON -> scheduleScreenOnChecks()
             }
         }
     }
 
     fun start() {
-        context.registerReceiver(receiver, IntentFilter().apply {
+        val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_USER_PRESENT)
-        })
-        update()
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            context.registerReceiver(receiver, filter)
+        }
+        scheduleScreenOnChecks()
+    }
+
+    fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+            event?.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+        ) {
+            scheduleUpdate(180L)
+        }
+    }
+
+    private fun scheduleUpdate(delayMillis: Long) {
+        if (closed) return
+        main.removeCallbacks(updateTask)
+        main.postDelayed(updateTask, delayMillis)
+    }
+
+    /**
+     * Screen-on and keyguard window events can arrive in different orders across Android builds.
+     * A second bounded check avoids missing the lock transition without polling forever.
+     */
+    private fun scheduleScreenOnChecks() {
+        if (closed) return
+        main.removeCallbacks(screenOnRetry)
+        scheduleUpdate(250L)
+        main.postDelayed(screenOnRetry, 900L)
     }
 
     private fun update() {
@@ -118,13 +161,15 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
                 WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            setFitInsetsTypes(0)
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) setFitInsetsTypes(0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
             title = "ZYN Lock Screen"
         }
         try {
@@ -136,6 +181,7 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
             lifecycle = null
             view = null
             owner.registry.currentState = Lifecycle.State.DESTROYED
+            compose.disposeComposition()
         }
     }
 
@@ -151,6 +197,7 @@ private class LockScreenWindow(private val context: Context) : AutoCloseable {
     override fun close() {
         if (closed) return
         closed = true
+        main.removeCallbacksAndMessages(null)
         runCatching { context.unregisterReceiver(receiver) }
         hide()
     }
