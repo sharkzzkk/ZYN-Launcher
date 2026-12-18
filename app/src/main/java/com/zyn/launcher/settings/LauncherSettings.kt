@@ -90,6 +90,10 @@ class LauncherSettings private constructor(context: Context) {
             putStringSet(KEY_HIDDEN_MENU, next.hiddenMenuActions.map { it.name }.toSet())
             putBoolean(KEY_DYNAMIC_COLOR, next.dynamicColor)
             putIsland(next.island)
+            putBoolean(KEY_LOCK_SCREEN_ENABLED, next.lockScreen.enabled)
+            putBoolean(KEY_LOCK_SCREEN_DATE, next.lockScreen.showDate)
+            putBoolean(KEY_LOCK_SCREEN_HINT, next.lockScreen.showHint)
+            putFloat(KEY_LOCK_SCREEN_DIM, next.lockScreen.dimAmount)
             putBoolean(KEY_ONBOARDING_DONE, next.onboardingDone)
         }
     }
@@ -224,6 +228,12 @@ class LauncherSettings private constructor(context: Context) {
         dynamicColor = prefs.getBoolean(KEY_DYNAMIC_COLOR, Defaults.dynamicColor),
         iphoneIconTheme = prefs.getBoolean(KEY_IPHONE_ICON_THEME, Defaults.iphoneIconTheme),
         island = IslandPreferences.fromStored(prefs.all),
+        lockScreen = LockScreenPreferences(
+            enabled = prefs.getBoolean(KEY_LOCK_SCREEN_ENABLED, Defaults.lockScreen.enabled),
+            showDate = prefs.getBoolean(KEY_LOCK_SCREEN_DATE, Defaults.lockScreen.showDate),
+            showHint = prefs.getBoolean(KEY_LOCK_SCREEN_HINT, Defaults.lockScreen.showHint),
+            dimAmount = prefs.getFloat(KEY_LOCK_SCREEN_DIM, Defaults.lockScreen.dimAmount),
+        ),
         onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, Defaults.onboardingDone),
     )
 
@@ -302,6 +312,10 @@ class LauncherSettings private constructor(context: Context) {
         private const val KEY_HIDDEN_MENU = "hidden_menu_actions"
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_DYNAMIC_COLOR = "dynamic_color"
+        private const val KEY_LOCK_SCREEN_ENABLED = "lock_screen_enabled"
+        private const val KEY_LOCK_SCREEN_DATE = "lock_screen_show_date"
+        private const val KEY_LOCK_SCREEN_HINT = "lock_screen_show_hint"
+        private const val KEY_LOCK_SCREEN_DIM = "lock_screen_dim"
 
         @Volatile
         private var instance: LauncherSettings? = null

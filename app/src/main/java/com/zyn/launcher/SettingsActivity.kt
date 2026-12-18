@@ -157,6 +157,10 @@ class SettingsActivity : ComponentActivity(), SettingsActions {
             .onFailure { android.widget.Toast.makeText(this, R.string.island_access_unavailable, android.widget.Toast.LENGTH_SHORT).show() }
     }
 
+    override fun openLockScreenPreview(): Unit {
+        startActivity(Intent(this, LockScreenActivity::class.java))
+    }
+
     private fun openIslandAccess(intent: Intent) {
         runCatching { startActivity(intent) }
             .onFailure { android.widget.Toast.makeText(this, R.string.island_access_unavailable, android.widget.Toast.LENGTH_SHORT).show() }

@@ -114,6 +114,9 @@ data class SettingsState(
     /** Optional music/charging window; access is checked separately at runtime. */
     val island: IslandPreferences = IslandPreferences(),
 
+    /** Optional iPhone-inspired visual lock screen; Android still owns secure unlocking. */
+    val lockScreen: LockScreenPreferences = LockScreenPreferences(),
+
     /** Whether first-run setup was finished (or the install predates it, see [isOnboardingNeeded]). */
     val onboardingDone: Boolean = false,
 ) {
@@ -181,6 +184,7 @@ data class SettingsState(
         iconCorner = iconCorner.coerceIn(0f, MAX_ICON_CORNER),
         dockSlots = dockSlots.coerceIn(DOCK_CAPACITY_OPTIONS.first(), DOCK_CAPACITY_OPTIONS.last()),
         homeBehavior = homeBehavior.sanitized(),
+        lockScreen = lockScreen.sanitized(),
     )
 
     companion object {

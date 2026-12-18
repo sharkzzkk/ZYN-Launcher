@@ -216,6 +216,7 @@ interface SettingsActions {
     /** App info, where Android lifts "restricted settings" for apps installed from a file. */
     fun openIslandAppInfo(): Unit
     fun requestIslandMusicAccess(): Unit
+    fun openLockScreenPreview(): Unit
     fun reconnectIsland(): Unit
     /** Switches ZYN's UI language (`null` = follow the system); recreates the activity. */
     fun setAppLanguage(tag: String?)

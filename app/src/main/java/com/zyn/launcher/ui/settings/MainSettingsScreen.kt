@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material.icons.rounded.ViewModule
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -70,6 +71,7 @@ fun MainSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, navigate
             SettingsCard {
                 NavRow(Icons.Rounded.Settings, stringResource(R.string.row_general), onClick = { navigate(SettingsRoute.General) })
                 NavRow(Icons.Rounded.ViewCarousel, stringResource(R.string.island_title), onClick = { navigate(SettingsRoute.Island) }, tileColor = SettingsStyle.Tile.Purple)
+                NavRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_title), onClick = { navigate(SettingsRoute.LockScreen) }, tileColor = SettingsStyle.Tile.Indigo)
                 NavRow(
                     Icons.Rounded.Translate,
                     stringResource(R.string.row_language),

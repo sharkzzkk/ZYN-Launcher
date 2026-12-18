@@ -31,7 +31,7 @@ enum class SettingsRoute {
     Main, HomeBehavior, General, Grid, Transition, Animations, Glass, Icons, HomeScreen, ContextMenu,
     HiddenApps, AppIcons, AppNames, About, License, Import, Weather, FinishSetup, Language,
     HomeIcons, DockIcons, FolderIcons, Folders,
-    AppLibrary, LibraryPinned, LibraryCategories, LibraryCategory, Island,
+    AppLibrary, LibraryPinned, LibraryCategories, LibraryCategory, Island, LockScreen,
 }
 
 /** Size settings page of each icon area. */
@@ -95,6 +95,7 @@ fun SettingsApp(vm: SettingsViewModel, actions: SettingsActions, initialRoute: S
             SettingsRoute.Import -> ImportScreen(vm, back)
             SettingsRoute.Weather -> WeatherSettingsScreen(back)
             SettingsRoute.Island -> IslandSettingsScreen(vm, actions, back)
+            SettingsRoute.LockScreen -> LockScreenSettingsScreen(vm, actions, back)
             SettingsRoute.FinishSetup -> OnboardingFlow(vm, actions, OnboardingMode.FinishSetup, onFinish = back)
             SettingsRoute.AppLibrary -> LibrarySettingsScreen(vm, navigate, back)
             SettingsRoute.LibraryPinned -> LibraryPinnedScreen(vm, back)
