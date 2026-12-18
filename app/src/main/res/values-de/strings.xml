@@ -25,6 +25,16 @@
     <string name="row_change_icon">App-Symbol ändern</string>
     <string name="row_change_name">App-Namen ändern</string>
     <string name="row_dynamic_color">Dynamische Farben</string>
+    <string name="lockscreen_title">Lock Screen Style</string>
+    <string name="lockscreen_enable">Enable visual lock screen</string>
+    <string name="lockscreen_show_date">Show date</string>
+    <string name="lockscreen_show_hint">Show swipe hint</string>
+    <string name="lockscreen_dim">Wallpaper dimming</string>
+    <string name="lockscreen_security_note">This is a visual layer. Android PIN, password and biometrics remain in control of the secure lock screen.</string>
+    <string name="lockscreen_test">Test lock screen</string>
+    <string name="lockscreen_swipe_hint">Swipe up to unlock</string>
+    <string name="lockscreen_flashlight">Flashlight</string>
+    <string name="lockscreen_camera">Camera</string>
     <string name="row_version">Version</string>
     <string name="row_license">Lizenz</string>
     <string name="row_about">Über</string>
