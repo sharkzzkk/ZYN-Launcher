@@ -2,22 +2,16 @@ package com.zyn.launcher.ui.lockscreen
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FlashlightOn
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,8 +28,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.consume
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -64,13 +62,34 @@ fun LockScreenSurface(
     }
     val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(now))
     val date = SimpleDateFormat("EEEE, d 'de' MMMM", Locale.getDefault()).format(Date(now))
-    Box(modifier.fillMaxSize().background(Color(0xFF11131D))) {
+    val density = LocalDensity.current
+    val swipeThreshold = with(density) { 72.dp.toPx() }
+    val gestureModifier = if (onUnlock != null) {
+        Modifier.pointerInput(onUnlock, swipeThreshold) {
+            var dragDistance = 0f
+            detectVerticalDragGestures(
+                onDragStart = { dragDistance = 0f },
+                onVerticalDrag = { change, dragAmount ->
+                    dragDistance += dragAmount
+                    change.consume()
+                },
+                onDragEnd = {
+                    if (dragDistance <= -swipeThreshold) onUnlock()
+                },
+                onDragCancel = { dragDistance = 0f },
+            )
+        }
+    } else {
+        Modifier
+    }
+
+    Box(modifier.fillMaxSize().then(gestureModifier).background(Color(0xFF11131D))) {
         if (wallpaper != null) {
             androidx.compose.foundation.Image(
                 bitmap = wallpaper,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize().alpha(0.92f),
-                contentScale = ContentScale.Crop,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                 filterQuality = FilterQuality.Medium,
             )
         }
@@ -81,15 +100,10 @@ fun LockScreenSurface(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(8.dp))
-            Icon(Icons.Rounded.Lock, null, tint = Color.White.copy(alpha = .9f), modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Lock, null, tint = Color.White.copy(alpha = .9f), modifier = Modifier.height(18.dp))
             Text(time, color = Color.White, fontSize = 76.sp, lineHeight = 80.sp, fontWeight = FontWeight.Light)
             if (preferences.showDate) Text(date.replaceFirstChar { it.uppercase() }, color = Color.White.copy(alpha = .95f), fontSize = 17.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.weight(1f))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                LockCircleButton(Icons.Rounded.FlashlightOn, stringResource(R.string.lockscreen_flashlight))
-                LockCircleButton(Icons.Rounded.PhotoCamera, stringResource(R.string.lockscreen_camera))
-            }
-            Spacer(Modifier.height(20.dp))
             if (preferences.showHint) {
                 Text(stringResource(R.string.lockscreen_swipe_hint), color = Color.White.copy(alpha = .78f), fontSize = 14.sp)
                 Spacer(Modifier.height(10.dp))
@@ -97,13 +111,5 @@ fun LockScreenSurface(
             Box(Modifier.fillMaxWidth().height(5.dp).clip(CircleShape).background(Color.White.copy(alpha = .82f)))
             Spacer(Modifier.height(4.dp))
         }
-        if (onUnlock != null) Box(Modifier.fillMaxSize().clickable(onClick = onUnlock))
-    }
-}
-
-@Composable
-private fun LockCircleButton(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String) {
-    Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = .34f)), contentAlignment = Alignment.Center) {
-        Icon(icon, description, tint = Color.White, modifier = Modifier.size(23.dp))
     }
 }
