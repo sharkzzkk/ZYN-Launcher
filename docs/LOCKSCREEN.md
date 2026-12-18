@@ -9,7 +9,7 @@ A tela de bloqueio do ZYN é uma camada visual opcional. Ela não substitui a te
 1. Abra **Configurações → Tela de bloqueio**.
 2. Ative **Tela de bloqueio visual**. Se o serviço ainda não estiver habilitado, o ZYN tentará abrir diretamente a página do serviço; quando o fabricante não permite esse atalho, abrirá a lista de Acessibilidade.
 3. Na página do Android, selecione o serviço do ZYN e confirme **Usar serviço**.
-4. Volte ao ZYN. O estado é atualizado quando a tela de configurações retorna.
+4. Volte ao ZYN. No Redmi/HyperOS, o app tenta abrir automaticamente **Outras permissões** do ZYN para você liberar os itens de tela bloqueada e janelas em segundo plano.
 
 O Android exige confirmação manual: um aplicativo comum não pode habilitar o próprio serviço de acessibilidade. Em Android 13 ou superior, instalações feitas por APK podem exigir **Informações do app → menu ⋮ → Permitir configurações restritas** antes que o Android permita ativar o serviço.
 
@@ -43,7 +43,7 @@ ZYN's lock screen is an optional visual layer. It does not replace Android's sec
 1. Open **Settings → Lock Screen**.
 2. Turn on **Visual lock screen**. If its service is not enabled, ZYN first attempts to open that service's detail page; if the manufacturer does not expose that shortcut, it opens the Accessibility list.
 3. On Android's page, select ZYN's service and confirm **Use service**.
-4. Return to ZYN. The status is refreshed when the settings activity resumes.
+4. Return to ZYN. On Redmi/HyperOS, the app then attempts to open ZYN's **Other permissions** page so you can allow lock-screen and background-window access.
 
 Android requires the user to confirm this permission. An ordinary app cannot enable its own accessibility service. On Android 13 or later, APK-installed apps may require **App info → ⋮ → Allow restricted settings** before Android allows the service to be enabled.
 
