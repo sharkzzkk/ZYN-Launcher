@@ -40,12 +40,14 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
         item {
             SettingsCard {
                 IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_enable), lock.enabled,
-                    onCheckedChange = { vm.settings.update { it.copy(lockScreen = lock.copy(enabled = it).sanitized()) } },
+                onCheckedChange = { enabled -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(enabled = enabled).sanitized()) } },
                     tileColor = SettingsStyle.Tile.Purple)
                 IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_show_date), lock.showDate,
-                    onCheckedChange = { vm.settings.update { it.copy(lockScreen = lock.copy(showDate = it)) } })
+                    onCheckedChange = { showDate -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(showDate = showDate)) } },
+                    tileColor = SettingsStyle.Tile.Blue)
                 IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_show_hint), lock.showHint,
-                    onCheckedChange = { vm.settings.update { it.copy(lockScreen = lock.copy(showHint = it)) } })
+                    onCheckedChange = { showHint -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(showHint = showHint)) } },
+                    tileColor = SettingsStyle.Tile.Teal)
             }
         }
         item { SectionGap() }
