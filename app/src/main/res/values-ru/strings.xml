@@ -399,5 +399,10 @@
     <string name="lockscreen_accessibility_status_on">Служба экрана блокировки активна</string>
     <string name="lockscreen_accessibility_status_off">Включите службу специальных возможностей экрана блокировки, чтобы она работала при блокировке телефона.</string>
     <string name="lockscreen_accessibility_action">Включить службу экрана блокировки</string>
+    <string name="lockscreen_xiaomi_title">Совместимость с Redmi / HyperOS</string>
+    <string name="lockscreen_xiaomi_help">В разделе «Другие разрешения» разрешите показ на экране блокировки, открытие новых окон в фоне и всплывающие окна. Также включите автозапуск в фоне и установите для ZYN режим батареи «Без ограничений». Названия меню зависят от версии HyperOS.</string>
+    <string name="lockscreen_xiaomi_other_permissions">Открыть разрешения HyperOS</string>
+    <string name="lockscreen_xiaomi_autostart">Открыть фоновый автозапуск</string>
+    <string name="lockscreen_xiaomi_battery">Открыть сведения о ZYN и настройки батареи</string>
 
 </resources>
