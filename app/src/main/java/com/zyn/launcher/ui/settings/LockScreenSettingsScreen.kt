@@ -49,6 +49,8 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
                         }
                         if (enabled && !actions.isLockScreenServiceEnabled) {
                             actions.requestLockScreenAccess()
+                        } else if (enabled && actions.isXiaomiDevice) {
+                            actions.openLockScreenOemPermissions()
                         }
                     },
                     tileColor = SettingsStyle.Tile.Purple,
