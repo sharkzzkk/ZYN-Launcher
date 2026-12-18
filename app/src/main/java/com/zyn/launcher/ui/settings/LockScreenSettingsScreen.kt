@@ -39,9 +39,20 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
         item { SectionGap() }
         item {
             SettingsCard {
-                IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_enable), lock.enabled,
-                onCheckedChange = { enabled -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(enabled = enabled).sanitized()) } },
-                    tileColor = SettingsStyle.Tile.Purple)
+                IconSwitchRow(
+                    Icons.Rounded.Lock,
+                    stringResource(R.string.lockscreen_enable),
+                    lock.enabled,
+                    onCheckedChange = { enabled ->
+                        vm.settings.update { state ->
+                            state.copy(lockScreen = lock.copy(enabled = enabled).sanitized())
+                        }
+                        if (enabled && !actions.isLockScreenServiceEnabled) {
+                            actions.requestLockScreenAccess()
+                        }
+                    },
+                    tileColor = SettingsStyle.Tile.Purple,
+                )
                 IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_show_date), lock.showDate,
                     onCheckedChange = { showDate -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(showDate = showDate)) } },
                     tileColor = SettingsStyle.Tile.Blue)
