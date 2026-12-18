@@ -383,5 +383,10 @@
     <string name="lockscreen_accessibility_status_on">Lock screen service is active</string>
     <string name="lockscreen_accessibility_status_off">Enable the lock screen accessibility service to make it work when the phone locks.</string>
     <string name="lockscreen_accessibility_action">Enable lock screen service</string>
+    <string name="lockscreen_xiaomi_title">Redmi / HyperOS үйлесімділігі</string>
+    <string name="lockscreen_xiaomi_help">Басқа рұқсаттар бөлімінде құлыптау экранында көрсетуге, фонда жаңа терезелер ашуға және қалқымалы терезелерді көрсетуге рұқсат беріңіз. Сондай-ақ фонда автоматты іске қосуды қосып, ZYN батарея режимін Шектеусіз етіп қойыңыз. Мәзір атаулары HyperOS нұсқасына байланысты өзгеруі мүмкін.</string>
+    <string name="lockscreen_xiaomi_other_permissions">HyperOS қолданба рұқсаттарын ашу</string>
+    <string name="lockscreen_xiaomi_autostart">Фонда автоматты іске қосуды ашу</string>
+    <string name="lockscreen_xiaomi_battery">ZYN қолданбасы туралы ақпаратты / батарея параметрлерін ашу</string>
 
 </resources>
