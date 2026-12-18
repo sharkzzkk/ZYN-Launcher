@@ -39,9 +39,22 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
         item { SectionGap() }
         item {
             SettingsCard {
-                IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_enable), lock.enabled,
-                onCheckedChange = { enabled -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(enabled = enabled).sanitized()) } },
-                    tileColor = SettingsStyle.Tile.Purple)
+                IconSwitchRow(
+                    Icons.Rounded.Lock,
+                    stringResource(R.string.lockscreen_enable),
+                    lock.enabled,
+                    onCheckedChange = { enabled ->
+                        vm.settings.update { state ->
+                            state.copy(lockScreen = lock.copy(enabled = enabled).sanitized())
+                        }
+                        if (enabled && !actions.isLockScreenServiceEnabled) {
+                            actions.requestLockScreenAccess()
+                        } else if (enabled && actions.isXiaomiDevice) {
+                            actions.openLockScreenOemPermissions()
+                        }
+                    },
+                    tileColor = SettingsStyle.Tile.Purple,
+                )
                 IconSwitchRow(Icons.Rounded.Lock, stringResource(R.string.lockscreen_show_date), lock.showDate,
                     onCheckedChange = { showDate -> vm.settings.update { state -> state.copy(lockScreen = lock.copy(showDate = showDate)) } },
                     tileColor = SettingsStyle.Tile.Blue)
@@ -72,6 +85,33 @@ fun LockScreenSettingsScreen(vm: SettingsViewModel, actions: SettingsActions, on
                     if (!actions.isLockScreenServiceEnabled) {
                         Button(onClick = actions::requestLockScreenAccess, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.lockscreen_accessibility_action))
+                        }
+                    }
+                    if (actions.isXiaomiDevice) {
+                        SectionGap()
+                        Text(stringResource(R.string.lockscreen_xiaomi_title), color = Color.White, fontSize = 16.sp)
+                        Text(
+                            stringResource(R.string.lockscreen_xiaomi_help),
+                            color = SettingsStyle.SecondaryText,
+                            fontSize = 13.sp,
+                        )
+                        Button(
+                            onClick = actions::openLockScreenOemPermissions,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.lockscreen_xiaomi_other_permissions))
+                        }
+                        Button(
+                            onClick = actions::openLockScreenAutoStart,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.lockscreen_xiaomi_autostart))
+                        }
+                        Button(
+                            onClick = actions::openLockScreenBatterySettings,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.lockscreen_xiaomi_battery))
                         }
                     }
                     Button(onClick = actions::openLockScreenPreview, modifier = Modifier.fillMaxWidth()) {

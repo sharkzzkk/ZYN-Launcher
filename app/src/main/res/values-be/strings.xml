@@ -389,5 +389,10 @@
     <string name="lockscreen_accessibility_status_on">Lock screen service is active</string>
     <string name="lockscreen_accessibility_status_off">Enable the lock screen accessibility service to make it work when the phone locks.</string>
     <string name="lockscreen_accessibility_action">Enable lock screen service</string>
+    <string name="lockscreen_xiaomi_title">Сумяшчальнасць з Redmi / HyperOS</string>
+    <string name="lockscreen_xiaomi_help">У раздзеле Іншыя дазволы дазвольце паказ на экране блакіроўкі, адкрыццё новых вокнаў у фонавым рэжыме і ўсплывальныя вокны. Таксама ўключыце фонавы аўтазапуск і ўсталюйце для ZYN рэжым батарэі Без абмежаванняў. Назвы меню залежаць ад версіі HyperOS.</string>
+    <string name="lockscreen_xiaomi_other_permissions">Адкрыць дазволы HyperOS</string>
+    <string name="lockscreen_xiaomi_autostart">Адкрыць фонавы аўтазапуск</string>
+    <string name="lockscreen_xiaomi_battery">Адкрыць звесткі пра ZYN / налады батарэі</string>
 
 </resources>

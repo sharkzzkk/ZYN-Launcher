@@ -2,56 +2,68 @@
 
 ## Português
 
-A tela de bloqueio do ZYN é apenas uma camada visual. Ela não substitui a tela de bloqueio segura do Android e não autentica o usuário. PIN, senha, padrão e biometria continuam sendo apresentados e validados pelo Android depois que a camada visual é removida.
+A tela de bloqueio do ZYN é uma camada visual opcional. Ela não substitui a tela de bloqueio segura do Android e não autentica o usuário. PIN, senha, padrão e biometria continuam sob controle do Android.
 
 ### Ativação
 
-1. Abra as configurações do ZYN e entre em **Tela de bloqueio**.
-2. Ative **Tela de bloqueio visual**.
-3. Toque em **Ativar serviço de tela de bloqueio**.
-4. Em **Configurações → Acessibilidade → Apps baixados/serviços instalados**, habilite o serviço de acessibilidade do ZYN.
-5. Volte ao ZYN e confirme que o serviço está ativo.
+1. Abra **Configurações → Tela de bloqueio**.
+2. Ative **Tela de bloqueio visual**. Se o serviço ainda não estiver habilitado, o ZYN tentará abrir diretamente a página do serviço; quando o fabricante não permite esse atalho, abrirá a lista de Acessibilidade.
+3. Na página do Android, selecione o serviço do ZYN e confirme **Usar serviço**.
+4. Volte ao ZYN. No Redmi/HyperOS, o app tenta abrir automaticamente **Outras permissões** do ZYN para você liberar os itens de tela bloqueada e janelas em segundo plano.
 
-O serviço usa uma janela de acessibilidade visual, com `canRetrieveWindowContent=false`. Ele não lê o conteúdo de outros aplicativos e não captura credenciais.
+O Android exige confirmação manual: um aplicativo comum não pode habilitar o próprio serviço de acessibilidade. Em Android 13 ou superior, instalações feitas por APK podem exigir **Informações do app → menu ⋮ → Permitir configurações restritas** antes que o Android permita ativar o serviço.
 
-### Fabricantes e execução em segundo plano
+O serviço usa `TYPE_ACCESSIBILITY_OVERLAY` e declara `canRetrieveWindowContent=false`. Ele não lê o conteúdo de outros aplicativos e não captura credenciais.
 
-- Se o fabricante encerrar o serviço em segundo plano, defina o uso de bateria do ZYN como **Irrestrito / Sem restrições** nas configurações de bateria.
-- Em dispositivos Xiaomi, Huawei e Oppo, habilite também **Inicialização automática / Autostart** quando essa opção existir.
-- Não force a parada do ZYN e permita que o serviço de acessibilidade permaneça ativo. O Android ou o fabricante pode revogar ou encerrar o serviço; nesse caso, volte às configurações de Acessibilidade e habilite-o novamente.
+### Compatibilidade e execução em segundo plano
 
-### Uso e limitações
+O ZYN usa APIs padrão do Android, mas não existe uma API pública que garanta comportamento idêntico em todas as versões e personalizações de fabricantes. Nomes e caminhos dos menus mudam entre versões.
 
-Quando a tela acende e o Android informa que o dispositivo está bloqueado, o ZYN pode exibir a camada visual. Toque nela ou use o gesto de saída para removê-la; a autenticação segura nativa do Android permanece responsável pelo desbloqueio. Ao receber o evento de usuário autenticado, a camada também é removida.
+- **Xiaomi / Redmi / POCO (MIUI e HyperOS):** em **Outras permissões** do ZYN, ative **Mostrar na tela de bloqueio**, **Abrir novas janelas em segundo plano** e **Exibir janelas pop-up** quando essas opções existirem. Ative também **Configurações → Apps → Inicialização em segundo plano** (ou Autostart, em versões antigas), abra as informações do ZYN e defina **Bateria → Sem restrições**. A tela de configurações das permissões específicas pode ser aberta pelos botões da seção Redmi/HyperOS nas configurações de Tela de bloqueio do ZYN. O nome e a localização exata mudam conforme a versão.
+- **Samsung (One UI):** confira **Bateria → Limites de uso em segundo plano** e adicione o ZYN a **Nunca suspensos / Never sleeping apps**. Não o coloque em suspensão profunda.
+- **Motorola (Android próximo do padrão):** confira **Bateria → Otimização de bateria** e permita uso irrestrito/sem otimização para o ZYN, se o aparelho oferecer essa opção.
+- **Outros fabricantes:** procure nas configurações por **inicialização automática**, **bateria sem restrições**, **apps em suspensão** e **exibir na tela de bloqueio**. Ative apenas opções que existam no aparelho.
 
-Se não houver PIN, senha, padrão ou biometria configurados, remover a camada visual pode revelar diretamente o conteúdo do dispositivo. O ZYN nunca cria um PIN próprio, nunca simula autenticação e não pode desbloquear o Android.
+Não force a parada do ZYN. O sistema ou o fabricante ainda pode encerrar/revogar o serviço; se isso ocorrer, reative-o em Acessibilidade.
 
-Os atalhos visuais não substituem os controles do sistema. A disponibilidade e o momento de exibição dependem da versão do Android e das restrições do fabricante.
+### Comportamento e segurança
+
+A camada é exibida quando o display está interativo e o Android informa que o keyguard está bloqueado. Após o serviço conectar, após a tela acender e após uma mudança de janela de bloqueio, o ZYN verifica o estado repetidamente por um período curto. Isso cobre ROMs que entregam o evento de tela ligada antes de o keyguard terminar de aparecer. O gesto de deslizar para cima descarta a camada somente para aquele ciclo de tela ligada, evitando que ela reapareça sobre a tela nativa enquanto o usuário desbloqueia.
+
+Deslize para cima para remover a camada e revelar a tela de bloqueio nativa; a autenticação segura continua sendo feita pelo Android. Se não houver PIN, senha, padrão ou biometria configurados, remover a camada visual pode revelar diretamente o conteúdo do dispositivo.
+
+Os atalhos visuais não substituem controles do sistema. A disponibilidade e o momento de exibição dependem da versão do Android, do fabricante e das políticas do aparelho.
 
 ## English
 
-ZYN's lock screen is a visual layer only. It does not replace Android's secure keyguard or authenticate the user. Android remains responsible for PIN, password, pattern and biometric verification after the visual layer is dismissed.
+ZYN's lock screen is an optional visual layer. It does not replace Android's secure keyguard or authenticate the user. PIN, password, pattern and biometrics remain under Android's control.
 
 ### Enable it
 
-1. Open ZYN settings and go to **Lock Screen**.
-2. Enable **Visual lock screen**.
-3. Tap **Enable lock screen service**.
-4. In **Settings → Accessibility → Downloaded apps/Installed services**, enable ZYN's lock screen accessibility service.
-5. Return to ZYN and confirm that the service is active.
+1. Open **Settings → Lock Screen**.
+2. Turn on **Visual lock screen**. If its service is not enabled, ZYN first attempts to open that service's detail page; if the manufacturer does not expose that shortcut, it opens the Accessibility list.
+3. On Android's page, select ZYN's service and confirm **Use service**.
+4. Return to ZYN. On Redmi/HyperOS, the app then attempts to open ZYN's **Other permissions** page so you can allow lock-screen and background-window access.
 
-The service uses a visual accessibility overlay with `canRetrieveWindowContent=false`. It does not read other apps' window content or capture credentials.
+Android requires the user to confirm this permission. An ordinary app cannot enable its own accessibility service. On Android 13 or later, APK-installed apps may require **App info → ⋮ → Allow restricted settings** before Android allows the service to be enabled.
 
-### Background operation on some manufacturers
+The service uses `TYPE_ACCESSIBILITY_OVERLAY` and declares `canRetrieveWindowContent=false`. It does not read other apps' window content or capture credentials.
 
-- If the manufacturer stops background services, set ZYN's battery usage to **Unrestricted / No restrictions** in battery settings.
-- On Xiaomi, Huawei and Oppo devices, also enable **Autostart** when that option is available.
-- Do not force-stop ZYN; allow its accessibility service to remain enabled. Android or the manufacturer may revoke or stop the service. If that happens, enable it again in Accessibility settings.
+### Manufacturer compatibility and background operation
 
-### Behavior and limitations
+ZYN uses standard Android APIs, but no public API guarantees identical behavior across every Android version and manufacturer customization. Menu names and paths vary.
 
-When the screen turns on and Android reports that the device is locked, ZYN may display its visual layer. Tap it or use the dismissal gesture to remove the layer; Android's native secure authentication remains responsible for unlocking. The layer is also removed after the authenticated-user event.
+- **Xiaomi / Redmi / POCO (MIUI and HyperOS):** if the service is stopped, look for **Autostart / Background autostart** and set ZYN battery usage to **No restrictions**. Some versions also have a separate background pop-up/window permission.
+- **Samsung (One UI):** check **Battery → Background usage limits** and add ZYN to **Never sleeping apps**. Do not put it in Deep sleeping apps.
+- **Motorola (near-stock Android):** check **Battery → Battery optimization** and allow unrestricted use / no optimization for ZYN if available.
+- **Other manufacturers:** search Settings for **autostart**, **unrestricted battery**, **sleeping apps**, and **display on lock screen**. Enable only options that exist on the device.
 
-If no PIN, password, pattern or biometric security is configured, dismissing the visual layer may reveal the device directly. ZYN never creates its own PIN, simulates authentication or unlocks Android.
+Do not force-stop ZYN. Android or the manufacturer can still stop or revoke the service; if that happens, enable it again in Accessibility.
 
-Visual shortcuts do not replace system controls. Availability and timing depend on the Android version and manufacturer restrictions.
+### Behavior and security
+
+The layer is shown when the display is interactive and Android reports that the keyguard is locked. After the service connects, the display turns on, or a lock-screen window changes, ZYN checks the state repeatedly for a short bounded period. This covers ROMs that deliver the screen-on event before the keyguard has finished appearing. Swiping up dismisses the visual layer for that wake cycle only, so it does not reopen over the native keyguard while the user unlocks.
+
+Swipe up to dismiss the layer and reveal the native lock screen; Android still performs secure authentication. If no PIN, password, pattern or biometric security is configured, dismissing the visual layer may reveal the device content directly.
+
+Visual shortcuts do not replace system controls. Availability and timing depend on Android, the manufacturer and device policies.

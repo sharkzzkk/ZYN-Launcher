@@ -379,5 +379,10 @@
     <string name="lockscreen_accessibility_status_on">Lock screen service is active</string>
     <string name="lockscreen_accessibility_status_off">Enable the lock screen accessibility service to make it work when the phone locks.</string>
     <string name="lockscreen_accessibility_action">Enable lock screen service</string>
+    <string name="lockscreen_xiaomi_title">Redmi / HyperOS 兼容性</string>
+    <string name="lockscreen_xiaomi_help">在“其他权限”中，允许在锁屏上显示、在后台打开新窗口以及显示弹出窗口。同时启用后台自启动，并将 ZYN 的电池使用设置为“无限制”。菜单名称因 HyperOS 版本而异。</string>
+    <string name="lockscreen_xiaomi_other_permissions">打开 HyperOS 应用权限</string>
+    <string name="lockscreen_xiaomi_autostart">打开后台自启动</string>
+    <string name="lockscreen_xiaomi_battery">打开 ZYN 应用信息 / 电池设置</string>
 
 </resources>

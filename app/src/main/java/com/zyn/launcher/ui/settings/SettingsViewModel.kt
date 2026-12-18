@@ -209,6 +209,8 @@ interface SettingsActions {
     val hasWallpaperAccess: Boolean
     /** Whether Android lets ZYN ask to become the home app. */
     val isHomeRoleAvailable: Boolean
+    /** Whether this device has Xiaomi/Redmi/POCO's additional app permission controls. */
+    val isXiaomiDevice: Boolean
     /** Whether the real lock-screen accessibility service is enabled in Android settings. */
     val isLockScreenServiceEnabled: Boolean
 
@@ -216,6 +218,9 @@ interface SettingsActions {
     fun requestWallpaperAccess()
     fun requestIslandWindowAccess(): Unit
     fun requestLockScreenAccess(): Unit
+    fun openLockScreenOemPermissions(): Unit
+    fun openLockScreenAutoStart(): Unit
+    fun openLockScreenBatterySettings(): Unit
     /** App info, where Android lifts "restricted settings" for apps installed from a file. */
     fun openIslandAppInfo(): Unit
     fun requestIslandMusicAccess(): Unit

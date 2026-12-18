@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Visual-only lock screen overlay: no window content is retrieved and no credential is captured. -->
+<!-- Visual-only overlay. No window content is retrieved and no credentials are captured. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/lockscreen_accessibility_description"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagDefault"
     android:canRetrieveWindowContent="false"
     android:isAccessibilityTool="false"
-    android:notificationTimeout="0" />
+    android:notificationTimeout="100" />
