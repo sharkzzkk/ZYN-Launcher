@@ -76,6 +76,8 @@ O APK é publicado nas [Releases do GitHub](https://github.com/sharkzzkk/ZYN-Lau
 - **Idioma:** o seletor do app permite trocar o idioma sem depender da configuração global do celular.
 - **Layout:** exporte e importe configurações para transportar uma organização entre instalações.
 
+Consulte também o [guia da tela de bloqueio visual](docs/LOCKSCREEN.md) para ativação, permissões de bateria, autostart em alguns fabricantes e limitações da autenticação do Android.
+
 ## Primeiro uso
 
 Na primeira abertura, conclua as etapas de boas-vindas e escolha o ZYN como launcher padrão. Depois, pressione e segure uma área vazia da tela para entrar no modo de edição e organizar páginas, ícones e widgets.
